@@ -151,7 +151,8 @@ router.post('/chat', async (req, res) => {
   res.flushHeaders();
   let full = '';
   let closed = false;
-  req.on('close', () => { closed = true; });
+  // 注意：req 的 close 在请求体读完即触发，须监听 res 的 close（连接断开/响应结束）
+  res.on('close', () => { closed = true; });
   const send = (obj) => { if (!closed) res.write('data: ' + JSON.stringify(obj) + '\n\n'); };
   send({ delta: '', sessionId: session.id });
   try {

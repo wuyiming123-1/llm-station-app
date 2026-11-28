@@ -1,0 +1,56 @@
+[
+  {
+    "id": "ha_mx0g83cfo35u",
+    "text": "面膜收到了，包装很严实没有破损，敷完皮肤水水的，物流也快，第二天就到了，会回购！",
+    "result": {
+      "sentiment": "positive",
+      "confidence": 0.95,
+      "aspects": [
+        "包装",
+        "口味",
+        "物流"
+      ],
+      "entities": [
+        {
+          "name": "面膜",
+          "type": "product"
+        }
+      ],
+      "summary": "包装严实，使用效果好，物流快",
+      "need_review": false,
+      "reviewed_at": "2026/11/28 21:31:18",
+      "retries": 0
+    },
+    "traces": [
+      {
+        "attempt": 1,
+        "raw": "{\n  \"sentiment\": \"positive\",\n  \"confidence\": 0.95,\n  \"aspects\": [\"包装\", \"口味\", \"物流\"],\n  \"entities\": [{\"name\": \"面膜\", \"type\": \"product\"}],\n  \"summary\": \"包装严实，使用效果好，物流快\",\n  \"need_review\": false\n}"
+      }
+    ],
+    "time": "2026/11/28 21:31:18"
+  },
+  {
+    "id": "ha_mx0g7x7b36d5",
+    "text": "物流太慢了，等了一周才到，而且盒子都压坏了，里面的东西洒了一半，太失望了，要求退款。",
+    "result": {
+      "sentiment": "negative",
+      "confidence": 0.95,
+      "aspects": [
+        "物流",
+        "包装"
+      ],
+      "entities": [],
+      "summary": "物流慢且包装损坏导致商品受损",
+      "need_review": false,
+      "reviewed_at": "2026/11/28 21:31:10",
+      "retries": 0
+    },
+    "traces": [
+      {
+        "attempt": 1,
+        "raw": "{\n  \"sentiment\": \"negative\",\n  \"confidence\": 0.95,\n  \"aspects\": [\"物流\", \"包装\"],\n  \"entities\": [],\n  \"summary\": \"物流慢且包装损坏导致商品受损\",\n  \"need_review\": false\n}"
+      }
+    ],
+    "time": "2026/11/28 21:31:10"
+  }
+]
