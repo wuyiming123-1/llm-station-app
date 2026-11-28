@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<!-- 功能一：基础 AI 聊天（多轮上下文 + 会话持久化 + 历史压缩） 吴一鸣 24002120305 -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI智能客服 - 邻里驿站</title>
+<link rel="stylesheet" href="css/ai.css">
+</head>
+<body>
+<div class="ym_phone">
+  <div class="ym_header">
+    <div class="back" onclick="location.href='index.html#mine'"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></div>
+    <div class="title">驿站AI客服 <span style="font-size:11px;opacity:.85" id="ymModelTag"></span></div>
+    <button class="hbtn" onclick="ymToggleLog(this)">控制台日志</button>
+    <button class="hbtn" onclick="openDrawer()">会话</button>
+  </div>
+
+  <div class="ym_chat_area" id="ymChatArea">
+    <div class="ym_empty">您好，我是驿站智能客服小驿 🤖<br>可以问我取件、寄件、运费、理赔等任何问题<br>支持多轮对话，历史记录会自动压缩保存</div>
+  </div>
+
+  <div class="ym_input_bar">
+    <textarea id="ymInput" rows="1" placeholder="输入消息，Enter发送，Shift+Enter换行"></textarea>
+    <button class="ym_send" id="ymSendBtn" onclick="onSend()">发送</button>
+  </div>
+
+  <!-- 会话抽屉 -->
+  <div class="ym_drawer_mask" id="ymMask" onclick="closeDrawer()"></div>
+  <div class="ym_drawer" id="ymDrawer">
+    <div class="ym_drawer_head">
+      会话列表
+      <button class="hbtn" style="background:rgba(255,255,255,0.25)" onclick="newSession()">＋ 新对话</button>
+    </div>
+    <div class="ym_drawer_body" id="ymSessList"></div>
+    <div style="padding:10px;font-size:11px;color:#999;text-align:center">历史消息超出预算自动压缩为摘要</div>
+  </div>
+</div>
+<script src="js/ai-common.js"></script>
+<script>
+var currentSessionId = null;
+var sending = false;
+var abortCtrl = null;
+
+function loadModelTag() {
+  ymFetch('/api/health', {}, 'health').then(function (r) {
+    if (r.code === 0) {
+      document.getElementById('ymModelTag').textContent = '· ' + r.data.model.split('/')[1];
+      ymLog('info', 'health', '后端已连接 端口=' + r.data.port + ' 模型=' + r.data.model);
+    }
+  });
+}
+
+// ---------- 会话管理 ----------
+function refreshSessions(selectId) {
+  ymFetch('/api/ai/sessions', {}, 'sessions').then(function (r) {
+    var list = document.getElementById('ymSessList');
+    list.innerHTML = '';
+    if (r.data.length === 0) list.innerHTML = '<div class="ym_empty">暂无会话，点击右上角新建</div>';
+    r.data.forEach(function (s) {
+      var div = document.createElement('div');
+      div.className = 'ym_sess_item' + (s.id === currentSessionId ? ' current' : '');
+      div.onclick = function () { selectSession(s.id); };
+      div.innerHTML =
+        '<div class="t">' + s.title + '</div>' +
+        '<div class="s">' + s.messageCount + '条消息 ' + (s.hasSummary ? '· 已压缩摘要' : '') + '</div>' +
+        '<div class="ops">' +
+          '<button onclick="event.stopPropagation();renameSession(\'' + s.id + '\',\'' + s.title.replace(/'/g, "\\'") + '\')">改名</button>' +
+          '<button class="del" onclick="event.stopPropagation();delSession(\'' + s.id + '\')">删除</button>' +
+        '</div>';
+      list.appendChild(div);
+    });
+  });
+}
+
+function newSession() {
+  ymFetch('/api/ai/sessions', { method: 'POST', body: JSON.stringify({ title: '新对话' }) }, 'new-session').then(function (r) {
+    if (r.code === 0) { selectSession(r.data.id); closeDrawer(); }
+  });
+}
+
+function renameSession(id, old) {
+  var title = prompt('修改会话标题', old);
+  if (!title) return;
+  ymFetch('/api/ai/sessions/' + id, { method: 'PUT', body: JSON.stringify({ title: title }) }, 'rename').then(function () {
+    refreshSessions();
+    if (id === currentSessionId) loadMessages(id);
+  });
+}
+
+function delSession(id) {
+  if (!confirm('确认删除该会话及全部消息？')) return;
+  ymFetch('/api/ai/sessions/' + id, { method: 'DELETE' }, 'del-session').then(function (r) {
+    if (id === currentSessionId) { currentSessionId = null; clearChatArea(); }
+    refreshSessions();
+  });
+}
+
+function selectSession(id) {
+  currentSessionId = id;
+  closeDrawer();
+  refreshSessions();
+  loadMessages(id);
+}
+
+// ---------- 消息 ----------
+function clearChatArea() {
+  document.getElementById('ymChatArea').innerHTML = '<div class="ym_empty">您好，我是驿站智能客服小驿 🤖<br>点击右上角"会话"新建一个对话</div>';
+}
+
+function loadMessages(id) {
+  ymFetch('/api/ai/sessions/' + id + '/messages', {}, 'messages').then(function (r) {
+    if (r.code !== 0) { ymToast(r.msg); return; }
+    var area = document.getElementById('ymChatArea');
+    area.innerHTML = '';
+    (r.data.messages || []).forEach(function (m) { appendBubble(m.role, m.content, m.time); });
+    if (r.data.summary) {
+      var tip = document.createElement('div');
+      tip.className = 'ym_muted';
+      tip.style.cssText = 'text-align:center;background:#E3F2FD;border-radius:10px;padding:8px;margin-bottom:10px;';
+      tip.textContent = '📎 已将更早的历史消息压缩为摘要（Token预算控制）';
+      area.insertBefore(tip, area.firstChild);
+    }
+    area.scrollTop = area.scrollHeight;
+  });
+}
+
+function appendBubble(role, content, time) {
+  var area = document.getElementById('ymChatArea');
+  var row = document.createElement('div');
+  row.className = 'ym_bubble_row ' + (role === 'user' ? 'user' : 'ai');
+  var avatar = '<div class="ym_avatar" style="background:' + (role === 'user' ? '#7E57C2' : '#1E88E5') + '">' + (role === 'user' ? '我' : '驿') + '</div>';
+  var bubble = '<div><div class="ym_bubble">' + (role === 'user' ? escapeText(content) : '<div class="md">' + ymMd(content) + '</div>') +
+    '<div class="ym_bubble_time">' + (time || '') + '</div></div></div>';
+  row.innerHTML = avatar + bubble;
+  area.appendChild(row);
+  area.scrollTop = area.scrollHeight;
+  return row;
+}
+
+function escapeText(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\n/g, '<br>');
+}
+
+// ---------- 发送（SSE 流式）----------
+function onSend() {
+  if (sending) { stopSend(); return; }
+  var input = document.getElementById('ymInput');
+  var text = input.value.trim();
+  if (!text) { ymToast('消息不能为空'); return; }
+  if (!currentSessionId) { ymToast('请先在右上角新建或选择会话'); return; }
+  sendStream(text);
+}
+
+function sendStream(text) {
+  sending = true;
+  var btn = document.getElementById('ymSendBtn');
+  btn.textContent = '停止';
+  btn.classList.add('stop');
+  appendBubble('user', text, new Date().toLocaleTimeString('zh-CN', { hour12: false }));
+  document.getElementById('ymInput').value = '';
+  document.getElementById('ymInput').style.height = 'auto';
+
+  // 占位气泡（加载动画）
+  var area = document.getElementById('ymChatArea');
+  var row = document.createElement('div');
+  row.className = 'ym_bubble_row ai';
+  row.innerHTML = '<div class="ym_avatar" style="background:#1E88E5">驿</div><div><div class="ym_bubble" id="ymPlaceholder"><span class="ym_typing"><i></i><i></i><i></i></span></div></div>';
+  area.appendChild(row);
+  area.scrollTop = area.scrollHeight;
+
+  abortCtrl = new AbortController();
+  var full = '';
+  var placeholder = document.getElementById('ymPlaceholder');
+
+  ymLog('req', 'chat', { path: '/api/ai/chat', sessionId: currentSessionId, message: text, stream: true });
+  fetch('/api/ai/chat', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ sessionId: currentSessionId, message: text, stream: true }),
+    signal: abortCtrl.signal
+  }).then(function (resp) {
+    var reader = resp.body.getReader();
+    var decoder = new TextDecoder();
+    function read() {
+      return reader.read().then(function (_a) {
+        var done = _a.done, value = _a.value;
+        if (done) return;
+        var chunk = decoder.decode(value, { stream: true });
+        chunk.split('\n\n').forEach(function (line) {
+          if (!line.startsWith('data:')) return;
+          var payload;
+          try { payload = JSON.parse(line.slice(5)); } catch (e) { return; }
+          if (payload.delta) {
+            full += payload.delta;
+            var isUserNearBottom = true;
+            placeholder.innerHTML = '<div class="md">' + ymMd(full) + '</div>';
+            area.scrollTop = area.scrollHeight;
+          }
+          if (payload.done) {
+            ymLog('resp', 'chat', { role: 'assistant', content: full });
+            placeholder.removeAttribute('id');
+            row.querySelector('.ym_bubble').innerHTML = '<div class="md">' + ymMd(full) + '</div><div class="ym_bubble_time">' + new Date().toLocaleTimeString('zh-CN', { hour12: false }) + '</div>';
+            finishSend();
+          }
+        });
+        return read();
+      });
+    }
+    return read();
+  }).catch(function (e) {
+    if (e.name === 'AbortError') {
+      ymLog('error', 'chat', '用户中断了本次回复');
+      placeholder.innerHTML = '<span style="color:#999">（已中断生成）</span>';
+    } else {
+      ymLog('error', 'chat', e.message);
+      placeholder.innerHTML = '<span style="color:#F44336">出错了：' + e.message + '</span>';
+    }
+    placeholder.removeAttribute('id');
+    finishSend();
+  });
+}
+
+function stopSend() {
+  if (abortCtrl) abortCtrl.abort();
+}
+
+function finishSend() {
+  sending = false;
+  var btn = document.getElementById('ymSendBtn');
+  btn.textContent = '发送';
+  btn.classList.remove('stop');
+  abortCtrl = null;
+  refreshSessions();
+}
+
+// Enter 发送 / Shift+Enter 换行
+document.getElementById('ymInput').addEventListener('keydown', function (e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); onSend(); }
+});
+document.getElementById('ymInput').addEventListener('input', function () {
+  this.style.height = 'auto';
+  this.style.height = Math.min(this.scrollHeight, 100) + 'px';
+});
+
+function openDrawer() { document.getElementById('ymDrawer').classList.add('open'); document.getElementById('ymMask').style.display = 'block'; refreshSessions(); }
+function closeDrawer() { document.getElementById('ymDrawer').classList.remove('open'); document.getElementById('ymMask').style.display = 'none'; }
+
+loadModelTag();
+refreshSessions();
+</script>
+</body>
+</html>
