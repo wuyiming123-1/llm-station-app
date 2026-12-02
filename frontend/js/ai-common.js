@@ -394,10 +394,11 @@
       if (!text) return Promise.resolve({ code: 4001, msg: '评论内容不能为空', data: null });
       return ensureKey().then(function (key) {
         return directAnalyze(text, key).then(function (r) {
+          var record = { id: 'an_d' + Date.now(), text: text, result: r, traces: [], time: new Date().toLocaleString('zh-CN', { hour12: false }) };
           var hist = lsGet('ym_direct_anh', []);
-          hist.unshift(Object.assign({ id: 'an_d' + Date.now(), text: text, time: new Date().toLocaleString('zh-CN', { hour12: false }) }, r));
+          hist.unshift(record);
           lsSet('ym_direct_anh', hist.slice(0, 20));
-          return { code: 0, msg: 'ok', data: r };
+          return { code: 0, msg: 'ok', data: record };
         });
       });
     }
@@ -410,10 +411,11 @@
       if (!t2) return Promise.resolve({ code: 4001, msg: '请输入寄件描述', data: null });
       return ensureKey().then(function (key) {
         return directShipParse(t2, key).then(function (r) {
+          var record = { id: 'sp_d' + Date.now(), text: t2, result: r, time: new Date().toLocaleString('zh-CN', { hour12: false }) };
           var hist = lsGet('ym_direct_shh', []);
-          hist.unshift(Object.assign({ id: 'sp_d' + Date.now(), text: t2, time: new Date().toLocaleString('zh-CN', { hour12: false }) }, r));
+          hist.unshift(record);
           lsSet('ym_direct_shh', hist.slice(0, 20));
-          return { code: 0, msg: 'ok', data: { result: r } };
+          return { code: 0, msg: 'ok', data: record };
         });
       });
     }
