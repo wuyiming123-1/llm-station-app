@@ -125,7 +125,10 @@
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
       body: JSON.stringify({ model: SF_MODEL, messages: messages, temperature: opts.temperature == null ? 0.7 : opts.temperature, stream: false })
     }).then(function (r) { return r.json(); }).then(function (j) {
-      var content = (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || '';
+      if (j.error || !j.choices || !j.choices.length) {
+        throw new Error('大模型调用失败：' + (j.message || j.error && j.error.message || 'API 返回异常，请检查 API Key 与免费额度'));
+      }
+      var content = j.choices[0].message.content || '';
       ymLog('resp', 'sf-chat', { content: content, usage: j.usage || null });
       return content;
     });
@@ -137,7 +140,10 @@
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
       body: JSON.stringify({ model: SF_EMBED, input: inputs })
     }).then(function (r) { return r.json(); }).then(function (j) {
-      var vs = (j.data || []).map(function (d) { return d.embedding; });
+      if (j.error || j.message || !j.data || !j.data.length) {
+        throw new Error('向量化失败：' + (j.message || j.error && j.error.message || 'API 返回异常，请检查 API Key 是否有效'));
+      }
+      var vs = j.data.map(function (d) { return d.embedding; });
       ymLog('resp', 'sf-embed', { count: vs.length, dim: vs[0] ? vs[0].length : 0 });
       return vs;
     });
@@ -227,6 +233,9 @@
           })(chunks.slice(i, i + 16));
         }
         return chain.then(function () {
+          if (embeddings.length !== chunks.length || !embeddings[0]) {
+            return { code: 5002, msg: '向量化失败：请检查 API Key 是否正确、账户是否有免费额度', data: null };
+          }
           var docs = lsGet('ym_direct_kb', []);
           var doc = { id: 'kb_d' + Date.now(), name: file.name, size: file.size, chunks: chunks.map(function (t, i2) { return { text: t, embedding: embeddings[i2] }; }), createdAt: new Date().toISOString() };
           docs.unshift(doc);
@@ -370,7 +379,15 @@
       return ensureKey().then(function (key) {
         return sfEmbed([q], key).then(function (vs) {
           var qv = vs[0], candidates = [];
-          kb.forEach(function (d) { d.chunks.forEach(function (c, idx) { candidates.push({ doc: d.name, idx: idx, text: c.text, score: cosine(qv, c.embedding) }); }); });
+          kb.forEach(function (d) {
+            d.chunks.forEach(function (c) {
+              if (!c.embedding) return; // 跳过无向量的坏数据
+              candidates.push({ doc: d.name, text: c.text, score: cosine(qv, c.embedding) });
+            });
+          });
+          if (!candidates.length) {
+            return { code: 4005, msg: '知识库文档缺少向量数据（可能是旧版本或Key无效时上传），请删除后重新上传', data: null };
+          }
           candidates.sort(function (a, b) { return b.score - a.score; });
           var top = candidates.slice(0, 4);
           var context = top.map(function (c, i) { return '【片段' + (i + 1) + '｜来源:' + c.doc + '｜相似度:' + c.score.toFixed(3) + '】\n' + c.text; }).join('\n\n');
