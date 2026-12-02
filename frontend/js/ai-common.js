@@ -116,6 +116,8 @@
     return keyPromise;
   }
   window.ymClearKey = function () { try { localStorage.removeItem('ym_sf_key'); } catch (e) { } };
+  // 清除旧 Key 并立即弹出重新输入弹窗（返回 Promise，输入保存后 resolve）
+  window.ymResetKey = function () { window.ymClearKey(); keyPromise = null; return ensureKey(); };
 
   function sfChat(messages, opts, key) {
     opts = opts || {};
