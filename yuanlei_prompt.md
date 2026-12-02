@@ -7,3 +7,4 @@
 2026-11-28 21:00 | 编写前端四个AI页面：ai-chat.html（会话抽屉、气泡、Enter发送Shift+Enter换行、流式打字、停止中断、Markdown渲染、控制台日志镜像抽屉）；kb.html（上传进度状态、文档列表删除、问答带引用来源、历史记录）；analysis.html（三个示例、情感徽章置信度进度条、维度标签、实体抽取、JSON高亮、重试/兜底提示）；ai-send.html（自然语言→自动填表、缺失字段黄色高亮、AI建议提示、提交校验）。公共脚本ai-common.js负责console.log镜像、fetch封装、Markdown渲染、JSON高亮。所有AI入口加入index.html（首页快捷区、消息页邻里问问、我的页我的客服、寄件页AI寄件、后台管理AI工具区）。 | GLM-5.3-Flash
 
 2026-11-28 21:15 | 修复：harness路由挂载前缀（/api/analyze → /api）；multer中文文件名latin1乱码转UTF-8；补充evidence.html终端取证页回放/api/logs真实日志。 | GLM-5.3-Flash
+2026-12-02 13:40 | 首页按菜鸟APP首页截图一比一复原：蓝色头部搜索栏+取包裹/寄包裹/同城闪送/出库码四图标、裹酱积分/万人团/欢乐赢红包/菜鸟回收/更多五宫格卡片、周三领8元券包横幅、查收5/寄退0+运输中/近日签收/全部包裹分组列表，底部五图标Tab栏不变，其余页面不变 | GLM-5.3-Flash
