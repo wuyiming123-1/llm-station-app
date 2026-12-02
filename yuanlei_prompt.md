@@ -8,3 +8,4 @@
 
 2026-11-28 21:15 | 修复：harness路由挂载前缀（/api/analyze → /api）；multer中文文件名latin1乱码转UTF-8；补充evidence.html终端取证页回放/api/logs真实日志。 | GLM-5.3-Flash
 2026-12-02 13:40 | 首页按菜鸟APP首页截图一比一复原：蓝色头部搜索栏+取包裹/寄包裹/同城闪送/出库码四图标、裹酱积分/万人团/欢乐赢红包/菜鸟回收/更多五宫格卡片、周三领8元券包横幅、查收5/寄退0+运输中/近日签收/全部包裹分组列表，底部五图标Tab栏不变，其余页面不变 | GLM-5.3-Flash
+2026-12-02 14:00 | 发布GitHub Pages：根目录加index.html跳转frontend/index.html + .nojekyll | GLM-5.3-Flash
