@@ -1,5 +1,38 @@
 [
   {
+    "id": "sh_mx0hsgv81lmk",
+    "text": "帮我寄一箱零食给我妈，她手机13912345678，地址大连市沙河口区幸福小区3号楼，大概5公斤，怕压写易碎",
+    "result": {
+      "sender_name": null,
+      "sender_phone": null,
+      "sender_address": null,
+      "receiver_name": "妈",
+      "receiver_phone": "13912345678",
+      "receiver_address": "大连市沙河口区幸福小区3号楼",
+      "item_type": "食品",
+      "weight_kg": 5,
+      "remark": "怕压",
+      "missing": [
+        "sender_name",
+        "sender_phone",
+        "sender_address"
+      ],
+      "advice": "请补充寄件人姓名、电话与地址"
+    },
+    "fieldLabels": {
+      "sender_name": "寄件人姓名",
+      "sender_phone": "寄件人电话",
+      "sender_address": "寄件地址",
+      "receiver_name": "收件人姓名",
+      "receiver_phone": "收件人电话",
+      "receiver_address": "收件地址",
+      "item_type": "物品类型",
+      "weight_kg": "重量(kg)",
+      "remark": "备注"
+    },
+    "time": "2026/11/28 22:15:08"
+  },
+  {
     "id": "sh_mx0g8x7r8o9k",
     "text": "帮我寄一箱零食给我妈，她手机13912345678，地址大连市沙河口区幸福小区3号楼，大概5公斤，怕压写易碎",
     "result": {

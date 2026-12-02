@@ -18,8 +18,8 @@
   <div class="ym_body">
     <!-- 上传模块 -->
     <div class="ym_card">
-      <div class="ym_card_title">📁 知识库文件上传 <span class="tag">TXT / MD / PDF</span></div>
-      <input type="file" id="ymFile" accept=".txt,.md,.pdf" style="display:none" onchange="uploadFile()">
+      <div class="ym_card_title">📁 知识库文件上传 <span class="tag">TXT / MD / DOCX(Word) / PDF</span></div>
+      <input type="file" id="ymFile" accept=".txt,.md,.pdf,.docx" style="display:none" onchange="uploadFile()">
       <button class="ym_btn" id="ymUploadBtn" onclick="document.getElementById('ymFile').click()">选择文件上传</button>
       <div class="ym_muted" id="ymUploadStatus" style="margin-top:8px">支持驿站规章制度、快递须知等文档，解析后自动切分与向量化入库</div>
     </div>
@@ -74,13 +74,21 @@ function uploadFile() {
   status.textContent = '⏳ 正在上传并解析：' + file.name + '（解析 → 切分 → 向量化 → 入库）';
   document.getElementById('ymUploadBtn').disabled = true;
   ymLog('req', 'kb-upload', { name: file.name, size: file.size, type: file.type });
-  var fd = new FormData();
-  fd.append('file', file);
   var started = Date.now();
-  fetch('/api/kb/upload', { method: 'POST', body: fd })
-    .then(function (r) { return r.json(); })
-    .then(function (json) {
-      ymLog('resp', 'kb-upload', Object.assign({}, json, { costMs: Date.now() - started }));
+  ymIsDirect().then(function (direct) {
+    var p;
+    if (direct) {
+      // 在线直连模式：浏览器本地解析 + 向量化（DOCX 用原生 DecompressionStream 解析）
+      p = ymDirectKbUpload(file).then(function (json) { return Object.assign(json, { costMs: Date.now() - started }); });
+    } else {
+      var fd = new FormData();
+      fd.append('file', file);
+      p = fetch('/api/kb/upload', { method: 'POST', body: fd })
+        .then(function (r) { return r.json(); })
+        .then(function (json) { return Object.assign(json, { costMs: Date.now() - started }); });
+    }
+    return p.then(function (json) {
+      ymLog('resp', 'kb-upload', json);
       if (json.code === 0) {
         status.textContent = '✅ 入库成功：' + json.data.name + '，切分 ' + json.data.chunkCount + ' 个片段并向量化';
         ymToast('文档入库成功');
@@ -91,8 +99,8 @@ function uploadFile() {
       fileInput.value = '';
       document.getElementById('ymUploadBtn').disabled = false;
       refreshDocs();
-    })
-    .catch(function (e) {
+    });
+  }).catch(function (e) {
       ymLog('error', 'kb-upload', e.message);
       status.textContent = '❌ 上传失败：' + e.message;
       document.getElementById('ymUploadBtn').disabled = false;

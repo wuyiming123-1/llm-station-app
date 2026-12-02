@@ -1,5 +1,35 @@
 [
   {
+    "id": "ha_mx0hs396m8na",
+    "text": "面膜收到了，包装很严实没有破损，敷完皮肤水水的，物流也快，第二天就到了，会回购！",
+    "result": {
+      "sentiment": "positive",
+      "confidence": 0.95,
+      "aspects": [
+        "包装",
+        "口味",
+        "物流"
+      ],
+      "entities": [
+        {
+          "name": "面膜",
+          "type": "product"
+        }
+      ],
+      "summary": "包装严实，使用效果好，物流快",
+      "need_review": false,
+      "reviewed_at": "2026/11/28 22:14:51",
+      "retries": 0
+    },
+    "traces": [
+      {
+        "attempt": 1,
+        "raw": "{\n  \"sentiment\": \"positive\",\n  \"confidence\": 0.95,\n  \"aspects\": [\"包装\", \"口味\", \"物流\"],\n  \"entities\": [{\"name\": \"面膜\", \"type\": \"product\"}],\n  \"summary\": \"包装严实，使用效果好，物流快\",\n  \"need_review\": false\n}"
+      }
+    ],
+    "time": "2026/11/28 22:14:51"
+  },
+  {
     "id": "ha_mx0g83cfo35u",
     "text": "面膜收到了，包装很严实没有破损，敷完皮肤水水的，物流也快，第二天就到了，会回购！",
     "result": {

@@ -173,41 +173,56 @@ function sendStream(text) {
   var full = '';
   var placeholder = document.getElementById('ymPlaceholder');
 
-  ymLog('req', 'chat', { path: '/api/ai/chat', sessionId: currentSessionId, message: text, stream: true });
-  fetch('/api/ai/chat', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ sessionId: currentSessionId, message: text, stream: true }),
-    signal: abortCtrl.signal
-  }).then(function (resp) {
-    var reader = resp.body.getReader();
-    var decoder = new TextDecoder();
-    function read() {
-      return reader.read().then(function (_a) {
-        var done = _a.done, value = _a.value;
-        if (done) return;
-        var chunk = decoder.decode(value, { stream: true });
-        chunk.split('\n\n').forEach(function (line) {
-          if (!line.startsWith('data:')) return;
-          var payload;
-          try { payload = JSON.parse(line.slice(5)); } catch (e) { return; }
-          if (payload.delta) {
-            full += payload.delta;
-            var isUserNearBottom = true;
-            placeholder.innerHTML = '<div class="md">' + ymMd(full) + '</div>';
-            area.scrollTop = area.scrollHeight;
-          }
-          if (payload.done) {
-            ymLog('resp', 'chat', { role: 'assistant', content: full });
-            placeholder.removeAttribute('id');
-            row.querySelector('.ym_bubble').innerHTML = '<div class="md">' + ymMd(full) + '</div><div class="ym_bubble_time">' + new Date().toLocaleTimeString('zh-CN', { hour12: false }) + '</div>';
-            finishSend();
-          }
-        });
-        return read();
+  ymLog('req', 'chat', { sessionId: currentSessionId, message: text, stream: true });
+
+  ymIsDirect().then(function (direct) {
+    if (direct) {
+      // 在线直连模式：浏览器直接调用大模型（SSE 流式）
+      return ymDirectChatStream(currentSessionId, text, function (delta) {
+        full += delta;
+        placeholder.innerHTML = '<div class="md">' + ymMd(full) + '</div>';
+        area.scrollTop = area.scrollHeight;
+      }, abortCtrl.signal).then(function () {
+        placeholder.removeAttribute('id');
+        row.querySelector('.ym_bubble').innerHTML = '<div class="md">' + ymMd(full) + '</div><div class="ym_bubble_time">' + new Date().toLocaleTimeString('zh-CN', { hour12: false }) + '</div>';
+        finishSend();
       });
     }
-    return read();
+    // 本地后端模式：/api/ai/chat SSE 流式
+    return fetch('/api/ai/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ sessionId: currentSessionId, message: text, stream: true }),
+      signal: abortCtrl.signal
+    }).then(function (resp) {
+      var reader = resp.body.getReader();
+      var decoder = new TextDecoder();
+      function read() {
+        return reader.read().then(function (_a) {
+          var done = _a.done, value = _a.value;
+          if (done) return;
+          var chunk = decoder.decode(value, { stream: true });
+          chunk.split('\n\n').forEach(function (line) {
+            if (!line.startsWith('data:')) return;
+            var payload;
+            try { payload = JSON.parse(line.slice(5)); } catch (e) { return; }
+            if (payload.delta) {
+              full += payload.delta;
+              placeholder.innerHTML = '<div class="md">' + ymMd(full) + '</div>';
+              area.scrollTop = area.scrollHeight;
+            }
+            if (payload.done) {
+              ymLog('resp', 'chat', { role: 'assistant', content: full });
+              placeholder.removeAttribute('id');
+              row.querySelector('.ym_bubble').innerHTML = '<div class="md">' + ymMd(full) + '</div><div class="ym_bubble_time">' + new Date().toLocaleTimeString('zh-CN', { hour12: false }) + '</div>';
+              finishSend();
+            }
+          });
+          return read();
+        });
+      }
+      return read();
+    });
   }).catch(function (e) {
     if (e.name === 'AbortError') {
       ymLog('error', 'chat', '用户中断了本次回复');

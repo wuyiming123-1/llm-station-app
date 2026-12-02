@@ -3,6 +3,7 @@ const express = require('express');
 const multer = require('multer');
 const fs = require('fs');
 const path = require('path');
+const zlib = require('zlib');
 const store = require('../lib/store');
 const llm = require('../lib/llm');
 
@@ -16,8 +17,8 @@ const upload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: 8 * 1024 * 1024 },
   fileFilter: (req, file, cb) => {
-    const ok = /\.(txt|md|pdf)$/i.test(file.originalname);
-    cb(ok ? null : new Error('仅支持 TXT / MD / PDF 文件'), ok);
+    const ok = /\.(txt|md|pdf|docx)$/i.test(file.originalname);
+    cb(ok ? null : new Error('仅支持 TXT / MD / DOCX(Word) / PDF 文件'), ok);
   }
 });
 
@@ -38,11 +39,52 @@ function splitText(text) {
   return chunks.map(t => t.trim()).filter(t => t.length > 10);
 }
 
+// 解析 .docx（Word）：原生 ZIP 解析 + zlib.inflateRawSync 解压 word/document.xml，无第三方依赖
+function docxText(buffer) {
+  let eocd = -1;
+  for (let i = buffer.length - 22; i >= Math.max(0, buffer.length - 65557); i--) {
+    if (buffer.readUInt32LE(i) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd < 0) throw new Error('ZIP 结构未找到（不是有效的 docx）');
+  const count = buffer.readUInt16LE(eocd + 10);
+  let p = buffer.readUInt32LE(eocd + 16);
+  for (let e = 0; e < count; e++) {
+    if (buffer.readUInt32LE(p) !== 0x02014b50) break;
+    const method = buffer.readUInt16LE(p + 10);
+    const csize = buffer.readUInt32LE(p + 20);
+    const nlen = buffer.readUInt16LE(p + 28);
+    const elen = buffer.readUInt16LE(p + 30);
+    const clen = buffer.readUInt16LE(p + 32);
+    const lho = buffer.readUInt32LE(p + 42);
+    const name = buffer.slice(p + 46, p + 46 + nlen).toString('utf8');
+    if (name === 'word/document.xml') {
+      const n2 = buffer.readUInt16LE(lho + 26);
+      const e2 = buffer.readUInt16LE(lho + 28);
+      const start = lho + 30 + n2 + e2;
+      const data = buffer.slice(start, start + csize);
+      const xml = method === 0 ? data.toString('utf8') : zlib.inflateRawSync(data).toString('utf8');
+      return xml
+        .replace(/<w:tab[^>]*\/>/g, '\t')
+        .replace(/<w:br[^>]*\/>/g, '\n')
+        .replace(/<\/w:p>/g, '\n')
+        .replace(/<[^>]+>/g, '')
+        .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim();
+    }
+    p += 46 + nlen + elen + clen;
+  }
+  throw new Error('未找到 word/document.xml');
+}
+
 async function extractText(file) {
   if (/\.pdf$/i.test(file.originalname)) {
     const pdfParse = require('pdf-parse');
     const pdf = await pdfParse(file.buffer);
     return pdf.text || '';
+  }
+  if (/\.docx$/i.test(file.originalname)) {
+    return docxText(file.buffer);
   }
   return file.buffer.toString('utf8');
 }

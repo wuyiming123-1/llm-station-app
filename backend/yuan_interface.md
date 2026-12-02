@@ -100,3 +100,8 @@
 
 ## 变更记录
 - 2026-11-28 初版：完成上述 14 个接口的设计与实现。
+
+## 七、浏览器直连模式（GitHub Pages 纯静态部署）
+- ai-common.js 检测 /api/health 不可达时自动切换直连模式：前端模拟全部 /api 接口，浏览器直接调用硅基流动 API（Key 由用户弹窗输入，仅存 localStorage）
+- 会话/知识库/历史数据存 localStorage；聊天为 SSE 流式（ymDirectChatStream）；知识库上传支持 TXT/MD/DOCX（PDF 仅本地模式）
+- 新增能力：知识库上传支持 Word 文档（.docx），后端用原生 ZIP+zlib 解析 word/document.xml，前端用 DecompressionStream 解析
