@@ -29,7 +29,35 @@
     if (type === 'error') console.error('[' + tag + ']', data);
     else console.log('[' + tag + ']', data);
     appendLog(type === 'error' ? 'err' : type, tag, text);
+    // 写入取证日志环形缓冲（供 evidence.html 在线直连模式回放）
+    try {
+      var typeMap = { req: 'request', resp: 'response', error: 'error', info: 'info' };
+      var payload = data;
+      var ps = JSON.stringify(payload);
+      if (ps && ps.length > 8000) payload = { summary: ps.slice(0, 8000) + '…(截断)' };
+      var logs = lsGet('ym_direct_logs', []);
+      logs.unshift({
+        id: 'lg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        time: new Date().toLocaleString('zh-CN', { hour12: false }),
+        type: typeMap[type] || type,
+        tag: normTag(tag, data && data.path),
+        payload: payload
+      });
+      lsSet('ym_direct_logs', logs.slice(0, 200));
+    } catch (e) { }
   };
+
+  // 归一化标签：与后端取证标签对齐（chat/rag/harness/ship/embed）
+  function normTag(tag, path) {
+    var t = String(tag || '').toLowerCase();
+    var s = t + ' ' + String(path || '').toLowerCase();
+    if (s.indexOf('embed') >= 0) return 'embed';
+    if (s.indexOf('chat') >= 0) return 'chat';
+    if (s.indexOf('harness') >= 0 || s.indexOf('analy') >= 0) return 'harness';
+    if (s.indexOf('ship') >= 0) return 'ship';
+    if (s.indexOf('kb') >= 0 || s.indexOf('rag') >= 0) return 'rag';
+    return t || 'info';
+  }
 
   // ---------- 后端可达性检测（缓存结果） ----------
   var backendPromise = null;
@@ -119,9 +147,10 @@
   // 清除旧 Key 并立即弹出重新输入弹窗（返回 Promise，输入保存后 resolve）
   window.ymResetKey = function () { window.ymClearKey(); keyPromise = null; return ensureKey(); };
 
-  function sfChat(messages, opts, key) {
+  function sfChat(messages, opts, key, tag) {
     opts = opts || {};
-    ymLog('req', 'sf-chat', { model: SF_MODEL, temperature: opts.temperature == null ? 0.7 : opts.temperature, messages: messages });
+    tag = tag || 'sf-chat';
+    ymLog('req', tag, { model: SF_MODEL, temperature: opts.temperature == null ? 0.7 : opts.temperature, messages: messages });
     return fetch(SF_BASE + '/chat/completions', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
@@ -131,11 +160,12 @@
         throw new Error('大模型调用失败：' + (j.message || j.error && j.error.message || 'API 返回异常，请检查 API Key 与免费额度'));
       }
       var content = j.choices[0].message.content || '';
-      ymLog('resp', 'sf-chat', { content: content, usage: j.usage || null });
+      ymLog('resp', tag, { content: content, usage: j.usage || null });
       return content;
     });
   }
-  function sfEmbed(inputs, key) {
+  function sfEmbed(inputs, key, tag) {
+    tag = tag || 'sf-embed';
     ymLog('req', 'sf-embed', { model: SF_EMBED, inputs: inputs.map(function (t) { return t.slice(0, 40) + '…'; }) });
     return fetch(SF_BASE + '/embeddings', {
       method: 'POST',
@@ -146,7 +176,7 @@
         throw new Error('向量化失败：' + (j.message || j.error && j.error.message || 'API 返回异常，请检查 API Key 是否有效'));
       }
       var vs = j.data.map(function (d) { return d.embedding; });
-      ymLog('resp', 'sf-embed', { count: vs.length, dim: vs[0] ? vs[0].length : 0 });
+      ymLog('resp', tag, { count: vs.length, dim: vs[0] ? vs[0].length : 0 });
       return vs;
     });
   }
@@ -231,7 +261,7 @@
         var chain = Promise.resolve();
         for (var i = 0; i < chunks.length; i += 16) {
           (function (batch) {
-            chain = chain.then(function () { return sfEmbed(batch, key).then(function (vs) { embeddings.push.apply(embeddings, vs); }); });
+            chain = chain.then(function () { return sfEmbed(batch, key, 'embed').then(function (vs) { embeddings.push.apply(embeddings, vs); }); });
           })(chunks.slice(i, i + 16));
         }
         return chain.then(function () {
@@ -267,11 +297,11 @@
       '{"sentiment":"positive|neutral|negative","confidence":0到1的小数,"aspects":["涉及方面，如物流/包装/口味/服务"],"entities":[{"name":"实体名","type":"brand|product|person|location|other"}],"summary":"一句话摘要","need_review":false}\n' +
       '评论：' + text;
     function attempt(messages) {
-      return sfChat(messages, { temperature: 0.2 }, key).then(extractJson);
+      return sfChat(messages, { temperature: 0.2 }, key, 'harness').then(extractJson);
     }
     var messages = [{ role: 'user', content: schema }];
     return attempt(messages).catch(function (e1) {
-      ymLog('error', 'analyze-retry', e1.message);
+      ymLog('error', 'harness', e1.message);
       return attempt(messages.concat([{ role: 'user', content: '上面的输出不是合法JSON或不符合Schema，请重新严格只输出符合约定的JSON。' }])).then(function (j) {
         j.retries = 1; return j;
       });
@@ -286,7 +316,7 @@
       j.retries = j.retries || 0; j.fallback = false; j.need_review = !!j.need_review;
       return j;
     }).catch(function (e2) {
-      ymLog('error', 'analyze-fallback', e2.message);
+      ymLog('error', 'harness', e2.message);
       return analyzeFallback(text);
     });
   }
@@ -296,11 +326,11 @@
       '{"sender_name":null或字符串,"sender_phone":null或11位手机号,"sender_address":null或字符串,"receiver_name":null或字符串,"receiver_phone":null或11位手机号,"receiver_address":null或字符串,"item_type":"物品类型","weight_kg":null或数字,"remark":null或字符串,"advice":"给用户的补充提示"}\n' +
       '未提及的字段一律填null。文本：' + text;
     function attempt(messages) {
-      return sfChat(messages, { temperature: 0.2 }, key).then(extractJson);
+      return sfChat(messages, { temperature: 0.2 }, key, 'ship').then(extractJson);
     }
     var messages = [{ role: 'user', content: schema }];
     return attempt(messages).catch(function (e1) {
-      ymLog('error', 'ship-retry', e1.message);
+      ymLog('error', 'ship', e1.message);
       return attempt(messages.concat([{ role: 'user', content: '上面的输出不是合法JSON，请重新严格只输出JSON。' }]));
     }).then(function (j) {
       ['sender_phone', 'receiver_phone'].forEach(function (k) {
@@ -317,6 +347,16 @@
 
   function handleDirect(method, path, body) {
     var p = path.split('?')[0];
+    var query = {};
+    var qm = path.split('?')[1];
+    if (qm) qm.split('&').forEach(function (kv) { var a = kv.split('='); query[decodeURIComponent(a[0])] = decodeURIComponent(a[1] || ''); });
+    // 取证日志回放（evidence.html）
+    if (p === '/api/logs' && method === 'GET') {
+      var limit = parseInt(query.limit || '100', 10) || 100;
+      var logs = lsGet('ym_direct_logs', []);
+      if (query.tag) logs = logs.filter(function (l) { return l.tag === query.tag; });
+      return Promise.resolve({ code: 0, msg: 'ok', data: logs.slice(0, limit) });
+    }
     // 健康检查
     if (p === '/api/health') {
       return Promise.resolve({ code: 0, msg: 'ok', data: { port: 'direct', model: SF_MODEL + '（浏览器直连）', time: nowTime() } });
@@ -356,7 +396,7 @@
       var sys = { role: 'system', content: '你是"邻里驿站"快递驿站的智能客服小驿。用中文简洁、友好地回答关于取件码、寄件、运费、包裹保管、超时收费、理赔等问题；不确定的信息如实说明。适度使用 Markdown。' };
       var history = s3.messages.slice(-20).map(function (m) { return { role: m.role, content: m.content }; });
       return ensureKey().then(function (key) {
-        return sfChat([sys].concat(history), { temperature: 0.7 }, key).then(function (content) {
+        return sfChat([sys].concat(history), { temperature: 0.7 }, key, 'chat').then(function (content) {
           s3.messages.push({ role: 'assistant', content: content, time: nowTime() });
           lsSet('ym_direct_sessions', sessions);
           return { code: 0, msg: 'ok', data: { reply: content, sessionId: sid } };
@@ -379,7 +419,7 @@
       var kb = lsGet('ym_direct_kb', []);
       if (!kb.length) return Promise.resolve({ code: 4005, msg: '知识库为空，请先上传文档', data: null });
       return ensureKey().then(function (key) {
-        return sfEmbed([q], key).then(function (vs) {
+        return sfEmbed([q], key, 'embed').then(function (vs) {
           var qv = vs[0], candidates = [];
           kb.forEach(function (d) {
             d.chunks.forEach(function (c) {
@@ -394,7 +434,7 @@
           var top = candidates.slice(0, 4);
           var context = top.map(function (c, i) { return '【片段' + (i + 1) + '｜来源:' + c.doc + '｜相似度:' + c.score.toFixed(3) + '】\n' + c.text; }).join('\n\n');
           var sys = { role: 'system', content: '你是"邻里驿站知识库问答助手"。请只依据下面提供的【知识库片段】回答用户问题。要求：1) 答案必须来自知识库片段，不得编造；2) 引用时在句末标注 [来源n]；3) 若知识库中没有相关内容，回答"知识库中暂无相关内容，建议咨询驿站前台"。4) 用中文简洁回答，支持 Markdown。' };
-          return sfChat([sys, { role: 'user', content: '知识库片段：\n' + context + '\n\n用户问题：' + q }], { temperature: 0.3 }, key).then(function (answer) {
+          return sfChat([sys, { role: 'user', content: '知识库片段：\n' + context + '\n\n用户问题：' + q }], { temperature: 0.3 }, key, 'rag').then(function (answer) {
             var sources = top.map(function (c) { return { doc: c.doc, score: Number(c.score.toFixed(4)), snippet: c.text.slice(0, 120) }; });
             var hist = lsGet('ym_direct_kbh', []);
             hist.unshift({ id: 'qa_d' + Date.now(), question: q, answer: answer, sources: sources, time: new Date().toLocaleString('zh-CN', { hour12: false }) });
@@ -455,7 +495,7 @@
       var sys = { role: 'system', content: '你是"邻里驿站"快递驿站的智能客服小驿。用中文简洁、友好地回答关于取件码、寄件、运费、包裹保管、超时收费、理赔等问题；不确定的信息如实说明。适度使用 Markdown。' };
       var history = sess.messages.slice(-20).map(function (m) { return { role: m.role, content: m.content }; });
       var messages = [sys].concat(history);
-      ymLog('req', 'chat-direct', { model: SF_MODEL, stream: true, messages: messages });
+      ymLog('req', 'chat', { model: SF_MODEL, stream: true, messages: messages });
       return fetch(SF_BASE + '/chat/completions', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
@@ -471,7 +511,7 @@
             if (done) {
               sess.messages.push({ role: 'assistant', content: full, time: nowTime() });
               lsSet('ym_direct_sessions', sessions);
-              ymLog('resp', 'chat-direct', { role: 'assistant', content: full });
+              ymLog('resp', 'chat', { role: 'assistant', content: full });
               return full;
             }
             decoder.decode(value, { stream: true }).split('\n').forEach(function (line) {
