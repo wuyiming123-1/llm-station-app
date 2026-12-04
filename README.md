@@ -8,7 +8,8 @@
 > 学号：24002120305　姓名：吴一鸣　班级：电子商务24003班
 > 课程：高级网页设计I · LLM应用设计　　选题：自选题（模仿菜鸟裹裹社区快递驿站App）
 
-- **在线演示**：https://37nni51soq8z7gt0ams.traesite.cn （云端部署版，数据源为内置内存测试数据）
+- **在线演示（GitHub Pages）**：https://wuyiming123-1.github.io/llm-station-app/ （静态托管 + 前端演示模式，接口由内置数据模拟）
+- **在线演示（全功能版）**：https://37nni51soq8z7gt0ams.traesite.cn （云端 Node.js 部署，内存数据源）
 - **Git 仓库**：https://github.com/wuyiming123-1/llm-station-app
 
 基于《邻里驿站》的**移动端网站**：前台 9 页 + 后台管理 1 页，Node.js + Express + MySQL 前后端分离，接入大模型实现 AI 智能客服。

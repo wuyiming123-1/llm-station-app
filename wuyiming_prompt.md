@@ -60,3 +60,8 @@ apl key 是sk-b91d...(完整Key已写入 backend/.env，本记录不保留明文
 
 我要的是我的软件网站在线链接
 （产出：后端增加数据访问层双驱动（MySQL/内存），云端部署成功 https://37nni51soq8z7gt0ams.traesite.cn ，公开访问，lockfile 切换官方源，package-lock 主机替换）
+
+### 指令 11：GitHub Pages 发布
+
+我要的在github发布的在线网址呀
+（产出：前端新增演示模式 wym_mock.js（后端不可达时自动回退内置数据），gh-pages 分支发布，GitHub Pages 源切换成功，https://wuyiming123-1.github.io/llm-station-app/ 在线可访问）
