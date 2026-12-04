@@ -1,0 +1,7 @@
+Starting wym backend at http://localhost:8305 ...
+
+> wym-backend@1.0.0 start
+> node wym_server.js
+
+◇ injected env (4) from .env
+wym server is running at http://localhost:8305

@@ -11,4 +11,11 @@ const wym_index_controller = require('../controllers/wym_index');
 // 健康检查接口，用于验证前后端联通
 wym_router.get('/wym_health', wym_index_controller.wym_health);
 
+// 各业务模块路由
+wym_router.use('/user', require('./wym_user'));
+wym_router.use('/packages', require('./wym_package'));
+wym_router.use('/orders', require('./wym_order'));
+wym_router.use('/admin', require('./wym_admin'));
+wym_router.use('/ai', require('./wym_ai'));
+
 module.exports = wym_router;

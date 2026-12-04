@@ -14,8 +14,8 @@ const WYM_PORT = 8305;
 // 开放全部跨域（仅用于课程作业）
 wym_app.use(cors());
 
-// 解析 JSON 请求体
-wym_app.use(express.json());
+// 解析 JSON 请求体（知识库文件上传需要较大体积限制）
+wym_app.use(express.json({ limit: '2mb' }));
 
 // 托管前端静态资源目录
 wym_app.use(express.static(path.join(__dirname, '..', 'frontend')));
