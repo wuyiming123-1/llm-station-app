@@ -2,10 +2,10 @@
  * 姓名：吴一鸣 | 学号：24002120305
  * 时间：2026-12-04 | 大模型：GLM-5.3-FlashX
  *
- * 后台管理控制器：包裹 / 分类 / 用户 三实体的增删改查（列表含搜索与分页）
+ * 后台管理控制器：包裹 / 分类 / 用户 三实体的增删改查（通过数据访问层，支持双数据源）
  * 所有接口均需登录（路由层挂 wym_requireLogin）
  */
-const wym_db = require('../config/wym_db');
+const wym_store = require('../models/wym_store');
 const { wym_hashPassword } = require('../utils/wym_auth');
 
 // 分页与搜索参数
@@ -21,17 +21,9 @@ function wym_parsePage(query, defSize) {
 async function wym_parcelList(req, res) {
   const { page, size, offset } = wym_parsePage(req.query, 8);
   const kw = (req.query.kw || '').trim();
-  const where = kw ? 'WHERE p.title LIKE ? OR p.sender LIKE ?' : '';
-  const params = kw ? ['%' + kw + '%', '%' + kw + '%'] : [];
   try {
-    const [totalRows] = await wym_db.query(
-      `SELECT COUNT(*) AS total FROM wym_parcel p ${where}`, params);
-    const [list] = await wym_db.query(
-      `SELECT p.*, c.name AS category_name FROM wym_parcel p
-       LEFT JOIN wym_category c ON p.category_id = c.id
-       ${where} ORDER BY p.id DESC LIMIT ? OFFSET ?`,
-      params.concat([size, offset]));
-    res.json({ code: 0, msg: 'ok', data: { total: totalRows[0].total, page, size, list } });
+    const data = await wym_store.adminParcelList(kw, { offset, limit: size });
+    res.json({ code: 0, msg: 'ok', data: { total: data.total, page, size, list: data.list } });
   } catch (err) {
     res.json({ code: 1, msg: '查询失败: ' + err.message, data: null });
   }
@@ -44,12 +36,8 @@ async function wym_parcelAdd(req, res) {
     return res.json({ code: 1, msg: '包裹名称和分类不能为空', data: null });
   }
   try {
-    const [result] = await wym_db.query(
-      `INSERT INTO wym_parcel (title, category_id, sender, pickup_code, weight, price, status, image, description)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      [title, category_id, sender || '', pickup_code || '', weight || 0, price || 0,
-       status || 0, image || '', description || '']);
-    res.json({ code: 0, msg: '新增成功', data: { id: result.insertId } });
+    const id = await wym_store.insertParcel({ title, category_id, sender, pickup_code, weight, price, status, image, description });
+    res.json({ code: 0, msg: '新增成功', data: { id } });
   } catch (err) {
     res.json({ code: 1, msg: '新增失败: ' + err.message, data: null });
   }
@@ -62,12 +50,8 @@ async function wym_parcelUpdate(req, res) {
     return res.json({ code: 1, msg: 'id、包裹名称和分类不能为空', data: null });
   }
   try {
-    const [result] = await wym_db.query(
-      `UPDATE wym_parcel SET title=?, category_id=?, sender=?, pickup_code=?, weight=?, price=?, status=?, image=?, description=?
-       WHERE id = ?`,
-      [title, category_id, sender || '', pickup_code || '', weight || 0, price || 0,
-       status || 0, image || '', description || '', id]);
-    if (result.affectedRows === 0) return res.json({ code: 1, msg: '包裹不存在', data: null });
+    const ok = await wym_store.updateParcel(Number(id), { title, category_id, sender, pickup_code, weight, price, status, image, description });
+    if (!ok) return res.json({ code: 1, msg: '包裹不存在', data: null });
     res.json({ code: 0, msg: '修改成功', data: null });
   } catch (err) {
     res.json({ code: 1, msg: '修改失败: ' + err.message, data: null });
@@ -79,9 +63,8 @@ async function wym_parcelDelete(req, res) {
   const id = parseInt(req.query.id);
   if (!id) return res.json({ code: 1, msg: '缺少参数 id', data: null });
   try {
-    await wym_db.query('DELETE FROM wym_comment WHERE parcel_id = ?', [id]);
-    const [result] = await wym_db.query('DELETE FROM wym_parcel WHERE id = ?', [id]);
-    if (result.affectedRows === 0) return res.json({ code: 1, msg: '包裹不存在', data: null });
+    const ok = await wym_store.deleteParcel(id);
+    if (!ok) return res.json({ code: 1, msg: '包裹不存在', data: null });
     res.json({ code: 0, msg: '删除成功', data: null });
   } catch (err) {
     res.json({ code: 1, msg: '删除失败: ' + err.message, data: null });
@@ -94,15 +77,9 @@ async function wym_parcelDelete(req, res) {
 async function wym_categoryList(req, res) {
   const { page, size, offset } = wym_parsePage(req.query, 8);
   const kw = (req.query.kw || '').trim();
-  const where = kw ? 'WHERE name LIKE ?' : '';
-  const params = kw ? ['%' + kw + '%'] : [];
   try {
-    const [totalRows] = await wym_db.query(
-      `SELECT COUNT(*) AS total FROM wym_category ${where}`, params);
-    const [list] = await wym_db.query(
-      `SELECT * FROM wym_category ${where} ORDER BY sort ASC LIMIT ? OFFSET ?`,
-      params.concat([size, offset]));
-    res.json({ code: 0, msg: 'ok', data: { total: totalRows[0].total, page, size, list } });
+    const data = await wym_store.adminCategoryList(kw, { offset, limit: size });
+    res.json({ code: 0, msg: 'ok', data: { total: data.total, page, size, list: data.list } });
   } catch (err) {
     res.json({ code: 1, msg: '查询失败: ' + err.message, data: null });
   }
@@ -113,10 +90,8 @@ async function wym_categoryAdd(req, res) {
   const { name, icon, sort } = req.body || {};
   if (!name) return res.json({ code: 1, msg: '分类名称不能为空', data: null });
   try {
-    const [result] = await wym_db.query(
-      'INSERT INTO wym_category (name, icon, sort) VALUES (?, ?, ?)',
-      [name, icon || '', parseInt(sort) || 0]);
-    res.json({ code: 0, msg: '新增成功', data: { id: result.insertId } });
+    const id = await wym_store.insertCategory({ name, icon, sort });
+    res.json({ code: 0, msg: '新增成功', data: { id } });
   } catch (err) {
     res.json({ code: 1, msg: '新增失败: ' + err.message, data: null });
   }
@@ -127,10 +102,8 @@ async function wym_categoryUpdate(req, res) {
   const { id, name, icon, sort } = req.body || {};
   if (!id || !name) return res.json({ code: 1, msg: 'id和分类名称不能为空', data: null });
   try {
-    const [result] = await wym_db.query(
-      'UPDATE wym_category SET name=?, icon=?, sort=? WHERE id = ?',
-      [name, icon || '', parseInt(sort) || 0, id]);
-    if (result.affectedRows === 0) return res.json({ code: 1, msg: '分类不存在', data: null });
+    const ok = await wym_store.updateCategory(Number(id), { name, icon, sort });
+    if (!ok) return res.json({ code: 1, msg: '分类不存在', data: null });
     res.json({ code: 0, msg: '修改成功', data: null });
   } catch (err) {
     res.json({ code: 1, msg: '修改失败: ' + err.message, data: null });
@@ -142,12 +115,12 @@ async function wym_categoryDelete(req, res) {
   const id = parseInt(req.query.id);
   if (!id) return res.json({ code: 1, msg: '缺少参数 id', data: null });
   try {
-    const [used] = await wym_db.query('SELECT COUNT(*) AS n FROM wym_parcel WHERE category_id = ?', [id]);
-    if (used[0].n > 0) {
-      return res.json({ code: 1, msg: '该分类下有 ' + used[0].n + ' 个包裹，无法删除', data: null });
+    const used = await wym_store.categoryInUse(id);
+    if (used > 0) {
+      return res.json({ code: 1, msg: '该分类下有 ' + used + ' 个包裹，无法删除', data: null });
     }
-    const [result] = await wym_db.query('DELETE FROM wym_category WHERE id = ?', [id]);
-    if (result.affectedRows === 0) return res.json({ code: 1, msg: '分类不存在', data: null });
+    const ok = await wym_store.deleteCategory(id);
+    if (!ok) return res.json({ code: 1, msg: '分类不存在', data: null });
     res.json({ code: 0, msg: '删除成功', data: null });
   } catch (err) {
     res.json({ code: 1, msg: '删除失败: ' + err.message, data: null });
@@ -160,16 +133,9 @@ async function wym_categoryDelete(req, res) {
 async function wym_userList(req, res) {
   const { page, size, offset } = wym_parsePage(req.query, 8);
   const kw = (req.query.kw || '').trim();
-  const where = kw ? 'WHERE username LIKE ? OR nickname LIKE ?' : '';
-  const params = kw ? ['%' + kw + '%', '%' + kw + '%'] : [];
   try {
-    const [totalRows] = await wym_db.query(
-      `SELECT COUNT(*) AS total FROM wym_user ${where}`, params);
-    const [list] = await wym_db.query(
-      `SELECT id, username, phone, nickname, role, created_at FROM wym_user
-       ${where} ORDER BY id ASC LIMIT ? OFFSET ?`,
-      params.concat([size, offset]));
-    res.json({ code: 0, msg: 'ok', data: { total: totalRows[0].total, page, size, list } });
+    const data = await wym_store.adminUserList(kw, { offset, limit: size });
+    res.json({ code: 0, msg: 'ok', data: { total: data.total, page, size, list: data.list } });
   } catch (err) {
     res.json({ code: 1, msg: '查询失败: ' + err.message, data: null });
   }
@@ -183,12 +149,12 @@ async function wym_userAdd(req, res) {
     return res.json({ code: 1, msg: '用户名须为3-20位字母、数字或下划线', data: null });
   }
   try {
-    const [exist] = await wym_db.query('SELECT id FROM wym_user WHERE username = ?', [username]);
-    if (exist.length > 0) return res.json({ code: 1, msg: '用户名已存在', data: null });
-    const [result] = await wym_db.query(
-      'INSERT INTO wym_user (username, password, phone, nickname, role) VALUES (?, ?, ?, ?, ?)',
-      [username, wym_hashPassword(password), phone || '', nickname || username, role === 1 ? 1 : 0]);
-    res.json({ code: 0, msg: '新增成功', data: { id: result.insertId } });
+    const exist = await wym_store.findUserByUsername(username);
+    if (exist) return res.json({ code: 1, msg: '用户名已存在', data: null });
+    const id = await wym_store.createUser({
+      username, passwordHash: wym_hashPassword(password), phone, nickname, role: role === 1 ? 1 : 0
+    });
+    res.json({ code: 0, msg: '新增成功', data: { id } });
   } catch (err) {
     res.json({ code: 1, msg: '新增失败: ' + err.message, data: null });
   }
@@ -199,16 +165,11 @@ async function wym_userUpdate(req, res) {
   const { id, phone, nickname, role, password } = req.body || {};
   if (!id) return res.json({ code: 1, msg: '缺少参数 id', data: null });
   try {
-    let sql = 'UPDATE wym_user SET phone=?, nickname=?, role=?';
-    const params = [phone || '', nickname || '', role === 1 ? 1 : 0];
-    if (password) {
-      sql += ', password=?';
-      params.push(wym_hashPassword(password));
-    }
-    sql += ' WHERE id = ?';
-    params.push(id);
-    const [result] = await wym_db.query(sql, params);
-    if (result.affectedRows === 0) return res.json({ code: 1, msg: '用户不存在', data: null });
+    const ok = await wym_store.updateUser(Number(id), {
+      phone, nickname, role: role === 1 ? 1 : 0,
+      passwordHash: password ? wym_hashPassword(password) : null
+    });
+    if (!ok) return res.json({ code: 1, msg: '用户不存在', data: null });
     res.json({ code: 0, msg: '修改成功', data: null });
   } catch (err) {
     res.json({ code: 1, msg: '修改失败: ' + err.message, data: null });
@@ -223,9 +184,8 @@ async function wym_userDelete(req, res) {
     return res.json({ code: 1, msg: '不能删除当前登录账号', data: null });
   }
   try {
-    await wym_db.query('DELETE FROM wym_comment WHERE user_id = ?', [id]);
-    const [result] = await wym_db.query('DELETE FROM wym_user WHERE id = ?', [id]);
-    if (result.affectedRows === 0) return res.json({ code: 1, msg: '用户不存在', data: null });
+    const ok = await wym_store.deleteUser(id);
+    if (!ok) return res.json({ code: 1, msg: '用户不存在', data: null });
     res.json({ code: 0, msg: '删除成功', data: null });
   } catch (err) {
     res.json({ code: 1, msg: '删除失败: ' + err.message, data: null });

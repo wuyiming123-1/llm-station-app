@@ -50,3 +50,13 @@ js不能是网络上的地址，都是本地地址，所有东西不能用第三
 
 apl key 是sk-b91d...(完整Key已写入 backend/.env，本记录不保留明文)        并在GitHub：`https://github.com/wuyiming123-1/llm-station-app.git`里发布
 （结果：Key 实测硅基流动返回 401 Token is invalid，需用户核对；GitHub 已合并旧历史并推送成功，远端 master=9056178，本地共23次提交）
+
+### 指令 9：完成项目报告
+
+帮我完成里面内容，截图告诉我截啥图就行，我自己整图
+（上传《高级网页设计I 三级项目报告2026.doc》；产出：报告 docx 已生成至桌面，含18处截图占位标注）
+
+### 指令 10：发布网站在线链接
+
+我要的是我的软件网站在线链接
+（产出：后端增加数据访问层双驱动（MySQL/内存），云端部署成功 https://37nni51soq8z7gt0ams.traesite.cn ，公开访问，lockfile 切换官方源，package-lock 主机替换）

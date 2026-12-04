@@ -9,20 +9,26 @@
  * - RESTful + MVC：routes/（路由）→ controllers/（控制器）→ models/（数据模型）
  */
 const path = require('path');
+const fs = require('fs');
 const express = require('express');
 const cors = require('cors');
 require('dotenv').config();
 
 const wym_app = express();
-const wym_port = 8305;
+// 本地固定 8305；云端部署时消费平台注入的 PORT 环境变量
+const wym_port = Number(process.env.PORT) || 8305;
 
 // 中间件
 wym_app.use(cors()); // 开放全部跨域，仅用于课程作业
 wym_app.use(express.json());
 wym_app.use(express.urlencoded({ extended: true }));
 
-// 托管前端静态资源
-wym_app.use(express.static(path.join(__dirname, '..', 'frontend')));
+// 托管前端静态资源（本地为 ../frontend；云端构建产物中为同级 frontend/）
+const wym_localFrontend = path.join(__dirname, '..', 'frontend');
+const wym_frontendDir = fs.existsSync(wym_localFrontend)
+  ? wym_localFrontend
+  : path.join(__dirname, 'frontend');
+wym_app.use(express.static(wym_frontendDir));
 
 // /api 路由（后续按模块在此挂载 routes/ 下的路由文件）
 const wym_apiRouter = express.Router();
@@ -46,7 +52,8 @@ wym_app.use('/api/ai', require('./routes/wym_ai'));
 // 数据库模块：/api/db
 wym_app.use('/api/db', require('./routes/wym_database'));
 
-// 启动服务
-wym_app.listen(wym_port, () => {
-  console.log(`邻里驿站后端已启动: http://localhost:${wym_port}`);
+// 启动服务（绑定 0.0.0.0，兼容云端容器健康检查）
+wym_app.listen(wym_port, '0.0.0.0', () => {
+  const wym_source = process.env.WYM_DATA_SOURCE === 'memory' ? 'memory' : 'mysql';
+  console.log(`邻里驿站后端已启动: http://localhost:${wym_port}（数据源: ${wym_source}）`);
 });
