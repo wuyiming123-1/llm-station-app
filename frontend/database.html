@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!--
+  姓名：吴一鸣 | 学号：24002120305
+  时间：2026-12-04 | 大模型：GLM-5.3-Flash
+  说明：数据库连接测试页面
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据库连接 - 课程大作业</title>
+  <link rel="stylesheet" href="css/wym_index.css">
+  <link rel="stylesheet" href="css/wym_database.css">
+</head>
+<body>
+  <canvas id="wym_bg_canvas"></canvas>
+
+  <main class="wym_main wym_db_main">
+    <section class="wym_hero_card wym_db_card">
+      <h1 class="wym_hero_title wym_db_title">数据库连接</h1>
+      <p class="wym_hero_subtitle">输入 MySQL 用户名与密码，测试数据库连接</p>
+
+      <form class="wym_db_form" id="wym_db_form">
+        <div class="wym_form_item">
+          <label class="wym_form_label" for="wym_username">用户名</label>
+          <input class="wym_form_input" type="text" id="wym_username" name="wym_username"
+                 value="root" placeholder="请输入用户名" autocomplete="off">
+        </div>
+        <div class="wym_form_item">
+          <label class="wym_form_label" for="wym_password">密&nbsp;&nbsp;码</label>
+          <input class="wym_form_input" type="password" id="wym_password" name="wym_password"
+                 value="wuyiming510" placeholder="请输入密码">
+        </div>
+        <button class="wym_submit_btn" type="submit" id="wym_connect_btn">连 接 数 据 库</button>
+      </form>
+
+      <!-- 连接结果提示 -->
+      <div class="wym_result_box" id="wym_result_box" style="display: none;"></div>
+    </section>
+
+    <footer class="wym_footer">
+      <p>© 2026 吴一鸣 24002120305 | <a class="wym_back_link" href="index.html">返回首页</a></p>
+    </footer>
+  </main>
+
+  <script src="js/wym_index.js"></script>
+  <script src="js/wym_database.js"></script>
+</body>
+</html>

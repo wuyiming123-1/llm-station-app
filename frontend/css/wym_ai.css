@@ -1,0 +1,339 @@
+/*
+  姓名：吴一鸣 | 学号：24002120305
+  时间：2026-12-04 | 大模型：GLM-5.3-Flash
+  说明：AI 功能四页共享样式（聊天/知识库/评论分析/智能寄件）
+*/
+.wym_ai_page { background: #f4f6fa; display: flex; flex-direction: column; }
+
+.wym_ai_header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.wym_ai_header h1 { font-size: 16px; }
+
+.wym_ai_header .wym_ai_sub { font-size: 11px; color: #999; margin-left: auto; }
+
+.wym_ai_main { flex: 1; padding: 12px; padding-bottom: 90px; }
+
+/* AI 导航卡片（页脚快捷入口） */
+.wym_ai_nav {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #fff;
+  border-radius: 12px;
+  margin: 0 12px 8px;
+}
+
+.wym_ai_nav a {
+  flex: 1;
+  text-align: center;
+  font-size: 12px;
+  color: #555;
+  padding: 8px 0;
+  border-radius: 10px;
+  background: #f2f6fd;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.wym_ai_nav a.wym_ai_nav_active { background: #1b5fd9; color: #fff; font-weight: 600; }
+
+/* ============ 聊天区 ============ */
+.wym_chat_area { flex: 1; padding: 12px; padding-bottom: 130px; }
+
+.wym_chat_msg {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+  animation: wym_msg_in 0.3s ease;
+}
+
+@keyframes wym_msg_in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.wym_msg_avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: #fff;
+}
+
+.wym_msg_avatar.wym_bot { background: linear-gradient(135deg, #3ec3ff, #1b5fd9); }
+.wym_msg_avatar.wym_me { background: linear-gradient(135deg, #ff9d5c, #ff5f2e); }
+
+.wym_chat_bubble {
+  max-width: 76%;
+  padding: 10px 13px;
+  border-radius: 4px 14px 14px 14px;
+  background: #fff;
+  font-size: 14px;
+  line-height: 1.7;
+  box-shadow: 0 1px 4px rgba(30, 60, 120, 0.08);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.wym_chat_msg.wym_msg_me { flex-direction: row-reverse; }
+.wym_msg_me .wym_chat_bubble {
+  background: linear-gradient(135deg, #2f7bf6, #1b5fd9);
+  color: #fff;
+  border-radius: 14px 4px 14px 14px;
+}
+
+.wym_chat_loading { display: inline-flex; gap: 4px; padding: 4px 0; }
+
+.wym_chat_loading i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #1b5fd9;
+  animation: wym_blink 1s ease-in-out infinite;
+}
+
+.wym_chat_loading i:nth-child(2) { animation-delay: 0.2s; }
+.wym_chat_loading i:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes wym_blink { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+
+/* 输入栏 */
+.wym_chat_inputbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  gap: 10px;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  background: #fff;
+  border-top: 1px solid #eee;
+  z-index: 100;
+}
+
+.wym_chat_inputbar textarea {
+  flex: 1;
+  height: 42px;
+  max-height: 110px;
+  border-radius: 12px;
+  border: 1px solid #e3eaf3;
+  background: #f8fafc;
+  padding: 11px 12px;
+  font-size: 14px;
+  resize: none;
+  font-family: inherit;
+}
+
+.wym_chat_inputbar button {
+  width: 74px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #2f7bf6, #1b5fd9);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.wym_chat_inputbar button:disabled { opacity: 0.5; }
+
+/* 会话列表抽屉 */
+.wym_session_drawer {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 150;
+  display: none;
+}
+
+.wym_session_drawer.wym_show { display: block; }
+
+.wym_session_panel {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 76%;
+  max-width: 320px;
+  background: #fff;
+  padding: 16px;
+  overflow-y: auto;
+  animation: wym_drawer_in 0.25s ease;
+}
+
+@keyframes wym_drawer_in { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+
+.wym_session_item {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  margin-bottom: 6px;
+  background: #f5f8fc;
+  transition: background 0.3s ease;
+}
+
+.wym_session_item.wym_session_active { background: #1b5fd9; color: #fff; }
+
+.wym_session_item .wym_session_del { margin-left: auto; font-size: 12px; color: #e03030; }
+
+.wym_session_new {
+  width: 100%;
+  height: 40px;
+  border-radius: 10px;
+  background: #eaf2ff;
+  color: #1b5fd9;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+/* ============ 结果渲染（结构化 JSON 展示） ============ */
+.wym_json_card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 16px;
+  margin-top: 12px;
+}
+
+.wym_sentiment_badge {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 12px;
+  padding: 4px 14px;
+  color: #fff;
+}
+
+.wym_sentiment_positive { background: #2eaf6c; }
+.wym_sentiment_neutral { background: #ff8f1f; }
+.wym_sentiment_negative { background: #e03030; }
+
+.wym_conf_bar {
+  height: 8px;
+  background: #eef2f8;
+  border-radius: 4px;
+  margin: 12px 0 4px;
+  overflow: hidden;
+}
+
+.wym_conf_fill {
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #3ec3ff, #1b5fd9);
+  transition: width 0.6s ease;
+}
+
+.wym_conf_num { font-size: 11px; color: #999; text-align: right; }
+
+.wym_chip_row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+.wym_chip {
+  font-size: 12px;
+  background: #eaf2ff;
+  color: #1b5fd9;
+  border-radius: 12px;
+  padding: 4px 12px;
+}
+
+.wym_json_row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  padding: 9px 0;
+  border-bottom: 1px solid #f4f6fa;
+}
+
+.wym_json_row span { color: #999; }
+.wym_json_row b { font-weight: 500; max-width: 62%; word-break: break-all; text-align: right; }
+
+.wym_source_item {
+  background: #f5f8fc;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 12px;
+  color: #555;
+  margin-top: 8px;
+}
+
+.wym_source_item b { color: #1b5fd9; display: block; margin-bottom: 4px; }
+
+.wym_ai_input {
+  width: 100%;
+  height: 110px;
+  border-radius: 12px;
+  border: 1px solid #e3eaf3;
+  background: #fff;
+  padding: 12px;
+  font-size: 14px;
+  resize: none;
+  font-family: inherit;
+}
+
+.wym_ai_sample {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.wym_ai_sample button {
+  font-size: 12px;
+  background: #eaf2ff;
+  color: #1b5fd9;
+  border-radius: 12px;
+  padding: 6px 12px;
+}
+
+/* 知识库文件列表 */
+.wym_kb_item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.wym_kb_item .wym_kb_icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: #eaf2ff;
+  color: #1b5fd9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.wym_kb_item .wym_kb_info { flex: 1; min-width: 0; }
+.wym_kb_item .wym_kb_info b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wym_kb_item .wym_kb_info span { font-size: 11px; color: #999; }
+.wym_kb_item .wym_kb_del { color: #e03030; font-size: 12px; }
+
+.wym_upload_btn {
+  width: 100%;
+  height: 46px;
+  border-radius: 12px;
+  border: 1.5px dashed #7aa6e8;
+  color: #1b5fd9;
+  font-size: 14px;
+  background: #f5f9ff;
+  margin-bottom: 12px;
+}

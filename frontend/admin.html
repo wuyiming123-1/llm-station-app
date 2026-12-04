@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!--
+  姓名：吴一鸣 | 学号：24002120305
+  时间：2026-12-04 | 大模型：GLM-5.3-Flash
+  说明：后台管理页 —— token 鉴权拦截；仪表盘（canvas 图表，数据来自 /api/admin/stats）；
+        包裹/用户/订单三实体的列表、搜索、分页、新增、编辑、删除
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>邻里驿站 - 后台管理</title>
+  <link rel="stylesheet" href="css/wym_iconfont.css">
+  <link rel="stylesheet" href="css/wuyiming.css">
+  <link rel="stylesheet" href="css/wym_admin.css">
+</head>
+<body>
+<div class="wym_page wym_admin_page">
+  <header class="wym_admin_header">
+    <a class="wym_navbar_back" href="index.html">‹</a>
+    <h1>后台管理</h1>
+    <button class="wym_admin_logout" id="wym_admin_logout">退出</button>
+  </header>
+
+  <!-- 顶部统计卡 -->
+  <section class="wym_stat_row" id="wym_stat_row"></section>
+
+  <!-- 图表（canvas 手绘，数据来自统计接口） -->
+  <section class="wym_chart_card">
+    <h3>近 7 天新增包裹</h3>
+    <canvas id="wym_chart_bar" width="330" height="170"></canvas>
+  </section>
+  <section class="wym_chart_card">
+    <h3>包裹状态分布</h3>
+    <canvas id="wym_chart_pie" width="330" height="180"></canvas>
+  </section>
+
+  <!-- 实体管理选项卡 -->
+  <nav class="wym_entity_tabs" id="wym_entity_tabs">
+    <button class="wym_entity_tab wym_active" data-entity="packages">📦 包裹</button>
+    <button class="wym_entity_tab" data-entity="users">👤 用户</button>
+    <button class="wym_entity_tab" data-entity="orders">🧾 订单</button>
+  </nav>
+
+  <section class="wym_entity_card">
+    <div class="wym_entity_search">
+      <input type="text" id="wym_entity_kw" placeholder="搜索...">
+      <button id="wym_entity_search_btn">搜索</button>
+      <button id="wym_entity_add">＋ 新增</button>
+    </div>
+    <div id="wym_entity_table"></div>
+    <div class="wym_pager" id="wym_pager"></div>
+  </section>
+</div>
+
+<!-- 新增/编辑弹层 -->
+<div class="wym_modal_mask" id="wym_modal_mask">
+  <div class="wym_modal">
+    <h3 id="wym_modal_title">新增</h3>
+    <div id="wym_modal_fields"></div>
+    <div class="wym_modal_btns">
+      <button id="wym_modal_cancel">取消</button>
+      <button id="wym_modal_save">保存</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/wym_common.js"></script>
+<script src="js/wym_admin_ui.js"></script>
+</body>
+</html>
