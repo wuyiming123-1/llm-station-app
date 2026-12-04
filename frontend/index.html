@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!--
+  姓名：吴一鸣 | 学号：24002120305
+  时间：2026-12-04 | 大模型：GLM-5.3-Flash
+  说明：项目首页，canvas 背景动画 + 页面导航入口
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>课程大作业 - 吴一鸣</title>
+  <link rel="stylesheet" href="css/wym_index.css">
+</head>
+<body>
+  <!-- canvas 背景动画 -->
+  <canvas id="wym_bg_canvas"></canvas>
+
+  <!-- 主体内容 -->
+  <main class="wym_main">
+    <!-- 个人信息卡片 -->
+    <section class="wym_hero_card">
+      <h1 class="wym_hero_title">课程大作业</h1>
+      <p class="wym_hero_subtitle">基于 Node.js + Express 与原生 HTML/CSS/JavaScript 的全栈项目</p>
+      <div class="wym_hero_info">
+        <div class="wym_info_item">
+          <span class="wym_info_label">姓&nbsp;&nbsp;&nbsp;&nbsp;名</span>
+          <span class="wym_info_value">吴一鸣</span>
+        </div>
+        <div class="wym_info_item">
+          <span class="wym_info_label">学&nbsp;&nbsp;&nbsp;&nbsp;号</span>
+          <span class="wym_info_value">24002120305</span>
+        </div>
+        <div class="wym_info_item">
+          <span class="wym_info_label">项目类别</span>
+          <span class="wym_info_value">
+            <span class="wym_tag">自选</span>
+            <span class="wym_tag">模仿</span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 页面导航 -->
+    <section class="wym_nav_card">
+      <h2 class="wym_nav_title">页面导航</h2>
+      <nav class="wym_nav_list" id="wym_nav_list">
+        <!-- 所有完成的 html 页面超链接在此追加（文件名含 detail 的页面除外） -->
+        <a class="wym_nav_link" href="index.html">
+          <span class="wym_nav_icon">⌂</span>
+          <span class="wym_nav_text">首页</span>
+        </a>
+      </nav>
+    </section>
+
+    <footer class="wym_footer">
+      <p>© 2026 吴一鸣 24002120305 | 课程大作业</p>
+    </footer>
+  </main>
+
+  <script src="js/wym_index.js"></script>
+</body>
+</html>
