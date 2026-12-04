@@ -5,4 +5,8 @@
 >
 > 连接信息：MySQL，库名 wym_lnyz（用户名/密码见 backend/.env）
 
-（暂无建表记录）
+```sql
+-- 1. 创建项目数据库（2026-12-04）
+CREATE DATABASE IF NOT EXISTS wym_lnyz DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+

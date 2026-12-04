@@ -34,6 +34,9 @@ wym_apiRouter.get('/health', (req, res) => {
 
 wym_app.use('/api', wym_apiRouter);
 
+// 数据库模块：/api/db
+wym_app.use('/api/db', require('./routes/wym_database'));
+
 // 启动服务
 wym_app.listen(wym_port, () => {
   console.log(`邻里驿站后端已启动: http://localhost:${wym_port}`);

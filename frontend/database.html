@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!--
+  姓名：吴一鸣 | 学号：24002120305
+  时间：2026-12-04 | 大模型：GLM-5.3-FlashX
+  页面：数据库连接（输入用户名密码测试 MySQL 连接）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据库连接 - 邻里驿站</title>
+  <link rel="stylesheet" href="css/wym_database.css">
+</head>
+<body>
+  <div class="wym_page">
+    <!-- 顶部导航栏 -->
+    <header class="wym_header">
+      <a class="wym_back" href="index.html">← 返回首页</a>
+      <div class="wym_author">
+        <span class="wym_author_name">吴一鸣</span>
+        <span class="wym_author_id">学号 24002120305</span>
+      </div>
+    </header>
+
+    <!-- 数据库连接表单 -->
+    <main class="wym_main">
+      <h1 class="wym_title">数据库连接</h1>
+      <p class="wym_subtitle">输入 MySQL 账号密码，测试数据库连接</p>
+
+      <form class="wym_form" id="wym_form">
+        <div class="wym_field">
+          <label class="wym_label" for="wym_user">用户名</label>
+          <input class="wym_input" type="text" id="wym_user" value="root" placeholder="请输入用户名">
+        </div>
+        <div class="wym_field">
+          <label class="wym_label" for="wym_password">密码</label>
+          <input class="wym_input" type="password" id="wym_password" value="wuyiming510" placeholder="请输入密码">
+        </div>
+        <div class="wym_field wym_field_row">
+          <div class="wym_field_half">
+            <label class="wym_label" for="wym_host">主机</label>
+            <input class="wym_input" type="text" id="wym_host" value="localhost" placeholder="localhost">
+          </div>
+          <div class="wym_field_half">
+            <label class="wym_label" for="wym_database">数据库（可留空）</label>
+            <input class="wym_input" type="text" id="wym_database" value="" placeholder="如 wym_lnyz">
+          </div>
+        </div>
+        <button class="wym_btn" type="submit" id="wym_submit">连接数据库</button>
+      </form>
+
+      <!-- 连接结果提示区 -->
+      <div class="wym_result wym_result_hidden" id="wym_result"></div>
+    </main>
+
+    <footer class="wym_footer">
+      <p>邻里驿站 · 高级网页设计I · LLM应用设计 · 2026</p>
+    </footer>
+  </div>
+
+  <script src="js/wym_database.js"></script>
+</body>
+</html>
