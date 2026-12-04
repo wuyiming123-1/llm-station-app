@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<!-- 功能四（自选题）：AI 寄件助手 —— 自然语言 → 结构化寄件单 JSON → 自动填单 吴一鸣 24002120305 -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI寄件助手 - 邻里驿站</title>
+<link rel="stylesheet" href="css/ai.css">
+</head>
+<body>
+<div class="ym_phone">
+  <div class="ym_header">
+    <div class="back" onclick="location.href='index.html#send'"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></div>
+    <div class="title">AI寄件助手 <span style="font-size:11px;opacity:.85">智能填单</span></div>
+    <button class="hbtn" onclick="ymToggleLog(this)">控制台日志</button>
+  </div>
+
+  <div class="ym_body">
+    <div class="ym_card">
+      <div class="ym_card_title">🗣️ 用一句话描述寄件需求 <span class="tag">自选题功能</span></div>
+      <textarea class="ym_textarea" id="ymDesc" placeholder="例如：帮我寄一箱零食给我妈，她手机13912345678，地址大连市沙河口区幸福小区3号楼，大概5公斤，怕压写易碎"></textarea>
+      <div style="display:flex;gap:6px;margin-top:8px">
+        <button class="ym_btn_small" onclick="fillSample(0)">示例1</button>
+        <button class="ym_btn_small" onclick="fillSample(1)">示例2</button>
+        <button class="ym_btn" style="margin-left:auto" id="ymParseBtn" onclick="parse()">🤖 AI智能填单</button>
+      </div>
+      <div class="ym_muted" style="margin-top:8px">AI解析为寄件单JSON后自动填充下方表单，缺失字段自动高亮提示</div>
+    </div>
+
+    <div class="ym_card" id="ymFormCard">
+      <div class="ym_card_title">📦 寄件单 <span class="tag" id="ymFormStatus">待填写</span></div>
+      <div class="ym_field"><label>寄件人姓名 <span class="req">*</span></label><input class="ym_input" id="f_sender_name" placeholder="请输入"></div>
+      <div class="ym_field"><label>寄件人电话 <span class="req">*</span></label><input class="ym_input" id="f_sender_phone" placeholder="11位手机号" maxlength="11"></div>
+      <div class="ym_field"><label>寄件地址 <span class="req">*</span></label><textarea class="ym_textarea" id="f_sender_address" rows="2" style="min-height:52px"></textarea></div>
+      <div class="ym_field"><label>收件人姓名 <span class="req">*</span></label><input class="ym_input" id="f_receiver_name" placeholder="请输入"></div>
+      <div class="ym_field"><label>收件人电话 <span class="req">*</span></label><input class="ym_input" id="f_receiver_phone" placeholder="11位手机号" maxlength="11"></div>
+      <div class="ym_field"><label>收件地址 <span class="req">*</span></label><textarea class="ym_textarea" id="f_receiver_address" rows="2" style="min-height:52px"></textarea></div>
+      <div class="ym_field"><label>物品类型</label>
+        <select class="ym_input" id="f_item_type">
+          <option value="">请选择</option><option>文件</option><option>食品</option><option>衣物</option><option>数码</option><option>日用品</option><option>其他</option>
+        </select>
+      </div>
+      <div class="ym_field"><label>重量 (kg)</label><input class="ym_input" id="f_weight_kg" type="number" step="0.1" placeholder="估算即可"></div>
+      <div class="ym_field"><label>备注</label><input class="ym_input" id="f_remark" placeholder="易碎 / 加急 / 贵重物品等"></div>
+      <div id="ymAdvice" style="display:none;background:#FFF8E1;border-radius:10px;padding:10px 12px;font-size:13px;color:#F57F17;margin-bottom:10px"></div>
+      <button class="ym_btn" style="width:100%" onclick="submitOrder()">提交寄件订单</button>
+    </div>
+
+    <div class="ym_card">
+      <div class="ym_card_title">🕘 解析记录</div>
+      <div id="ymHistory"></div>
+    </div>
+  </div>
+</div>
+<script src="js/ai-common.js"></script>
+<script>
+var SAMPLES = [
+  '帮我寄一箱零食给我妈，她手机13912345678，地址大连市沙河口区幸福小区3号楼，大概5公斤，怕压写易碎',
+  '我要把一件冬季外套寄给同学王强，电话13800138000，送到沈阳市和平区中山路20号，大概2斤，比较着急希望加急'
+];
+function fillSample(i) { document.getElementById('ymDesc').value = SAMPLES[i]; }
+
+var FIELDS = ['sender_name', 'sender_phone', 'sender_address', 'receiver_name', 'receiver_phone', 'receiver_address', 'item_type', 'weight_kg', 'remark'];
+
+function parse() {
+  var text = document.getElementById('ymDesc').value.trim();
+  if (!text) { ymToast('请先描述寄件需求'); return; }
+  var btn = document.getElementById('ymParseBtn');
+  btn.disabled = true;
+  btn.textContent = 'AI解析中…';
+  ymFetch('/api/ship/parse', { method: 'POST', body: JSON.stringify({ text: text }) }, 'ship').then(function (r) {
+    btn.disabled = false;
+    btn.textContent = '🤖 AI智能填单';
+    if (r.code !== 0) { ymToast(r.msg); return; }
+    applyToForm(r.data);
+  });
+}
+
+function applyToForm(rec) {
+  var d = rec.result;
+  FIELDS.forEach(function (f) {
+    var el = document.getElementById('f_' + f);
+    var v = d[f];
+    if (f === 'weight_kg' && v === null) v = '';
+    el.value = v === null || v === undefined ? '' : v;
+    var field = el.closest('.ym_field');
+    var isMissing = (d.missing || []).indexOf(f) >= 0;
+    if (isMissing) field.classList.add('missing');
+    else field.classList.remove('missing');
+  });
+  var status = document.getElementById('ymFormStatus');
+  if (d.missing && d.missing.length) {
+    status.textContent = 'AI已填，' + d.missing.length + '项待补';
+    status.style.background = '#FFF4E5';
+    status.style.color = '#F57F17';
+  } else {
+    status.textContent = 'AI已填齐 ✅';
+    status.style.background = '#E8F5E9';
+    status.style.color = '#2E7D32';
+  }
+  var advice = document.getElementById('ymAdvice');
+  if (d.advice) { advice.style.display = 'block'; advice.textContent = '💡 AI提示：' + d.advice; }
+  else advice.style.display = 'none';
+  ymToast('AI填单完成');
+  document.getElementById('ymFormCard').scrollIntoView({ behavior: 'smooth' });
+  refreshHistory();
+}
+
+function submitOrder() {
+  var order = {};
+  FIELDS.forEach(function (f) { order[f] = document.getElementById('f_' + f).value; });
+  var required = ['sender_name', 'sender_phone', 'sender_address', 'receiver_name', 'receiver_phone', 'receiver_address'];
+  var miss = required.filter(function (f) { return !order[f]; });
+  if (miss.length) { ymToast('还有必填项未完成：' + miss.length + '项（黄色高亮）'); return; }
+  if (!/^\d{11}$/.test(order.sender_phone) || !/^\d{11}$/.test(order.receiver_phone)) { ymToast('手机号必须是11位数字'); return; }
+  ymLog('info', 'ship-order', order);
+  ymToast('下单成功！快递员将上门取件 🎉');
+}
+
+function refreshHistory() {
+  ymFetch('/api/ship/history', {}, 'ship-history').then(function (r) {
+    var list = document.getElementById('ymHistory');
+    if (r.data.length === 0) { list.innerHTML = '<div class="ym_muted">暂无解析记录</div>'; return; }
+    list.innerHTML = '';
+    r.data.forEach(function (h) {
+      var div = document.createElement('div');
+      div.className = 'ym_history_item';
+      div.onclick = function () { document.getElementById('ymDesc').value = h.text; applyToForm(h); };
+      div.innerHTML = h.text.slice(0, 34).replace(/</g, '&lt;') + '…<div class="ym_muted">收件：' +
+        (h.result.receiver_name || '?') + ' ' + (h.result.receiver_address || '?') + ' · ' + (h.result.missing.length ? ('缺' + h.result.missing.length + '项') : '信息齐全') + ' · ' + h.time + '</div>';
+      list.appendChild(div);
+    });
+  });
+}
+refreshHistory();
+</script>
+</body>
+</html>
