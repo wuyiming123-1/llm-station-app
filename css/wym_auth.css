@@ -1,0 +1,110 @@
+/*
+ * 姓名：吴一鸣 | 学号：24002120305
+ * 时间：2026-12-04 | 大模型：GLM-5.3-FlashX
+ * 样式：登录/注册/个人中心共用
+ */
+
+.wym_auth_card {
+  margin-top: 2rem;
+  background: #fff;
+  border-radius: 1rem;
+  padding: 1.5rem 1.25rem;
+  box-shadow: 0 6px 24px rgba(24, 60, 110, 0.08);
+}
+
+.wym_auth_logo {
+  width: 3.25rem;
+  height: 3.25rem;
+  margin: 0 auto;
+  border-radius: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #241300;
+  background: linear-gradient(135deg, #ffd28a, #ff9f43);
+}
+
+.wym_auth_title {
+  margin-top: 0.9rem;
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+.wym_auth_sub {
+  margin: 0.35rem 0 1.25rem;
+  text-align: center;
+  font-size: 0.75rem;
+  color: #8a97ab;
+}
+
+.wym_auth_tip {
+  margin-top: 1rem;
+  font-size: 0.7rem;
+  color: #a8b3c4;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.wym_auth_switch {
+  margin-top: 0.6rem;
+  text-align: center;
+  font-size: 0.78rem;
+  color: #5c6b82;
+}
+
+.wym_auth_switch a { color: #ff7a1a; }
+
+/* 个人中心 */
+.wym_profile_head {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 1.25rem 0.875rem;
+  border-radius: 1rem;
+  background: linear-gradient(120deg, #12315c, #1c4a86);
+  color: #fff;
+}
+
+.wym_profile_avatar {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+.wym_profile_name { font-size: 1.05rem; font-weight: 700; }
+
+.wym_profile_meta { font-size: 0.72rem; opacity: 0.8; margin-top: 0.25rem; }
+
+.wym_menu_item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 0.9rem;
+  background: #fff;
+  border-bottom: 1px solid #f0f4f9;
+  font-size: 0.85rem;
+  color: #44546b;
+}
+
+.wym_menu_item:first-of-type { border-radius: 0.875rem 0.875rem 0 0; }
+.wym_menu_item:last-of-type { border-radius: 0 0 0.875rem 0.875rem; border-bottom: none; }
+
+.wym_menu_item .wym_icon { color: #ff9f43; font-size: 1.05rem; }
+
+.wym_menu_item .wym_arrow { margin-left: auto; color: #c3ccd9; }
+
+.wym_logout_btn {
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.75rem;
+  border: 1px solid #f3b6b8;
+  border-radius: 0.75rem;
+  background: #fff;
+  color: #e5484d;
+  font-size: 0.85rem;
+  cursor: pointer;
+}

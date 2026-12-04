@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<!--
+  姓名：吴一鸣 | 学号：24002120305
+  时间：2026-12-04 | 大模型：GLM-5.3-FlashX
+  页面：邻里驿站 首页（轮播图、分类宫格、推荐包裹、页面导航、canvas背景）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>邻里驿站 - 首页</title>
+  <link rel="stylesheet" href="css/wym_common.css">
+  <link rel="stylesheet" href="css/wym_index.css">
+</head>
+<body>
+  <!-- canvas 背景动画 -->
+  <canvas id="wym_canvas"></canvas>
+
+  <div class="wym_app">
+    <!-- 页头 -->
+    <header class="wym_header">
+      <span class="wym_header_logo">驿</span>
+      <div class="wym_header_title">邻里驿站</div>
+      <a class="wym_header_link" href="login.html" id="wym_login_entry">登录</a>
+    </header>
+
+    <main class="wym_main">
+      <!-- 项目信息条 -->
+      <div class="wym_project_bar">
+        三级项目 · 自选题（模仿菜鸟裹裹） · 吴一鸣 24002120305
+      </div>
+
+      <!-- 轮播图（JS效果：自动播放+指示点；动画：指示点呼吸） -->
+      <div class="wym_banner" id="wym_banner">
+        <div class="wym_banner_track" id="wym_banner_track">
+          <img class="wym_banner_img" src="images/mascot.jpg" alt="驿站吉祥物">
+          <img class="wym_banner_img" src="images/redpacket1.jpg" alt="新年红包">
+          <img class="wym_banner_img" src="images/bird.jpg" alt="驿站驿站鸟">
+        </div>
+        <div class="wym_banner_dots" id="wym_banner_dots"></div>
+      </div>
+
+      <!-- 搜索入口（跳转搜索页） -->
+      <div class="wym_searchbar">
+        <input type="search" id="wym_home_kw" placeholder="搜索包裹名称 / 寄件人">
+        <button id="wym_home_search" type="button">搜索</button>
+      </div>
+
+      <!-- 分类宫格（数据驱动：接口渲染） -->
+      <h2 class="wym_section_title">包裹分类</h2>
+      <div class="wym_category_grid" id="wym_category_grid">
+        <div class="wym_loading">分类加载中...</div>
+      </div>
+
+      <!-- 推荐包裹（数据驱动：接口渲染） -->
+      <h2 class="wym_section_title">最新包裹</h2>
+      <div class="wym_parcel_list" id="wym_home_list">
+        <div class="wym_loading">包裹加载中...</div>
+      </div>
+      <a class="wym_more_link" href="list.html">查看全部包裹 →</a>
+
+      <!-- 项目页面导航（所有完成页面的入口） -->
+      <h2 class="wym_section_title">项目页面导航</h2>
+      <div class="wym_nav_grid">
+        <a class="wym_nav_item" href="list.html"><span class="wym_icon wym_ni">&#xe60a;</span>包裹列表</a>
+        <a class="wym_nav_item" href="search.html"><span class="wym_icon wym_ni">&#xe606;</span>搜索页</a>
+        <a class="wym_nav_item" href="ai.html"><span class="wym_icon wym_ni">&#xe60b;</span>AI 智能客服</a>
+        <a class="wym_nav_item" href="profile.html"><span class="wym_icon wym_ni">&#xe607;</span>个人中心</a>
+        <a class="wym_nav_item" href="login.html"><span class="wym_icon wym_ni">&#xe605;</span>登录页</a>
+        <a class="wym_nav_item" href="register.html"><span class="wym_icon wym_ni">&#xe606;</span>注册页</a>
+        <a class="wym_nav_item" href="admin.html"><span class="wym_icon wym_ni">&#xe60a;</span>后台管理</a>
+        <a class="wym_nav_item" href="database.html"><span class="wym_icon wym_ni">&#xe606;</span>数据库连接</a>
+        <a class="wym_nav_item" href="about.html"><span class="wym_icon wym_ni">&#xe607;</span>关于项目</a>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/wym_common.js"></script>
+  <script src="js/wym_index.js"></script>
+</body>
+</html>

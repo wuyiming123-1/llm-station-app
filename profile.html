@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!--
+  姓名：吴一鸣 | 学号：24002120305
+  时间：2026-12-04 | 大模型：GLM-5.3-FlashX
+  页面：个人中心（token 登录态，用户信息 + 最近包裹 + 后台入口）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>个人中心 - 邻里驿站</title>
+  <link rel="stylesheet" href="css/wym_common.css">
+  <link rel="stylesheet" href="css/wym_auth.css">
+</head>
+<body>
+  <div class="wym_app">
+    <header class="wym_header">
+      <a class="wym_header_link" href="index.html">← 首页</a>
+      <div class="wym_header_title">个人中心</div>
+      <a class="wym_header_link" href="ai.html">AI客服</a>
+    </header>
+
+    <main class="wym_main">
+      <!-- 用户信息（未登录跳转由 wym_api 401 拦截处理） -->
+      <div class="wym_profile_head" id="wym_profile_head">
+        <img class="wym_profile_avatar" src="images/mascot.jpg" alt="头像">
+        <div>
+          <div class="wym_profile_name" id="wym_nickname">加载中...</div>
+          <div class="wym_profile_meta" id="wym_usermeta"></div>
+        </div>
+      </div>
+
+      <!-- 功能菜单（iconfont 本地图标） -->
+      <div class="wym_menu_list" style="margin-top: 1rem;">
+        <a class="wym_menu_item" href="list.html">
+          <span class="wym_icon">&#xe60a;</span>全部包裹<span class="wym_arrow">›</span>
+        </a>
+        <a class="wym_menu_item" href="search.html">
+          <span class="wym_icon">&#xe606;</span>搜索包裹<span class="wym_arrow">›</span>
+        </a>
+        <a class="wym_menu_item" href="ai.html">
+          <span class="wym_icon">&#xe60b;</span>AI 智能客服<span class="wym_arrow">›</span>
+        </a>
+        <a class="wym_menu_item" href="database.html">
+          <span class="wym_icon">&#xe605;</span>数据库连接<span class="wym_arrow">›</span>
+        </a>
+        <a class="wym_menu_item" href="admin.html" id="wym_admin_entry">
+          <span class="wym_icon">&#xe607;</span>后台管理（管理员）<span class="wym_arrow">›</span>
+        </a>
+      </div>
+
+      <button class="wym_logout_btn" id="wym_logout" type="button">退出登录</button>
+    </main>
+  </div>
+
+  <script src="js/wym_common.js"></script>
+  <script src="js/wym_profile.js"></script>
+</body>
+</html>

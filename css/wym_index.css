@@ -1,0 +1,130 @@
+/*
+ * 姓名：吴一鸣 | 学号：24002120305
+ * 时间：2026-12-04 | 大模型：GLM-5.3-FlashX
+ * 样式：首页（轮播、分类宫格、页面导航、canvas背景）
+ */
+
+/* canvas 背景动画铺满全屏 */
+#wym_canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.wym_app { position: relative; z-index: 1; background: rgba(247, 249, 252, 0.96); }
+
+/* 项目信息条 */
+.wym_project_bar {
+  padding: 0.45rem 0.75rem;
+  border-radius: 0.625rem;
+  font-size: 0.7rem;
+  color: #7a5a2e;
+  background: #fff3e2;
+  border: 1px dashed #ffc98f;
+  margin-bottom: 0.875rem;
+}
+
+/* ===== 轮播图 ===== */
+.wym_banner {
+  position: relative;
+  border-radius: 0.875rem;
+  overflow: hidden;
+  margin-bottom: 0.875rem;
+  aspect-ratio: 2 / 1;
+}
+
+.wym_banner_track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.5s ease; /* 动画1：transition 轮播切换 */
+}
+
+.wym_banner_img { width: 100%; height: 100%; object-fit: cover; flex-shrink: 0; }
+
+.wym_banner_dots {
+  position: absolute;
+  bottom: 0.5rem;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 0.375rem;
+}
+
+.wym_banner_dots span {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+  animation: wym_breath 1.5s infinite; /* 动画2：animation 指示点呼吸 */
+}
+
+.wym_banner_dots span.wym_active { background: #ff9f43; }
+
+/* ===== 分类宫格 ===== */
+.wym_category_grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.625rem;
+}
+
+.wym_category_item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.7rem 0;
+  border-radius: 0.75rem;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(24, 60, 110, 0.05);
+  font-size: 0.7rem;
+  color: #44546b;
+  transition: transform 0.3s ease, color 0.3s ease; /* 动画1：transition */
+}
+
+.wym_category_item:active { transform: scale(0.92); color: #ff7a1a; }
+
+.wym_category_item .wym_icon {
+  font-size: 1.3rem;
+  color: #ff9f43;
+}
+
+/* ===== 更多链接 ===== */
+.wym_more_link {
+  display: block;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #1c4a86;
+  padding: 0.5rem 0 0.25rem;
+}
+
+/* ===== 页面导航宫格 ===== */
+.wym_nav_grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.625rem;
+}
+
+.wym_nav_item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.75rem 0;
+  border-radius: 0.75rem;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(24, 60, 110, 0.05);
+  font-size: 0.72rem;
+  color: #44546b;
+  transition: transform 0.3s ease;
+}
+
+.wym_nav_item:active { transform: scale(0.94); }
+
+.wym_nav_item .wym_ni {
+  font-size: 1.15rem;
+  color: #1c4a86;
+}

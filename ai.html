@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!--
+  姓名：吴一鸣 | 学号：24002120305
+  时间：2026-12-04 | 大模型：GLM-5.3-FlashX
+  页面：AI 智能客服（LLM 调用：多轮对话，密钥在后端 .env，不暴露前端）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>AI 智能客服 - 邻里驿站</title>
+  <link rel="stylesheet" href="css/wym_common.css">
+  <link rel="stylesheet" href="css/wym_ai.css">
+</head>
+<body>
+  <div class="wym_app">
+    <header class="wym_header">
+      <a class="wym_header_link" href="index.html">← 首页</a>
+      <div class="wym_header_title">AI 智能客服</div>
+      <button class="wym_header_link" id="wym_clear" type="button">清空</button>
+    </header>
+
+    <main class="wym_main">
+      <!-- 聊天记录区 -->
+      <div class="wym_chat_box" id="wym_chat_box">
+        <div class="wym_msg wym_msg_ai">您好，我是邻里驿站 AI 客服 🤖<br>可以问我取件码规则、保管时长、营业时间等问题～</div>
+      </div>
+
+      <!-- 快捷问题 -->
+      <div class="wym_quick" id="wym_quick">
+        <button type="button">包裹可以存放几天？</button>
+        <button type="button">取件码怎么用？</button>
+        <button type="button">驿站几点营业？</button>
+      </div>
+
+      <!-- 输入区 -->
+      <div class="wym_chat_input">
+        <input type="text" id="wym_input" placeholder="输入您的问题..." maxlength="200">
+        <button id="wym_send" type="button">发送</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/wym_common.js"></script>
+  <script src="js/wym_ai.js"></script>
+</body>
+</html>
