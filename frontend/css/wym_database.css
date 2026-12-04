@@ -1,0 +1,122 @@
+/*
+  姓名：吴一鸣 | 学号：24002120305
+  时间：2026-12-04 | 大模型：GLM-5.3-Flash
+  说明：数据库连接页样式
+*/
+.wym_db_main {
+  max-width: 560px;
+  padding-top: 80px;
+}
+
+.wym_db_card {
+  padding: 40px 44px;
+  text-align: left;
+}
+
+.wym_db_title {
+  font-size: 30px;
+  letter-spacing: 4px;
+  margin-bottom: 8px;
+}
+
+.wym_db_card .wym_hero_subtitle {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.wym_db_form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.wym_form_item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.wym_form_label {
+  width: 64px;
+  font-size: 14px;
+  color: rgba(232, 234, 242, 0.7);
+  flex-shrink: 0;
+  text-align: justify;
+  text-align-last: justify;
+}
+
+.wym_form_input {
+  flex: 1;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #e8eaf2;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.wym_form_input:focus {
+  border-color: #7fd8ff;
+  background: rgba(127, 216, 255, 0.08);
+}
+
+.wym_submit_btn {
+  margin-top: 8px;
+  height: 46px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  letter-spacing: 2px;
+  color: #0f2027;
+  font-weight: 700;
+  cursor: pointer;
+  background: linear-gradient(90deg, #7fd8ff, #b18cff);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.wym_submit_btn:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+.wym_submit_btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* 连接结果提示 */
+.wym_result_box {
+  margin-top: 24px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.7;
+  word-break: break-all;
+}
+
+.wym_result_success {
+  background: rgba(72, 199, 142, 0.15);
+  border: 1px solid rgba(72, 199, 142, 0.5);
+  color: #7fe0b5;
+}
+
+.wym_result_error {
+  background: rgba(255, 107, 107, 0.12);
+  border: 1px solid rgba(255, 107, 107, 0.5);
+  color: #ff9c9c;
+}
+
+/* 返回首页链接 */
+.wym_back_link {
+  color: rgba(232, 234, 242, 0.7);
+  text-decoration: none;
+  margin-left: 6px;
+}
+
+.wym_back_link:hover {
+  color: #7fd8ff;
+}

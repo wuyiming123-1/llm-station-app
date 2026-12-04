@@ -1,0 +1,212 @@
+/*
+  姓名：吴一鸣 | 学号：24002120305
+  时间：2026-12-04 | 大模型：GLM-5.3-Flash
+  说明：我的页（个人中心）样式
+*/
+.wym_profile_page {
+  background: linear-gradient(180deg, #dcecff 0%, #f0f5fb 240px, #f4f6fa 100%);
+  padding-bottom: 70px;
+}
+
+/* 顶部用户信息 */
+.wym_pf_header { padding: 20px 16px 0; }
+
+.wym_pf_user { display: flex; flex-direction: column; }
+
+.wym_user_line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wym_avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #cfe3ff, #9fc5ff);
+  border: 2px solid #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 800;
+  color: #1b5fd9;
+  flex-shrink: 0;
+}
+
+.wym_user_line h2 { font-size: 20px; font-weight: 800; }
+
+.wym_outcode_pill {
+  font-size: 11px;
+  border: 1px solid #7aa6e8;
+  color: #1b5fd9;
+  border-radius: 12px;
+  padding: 2px 10px;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.wym_pf_setting { margin-left: auto; }
+.wym_pf_setting svg { width: 22px; height: 22px; }
+
+.wym_user_station { font-size: 12px; color: #66788f; margin-top: 8px; }
+
+/* 会员横幅 */
+.wym_vip_banner {
+  margin-top: 14px;
+  background: linear-gradient(90deg, #ff9d5c, #ff6a3d);
+  border-radius: 14px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  color: #fff;
+}
+
+.wym_vip_text b { font-size: 16px; font-weight: 800; }
+.wym_vip_text span { font-size: 12px; margin-left: 10px; opacity: 0.95; }
+
+.wym_vip_btn {
+  margin-left: auto;
+  background: #fff;
+  color: #ff5f2e;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 15px;
+}
+
+/* 四项资产 */
+.wym_assets_card {
+  margin: 10px 12px 0;
+  background: #fff;
+  border-radius: 14px;
+  display: flex;
+  padding: 16px 0;
+}
+
+.wym_asset {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: #666;
+}
+
+.wym_asset svg { width: 34px; height: 34px; }
+.wym_asset b { font-size: 16px; color: #222; }
+
+/* 卡片 */
+.wym_pf_card {
+  background: #fff;
+  border-radius: 14px;
+  margin: 10px 12px;
+  padding: 14px;
+}
+
+.wym_pf_card_title {
+  font-size: 15px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.wym_wallet_link {
+  float: right;
+  font-size: 11px;
+  color: #2eaf6c;
+  font-weight: 500;
+}
+
+/* 功能九宫格 */
+.wym_pf_grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  row-gap: 16px;
+}
+
+.wym_pf_gfunc {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #333;
+  transition: transform 0.3s ease;
+}
+
+.wym_pf_gfunc:active { transform: scale(0.9); }
+
+.wym_pf_gfunc .wym_gicon svg { width: 28px; height: 28px; }
+
+/* 三张子卡 */
+.wym_pf_subcards {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.wym_pf_subcard {
+  flex: 1;
+  background: #f5f8fc;
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.wym_pf_subcard b { font-size: 13px; }
+.wym_pf_subcard span { font-size: 10px; color: #999; }
+
+/* 热门活动 */
+.wym_hot_cards {
+  display: flex;
+  gap: 10px;
+}
+
+.wym_hot_card {
+  flex: 1;
+  border-radius: 12px;
+  padding: 10px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  position: relative;
+  overflow: hidden;
+  min-height: 86px;
+  transition: transform 0.3s ease;
+}
+
+.wym_hot_card:active { transform: scale(0.96); }
+
+.wym_hot_card b { font-size: 13px; }
+.wym_hot_card span { font-size: 10px; opacity: 0.9; }
+
+.wym_hot_a { background: linear-gradient(150deg, #ff8f5f, #ff5f8f); }
+.wym_hot_b { background: linear-gradient(150deg, #ffb02e, #ff7a1f); }
+.wym_hot_c { background: linear-gradient(150deg, #7f9cff, #7f52ff); }
+
+.wym_hot_art {
+  position: absolute;
+  right: -8px;
+  bottom: -8px;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  opacity: 0.5;
+}
+
+.wym_art1 { background: repeating-linear-gradient(45deg, #fff 0 6px, transparent 6px 12px); }
+.wym_art2 { background: radial-gradient(circle, #fff 30%, transparent 32%); }
+.wym_art3 { background: conic-gradient(#fff 0 25%, transparent 25% 50%, #fff 50% 75%, transparent 75%); }
+
+/* 退出登录 */
+.wym_logout_row {
+  text-align: center;
+  font-size: 12px;
+  color: #999;
+  padding: 6px 0 14px;
+}
+
+.wym_logout_row a { color: #1b5fd9; }

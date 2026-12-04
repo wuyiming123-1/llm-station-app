@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<!--
+  姓名：吴一鸣 | 学号：24002120305
+  时间：2026-12-04 | 大模型：GLM-5.3-Flash
+  说明：邻里驿站-我的页（1:1 复刻菜鸟驿站个人中心），数据来自 /api/user/profile
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>邻里驿站 - 我的</title>
+  <link rel="stylesheet" href="css/wym_iconfont.css">
+  <link rel="stylesheet" href="css/wuyiming.css">
+  <link rel="stylesheet" href="css/wym_profile.css">
+</head>
+<body>
+<div class="wym_page wym_profile_page">
+  <!-- 顶部用户信息 -->
+  <header class="wym_pf_header">
+    <div class="wym_pf_user">
+      <div class="wym_avatar" id="wym_avatar">吴</div>
+      <div class="wym_user_line">
+        <h2 id="wym_pf_username">未登录</h2>
+        <span class="wym_outcode_pill">⌗ 出库码</span>
+        <a class="wym_pf_setting" href="admin.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="#333" stroke-width="1.6"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke="#333" stroke-width="1.6"/></svg></a>
+      </div>
+      <p class="wym_user_station" id="wym_pf_station">常用驿站 | 大连东软信息学院校内邻里驿站 ›</p>
+    </div>
+
+    <!-- 会员横幅 -->
+    <div class="wym_vip_banner">
+      <div class="wym_vip_text">
+        <b>V3 达人会员</b><span>领最高 15 元话费</span>
+      </div>
+      <button class="wym_vip_btn" id="wym_vip_go">去看看</button>
+    </div>
+  </header>
+
+  <!-- 四项资产 -->
+  <section class="wym_assets_card">
+    <a class="wym_asset" href="profile.html">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffd23e"/><circle cx="9" cy="10" r="1.4" fill="#7a4a00"/><circle cx="15" cy="10" r="1.4" fill="#7a4a00"/><path d="M8 14c1.2 1.5 2.5 2 4 2s2.8-.5 4-2" stroke="#7a4a00" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+      <b id="wym_asset_points">3</b><span>裹酱积分</span>
+    </a>
+    <a class="wym_asset" href="list.html">
+      <svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="13" rx="2" fill="#2f7bf6"/><path d="M12 6v5l-2-1.5v3L12 11l2 1.5v-3L12 11" fill="#fff"/></svg>
+      <b id="wym_asset_pkgs">14个</b><span>超时享</span>
+    </a>
+    <a class="wym_asset" href="send.html">
+      <svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="2" fill="#ff4d6a"/><text x="12" y="15.5" text-anchor="middle" font-size="8" fill="#fff" font-weight="bold">¥</text></svg>
+      <b id="wym_asset_coupons">4个</b><span>红包卡券</span>
+    </a>
+    <a class="wym_asset" href="send.html">
+      <svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="11" rx="2" fill="#2eaf6c"/><path d="M8 10h5" stroke="#fff" stroke-width="1.6"/></svg>
+      <b>9元</b><span>寄件优惠</span>
+    </a>
+  </section>
+
+  <!-- 常用功能 -->
+  <section class="wym_pf_card">
+    <h3 class="wym_pf_card_title">常用功能</h3>
+    <div class="wym_pf_grid" id="wym_pf_grid"></div>
+    <div class="wym_pf_subcards">
+      <a class="wym_pf_subcard" href="list.html"><b>我的包裹</b><span id="wym_sub_pkg">1个包裹已发货</span></a>
+      <a class="wym_pf_subcard" href="send.html"><b>分享赚现金</b><span>最高1000元</span></a>
+      <a class="wym_pf_subcard" href="profile.html"><b>包裹账单</b><span>统计你的包裹</span></a>
+    </div>
+  </section>
+
+  <!-- 我的钱包 -->
+  <section class="wym_pf_card">
+    <h3 class="wym_pf_card_title">我的钱包 <span class="wym_wallet_link">绿色回收 旧衣回收最高0.7元/kg ›</span></h3>
+  </section>
+
+  <!-- 我的订单 -->
+  <section class="wym_pf_card">
+    <h3 class="wym_pf_card_title">我的订单</h3>
+    <div class="wym_pf_grid" id="wym_pf_orders"></div>
+  </section>
+
+  <!-- 热门活动 -->
+  <section class="wym_pf_card">
+    <h3 class="wym_pf_card_title">热门活动</h3>
+    <div class="wym_hot_cards">
+      <a class="wym_hot_card wym_hot_a"><b>红包乐园</b><span>大家都来玩 越玩越省钱</span><i class="wym_hot_art wym_art1"></i></a>
+      <a class="wym_hot_card wym_hot_b"><b>欢乐赢红包</b><span>赢100/7红包</span><i class="wym_hot_art wym_art2"></i></a>
+      <a class="wym_hot_card wym_hot_c"><b>地图寻宝</b><span>寻宝藏 最高免单</span><i class="wym_hot_art wym_art3"></i></a>
+    </div>
+  </section>
+
+  <p class="wym_logout_row"><a id="wym_logout_link">退出登录</a> · <a href="login.html">切换账号</a></p>
+</div>
+
+<script src="js/wym_common.js"></script>
+<script src="js/wym_profile.js"></script>
+<script>wym_render_tabbar('我的');</script>
+</body>
+</html>

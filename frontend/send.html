@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<!--
+  姓名：吴一鸣 | 学号：24002120305
+  时间：2026-12-04 | 大模型：GLM-5.3-Flash
+  说明：邻里驿站-寄件券页（1:1 复刻菜鸟裹裹寄件页），含轮播图与寄件下单
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>邻里驿站 - 寄件券</title>
+  <link rel="stylesheet" href="css/wym_iconfont.css">
+  <link rel="stylesheet" href="css/wuyiming.css">
+  <link rel="stylesheet" href="css/wym_send.css">
+</head>
+<body>
+<div class="wym_page wym_send_page">
+  <header class="wym_navbar"><h1 class="wym_send_title">邻里裹裹寄件</h1></header>
+
+  <!-- 轮播图（JS 效果：自动播放 + 指示点点击） -->
+  <section class="wym_banner" id="wym_banner">
+    <div class="wym_banner_track" id="wym_banner_track">
+      <div class="wym_banner_slide wym_slide_a">
+        <div class="wym_slide_tag">邻里APP</div>
+        <h2>省钱攻略上线</h2>
+        <p>快来收藏薅羊毛攻略</p>
+        <span class="wym_slide_link">查看活动详情 ›</span>
+      </div>
+      <div class="wym_banner_slide wym_slide_b">
+        <div class="wym_slide_tag">一周活动</div>
+        <h2>周三领券日</h2>
+        <p>每周三 8 元券包免费领</p>
+        <span class="wym_slide_link">查看活动详情 ›</span>
+      </div>
+      <div class="wym_banner_slide wym_slide_c">
+        <div class="wym_slide_tag">新人礼</div>
+        <h2>首单立减 5 元</h2>
+        <p>注册即享寄件优惠</p>
+        <span class="wym_slide_link">查看活动详情 ›</span>
+      </div>
+    </div>
+    <div class="wym_banner_dots" id="wym_banner_dots"></div>
+  </section>
+
+  <!-- 会员条 -->
+  <section class="wym_member_strip">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5" fill="#fff"/><path d="M5 20c1-4 3.5-6 7-6s6 2 7 6" fill="#fff"/></svg>
+    <b>普通会员</b>
+    <span>您有 4.5 元寄件券待领取</span>
+    <button class="wym_member_btn" id="wym_get_coupon">去领取</button>
+  </section>
+
+  <!-- 寄国内 / 寄国际 -->
+  <section class="wym_send_cards">
+    <a class="wym_send_card" id="wym_send_domestic">
+      <svg viewBox="0 0 24 24"><path d="M21 4L3 11l5.5 2.2L10.5 19 21 4zM9 13.8V19l3-3.8" fill="#ff7a1f"/></svg>
+      <div><b>寄国内</b><p>极速上门丢损必赔</p></div>
+    </a>
+    <a class="wym_send_card" id="wym_send_intl">
+      <svg viewBox="0 0 24 24"><rect x="4" y="5" width="12" height="14" rx="1.5" fill="#3ec3ff"/><path d="M16 9h4v6h-4z" fill="#1b5fd9"/><path d="M2 12h20M12 2v4" stroke="#3ec3ff" stroke-width="1.2"/></svg>
+      <div><b>寄国际</b><p>国际/港澳台 6 元起</p></div>
+    </a>
+  </section>
+
+  <!-- 寄件满返 -->
+  <section class="wym_cashback_strip">
+    <svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="2" fill="#ff4d2d"/><text x="12" y="15.5" text-anchor="middle" font-size="8" fill="#fff" font-weight="bold">¥</text></svg>
+    <div><b>寄件满返</b><span>寄件可得券，越寄越省</span></div>
+    <button class="wym_cashback_btn">去参加</button>
+  </section>
+
+  <!-- 寄件方式宫格（低至3.8元起） -->
+  <section class="wym_grid_card">
+    <span class="wym_grid_tag">低至 3.8 元起</span>
+    <div class="wym_grid" id="wym_send_grid"></div>
+  </section>
+</div>
+
+<!-- 寄件下单弹层 -->
+<div class="wym_order_mask" id="wym_order_mask">
+  <div class="wym_order_sheet">
+    <h3 id="wym_order_title">特惠寄</h3>
+    <div class="wym_order_form">
+      <label>寄件地址<input id="wym_from_addr" placeholder="辽宁省大连市甘井子区大连东软信息学院"></label>
+      <label>收件地址<input id="wym_to_addr" placeholder="请输入收件地址"></label>
+      <label>重量 (kg)<input id="wym_weight" type="number" step="0.1" min="0.1" value="1"></label>
+      <p class="wym_fee_preview" id="wym_fee_preview">预估运费：¥8.50</p>
+      <div class="wym_order_btns">
+        <button id="wym_order_cancel">取消</button>
+        <button id="wym_order_submit">提交订单</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/wym_common.js"></script>
+<script src="js/wym_send.js"></script>
+<script>wym_render_tabbar('寄件券');</script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<!--
+  姓名：吴一鸣 | 学号：24002120305
+  时间：2026-12-04 | 大模型：GLM-5.3-Flash
+  说明：邻里驿站-发现页（1:1 复刻菜鸟驿站喂小鸟游戏页）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>邻里驿站 - 发现</title>
+  <link rel="stylesheet" href="css/wym_iconfont.css">
+  <link rel="stylesheet" href="css/wuyiming.css">
+  <link rel="stylesheet" href="css/wym_discover.css">
+</head>
+<body>
+<div class="wym_page wym_discover_page">
+  <!-- 顶部标题与裹酱数 -->
+  <header class="wym_game_header">
+    <h1>喂小鸟得好友</h1>
+    <div class="wym_sauce_pill">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffd23e"/><circle cx="9" cy="10" r="1.5" fill="#7a4a00"/><circle cx="15" cy="10" r="1.5" fill="#7a4a00"/><path d="M8 14c1.2 1.5 2.5 2 4 2s2.8-.5 4-2" stroke="#7a4a00" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+      <b id="wym_sauce_num">3</b>裹酱
+    </div>
+    <span class="wym_header_more">···</span>
+  </header>
+
+  <!-- 四周浮动功能 -->
+  <div class="wym_float_funcs">
+    <a class="wym_float_func wym_pos_right1"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="13" rx="2" fill="#ff5f8f"/><path d="M4 9h16M12 6v3" stroke="#fff" stroke-width="1.5"/><text x="12" y="17" text-anchor="middle" font-size="7" fill="#fff">礼</text></svg><span>奖品</span></a>
+    <a class="wym_float_func wym_pos_left1"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="#ff8f1f"/><path d="M9 10h6M9 14h4" stroke="#fff" stroke-width="1.6"/><circle cx="9" cy="9" r="1" fill="#ffe082"/></svg><span>签到</span></a>
+    <a class="wym_float_func wym_pos_right2"><svg viewBox="0 0 24 24"><path d="M12 4l2 4h4l-3 3 1 4-4-2-4 2 1-4-3-3h4l2-4z" fill="#ffb02e"/></svg><span>装扮</span></a>
+    <a class="wym_float_func wym_pos_left2"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ff8f1f"/><path d="M12 7v10M8 10h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><span>做公益</span></a>
+  </div>
+
+  <!-- 游戏场景：蓝天草地 + 小鸟骑手（纯 CSS/SVG，无第三方图片） -->
+  <section class="wym_game_scene">
+    <div class="wym_cloud wym_cloud1"></div>
+    <div class="wym_cloud wym_cloud2"></div>
+    <div class="wym_power_badge">10体力</div>
+    <!-- 小鸟骑手 SVG -->
+    <svg class="wym_bird" viewBox="0 0 120 100">
+      <circle cx="58" cy="40" r="26" fill="#ffdf6b"/>
+      <circle cx="50" cy="34" r="10" fill="#fff"/>
+      <circle cx="50" cy="34" r="4" fill="#3ec3ff"/>
+      <path d="M78 40l10-4-4 8 4 8-10-4z" fill="#ff8f1f"/>
+      <rect x="40" y="18" width="30" height="8" rx="4" fill="#ffd23e"/>
+      <circle cx="46" cy="22" r="4" fill="#3ec3ff"/>
+      <circle cx="60" cy="22" r="4" fill="#3ec3ff"/>
+      <!-- 踏板车 -->
+      <rect x="34" y="72" width="44" height="5" rx="2.5" fill="#3ec3ff"/>
+      <circle cx="42" cy="82" r="7" fill="#1b5fd9"/><circle cx="42" cy="82" r="3" fill="#fff"/>
+      <circle cx="74" cy="82" r="7" fill="#1b5fd9"/><circle cx="74" cy="82" r="3" fill="#fff"/>
+      <path d="M56 66v8M64 66l8 8" stroke="#2c5364" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <div class="wym_ground"></div>
+  </section>
+
+  <!-- 模式与进度条 -->
+  <section class="wym_progress_card">
+    <div class="wym_mode_row">
+      <span class="wym_mode_label">📖 日常模式（持续累计进度）</span>
+      <span class="wym_mode_switch">换模式 ›</span>
+    </div>
+    <div class="wym_progress_bar">
+      <div class="wym_progress_fill" id="wym_progress_fill"></div>
+      <span class="wym_progress_text" id="wym_progress_text">当前进度 0%</span>
+    </div>
+    <div class="wym_progress_tip">🎁 再喂1次可抽 <b class="wym_switch_tag">切换</b></div>
+  </section>
+
+  <!-- 主按钮：喂小鸟 -->
+  <button class="wym_feed_btn" id="wym_feed_btn">
+    喂 小 鸟
+    <small>20 裹酱 / 次</small>
+  </button>
+  <div class="wym_side_boost">
+    <span>加速</span><b>做任务领</b>
+  </div>
+
+  <!-- 底部功能行 -->
+  <div class="wym_game_bottom">
+    <a class="wym_gfunc"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3" fill="#ff5f8f"/><path d="M8 12h8M12 8v8" stroke="#fff" stroke-width="2"/></svg><span>商城</span></a>
+    <a class="wym_gfunc"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#ff8f1f"/><text x="12" y="16" text-anchor="middle" font-size="9" fill="#fff" font-weight="bold">分</text></svg><span>积分夺宝</span></a>
+    <a class="wym_gfunc"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#ff4d6a"/><circle cx="10" cy="9" r="3" fill="#fff"/></svg><span>找裹酱</span></a>
+    <a class="wym_gfunc"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#ffd23e"/><path d="M12 6l1.8 3.6 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4L6.2 10.2l4-.6L12 6z" fill="#ff8f1f"/></svg><span>赚裹酱</span></a>
+  </div>
+
+  <!-- 裹酱商城秒杀条 -->
+  <section class="wym_sauce_mall">
+    <div class="wym_mall_title">
+      <b>🧾 裹酱商城</b><span>用裹酱兑万物</span>
+    </div>
+    <div class="wym_seckill">
+      <div class="wym_seckill_label">今日<br>秒杀</div>
+      <div class="wym_seckill_slot"><b>10:05</b><span>已抢光</span></div>
+      <div class="wym_seckill_slot"><b>13:05</b><span>已抢光</span></div>
+      <div class="wym_seckill_slot wym_seckill_soon"><b>18:05</b><span>即将开始</span></div>
+      <div class="wym_seckill_more">查看全部 ›</div>
+    </div>
+  </section>
+</div>
+
+<script src="js/wym_common.js"></script>
+<script src="js/wym_discover.js"></script>
+<script>wym_render_tabbar('发现');</script>
+</body>
+</html>

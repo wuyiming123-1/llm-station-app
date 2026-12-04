@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<!--
+  姓名：吴一鸣 | 学号：24002120305
+  时间：2026-12-04 | 大模型：GLM-5.3-Flash
+  说明：邻里驿站-消息中心页（1:1 复刻菜鸟驿站消息中心），数据来自 /api/user/messages
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>邻里驿站 - 消息中心</title>
+  <link rel="stylesheet" href="css/wym_iconfont.css">
+  <link rel="stylesheet" href="css/wuyiming.css">
+  <link rel="stylesheet" href="css/wym_message.css">
+</head>
+<body>
+<div class="wym_page wym_msg_page">
+  <header class="wym_msg_header">
+    <h1>消息中心</h1>
+    <div class="wym_header_ops">
+      <a class="wym_header_op"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#333" stroke-width="1.6"/><circle cx="12" cy="12" r="3.5" fill="none" stroke="#333" stroke-width="1.6"/></svg><span>消息设置</span></a>
+      <a class="wym_header_op" id="wym_read_all"><svg viewBox="0 0 24 24"><path d="M5 5h14v14H5z M8 12l3 3 5-6" fill="none" stroke="#333" stroke-width="1.6"/></svg><span>一键已读</span></a>
+    </div>
+  </header>
+
+  <!-- 顶部两大入口 -->
+  <div class="wym_msg_entries">
+    <a class="wym_msg_entry" href="ai_chat.html">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#ff9d2e"/><circle cx="9" cy="10" r="1.5" fill="#fff"/><circle cx="15" cy="10" r="1.5" fill="#fff"/><path d="M8 14c1.2 1.6 2.6 2.2 4 2.2s2.8-.6 4-2.2" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+      <span>裹酱积分</span>
+    </a>
+    <a class="wym_msg_entry" href="ai_chat.html">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#3ec3ff"/><rect x="7" y="8" width="10" height="9" rx="2.5" fill="#fff"/><circle cx="10" cy="12" r="1.3" fill="#3ec3ff"/><circle cx="14" cy="12" r="1.3" fill="#3ec3ff"/><path d="M10 6v2M14 6v2" stroke="#fff" stroke-width="1.6"/></svg>
+      <span>邻里问问</span>
+    </a>
+  </div>
+
+  <!-- 消息列表（接口数据渲染） -->
+  <ul class="wym_msg_list" id="wym_msg_recent"></ul>
+
+  <!-- 两周前信息 -->
+  <h2 class="wym_msg_group_title" id="wym_old_title" style="display:none">两周前信息</h2>
+  <ul class="wym_msg_list" id="wym_msg_old"></ul>
+
+  <div class="wym_empty" id="wym_msg_empty" style="display:none">暂无消息，登录后可查看更多</div>
+</div>
+
+<script src="js/wym_common.js"></script>
+<script src="js/wym_message.js"></script>
+<script>wym_render_tabbar('消息');</script>
+</body>
+</html>
