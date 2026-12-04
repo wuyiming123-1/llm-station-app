@@ -1,0 +1,214 @@
+/*
+  姓名：吴一鸣 | 学号：24002120305
+  时间：2026-12-04 | 大模型：GLM-5.3-Flash
+  说明：全局共享样式 —— 移动端基础、卡片、按钮、底部导航（iconfont 字体图标 + 自适应宽度）
+*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 14px;
+  color: #222;
+  background: #f4f6fa;
+}
+
+img, svg { display: block; }
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; border: none; background: none; cursor: pointer; }
+input { font-family: inherit; border: none; outline: none; background: none; }
+ul, li { list-style: none; }
+
+/* 通用页面容器 */
+.wym_page {
+  min-height: 100vh;
+  padding-bottom: 64px; /* 给固定底部导航留出空间 */
+}
+
+/* 通用卡片 */
+.wym_card {
+  background: #fff;
+  border-radius: 12px;
+  margin: 10px 12px;
+  padding: 14px;
+  box-shadow: 0 1px 4px rgba(30, 60, 120, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.wym_card:active {
+  transform: scale(0.985);
+}
+
+/* 通用主按钮 */
+.wym_btn_primary {
+  display: block;
+  width: 100%;
+  height: 44px;
+  border-radius: 22px;
+  background: linear-gradient(90deg, #2f7bf6, #1b5fd9);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.wym_btn_primary:active {
+  opacity: 0.85;
+  transform: scale(0.98);
+}
+
+.wym_btn_primary:disabled {
+  opacity: 0.5;
+}
+
+/* ============================================
+   底部导航（iconfont 字体图标，固定定位，自适应宽度）
+   ============================================ */
+.wym_tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  display: flex;
+  height: 56px;
+  background: #fff;
+  border-top: 1px solid #eee;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.wym_tabbar_item {
+  flex: 1;                    /* 自适应宽度：五个 tab 均分 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: #666;
+  position: relative;
+}
+
+.wym_tabbar_item .wym_iconfont {
+  font-size: 22px;
+  line-height: 1;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.wym_tabbar_item span {
+  font-size: 10px;
+}
+
+.wym_tabbar_item.wym_active {
+  color: #1b5fd9;
+  font-weight: 600;
+}
+
+.wym_tabbar_item.wym_active .wym_iconfont {
+  transform: translateY(-1px) scale(1.08);
+}
+
+/* 消息角标 */
+.wym_tabbar_badge {
+  position: absolute;
+  top: 4px;
+  left: calc(50% + 4px);
+  min-width: 26px;
+  height: 15px;
+  padding: 0 5px;
+  border-radius: 8px;
+  background: #ff4d2d;
+  color: #fff;
+  font-size: 9px;
+  line-height: 15px;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* 通用顶部标题栏 */
+.wym_navbar {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.wym_navbar_back {
+  position: absolute;
+  left: 12px;
+  font-size: 20px;
+  color: #333;
+}
+
+/* 搜索框（首页） */
+.wym_search_wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 12px;
+}
+
+.wym_search_box {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 18px;
+  background: #fff;
+}
+
+.wym_search_box input {
+  flex: 1;
+  font-size: 13px;
+  color: #333;
+}
+
+.wym_search_btn {
+  height: 36px;
+  padding: 0 18px;
+  border-radius: 18px;
+  background: #fff;
+  color: #1b5fd9;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* 通用空状态 */
+.wym_empty {
+  text-align: center;
+  color: #999;
+  font-size: 13px;
+  padding: 30px 0;
+}
+
+/* 返回顶部按钮 */
+.wym_backtop {
+  position: fixed;
+  right: 14px;
+  bottom: 76px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: #1b5fd9;
+  z-index: 90;
+}
