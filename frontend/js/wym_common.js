@@ -38,6 +38,22 @@
     }
   };
 
+  // ===== 演示模式按需加载（后端不可达时启用 mock 数据源） =====
+  let wym_mockLoading = null;
+  function wym_loadMock() {
+    if (window.wym_mock_handle) return Promise.resolve();
+    if (!wym_mockLoading) {
+      wym_mockLoading = new Promise(function (resolve, reject) {
+        const s = document.createElement('script');
+        s.src = 'js/wym_mock.js';
+        s.onload = resolve;
+        s.onerror = reject;
+        document.head.appendChild(s);
+      });
+    }
+    return wym_mockLoading;
+  }
+
   // ===== 统一请求封装：自动携带 token，401 统一拦截跳登录 =====
   window.wym_api = async function (path, options) {
     options = options || {};
@@ -52,6 +68,8 @@
       });
       // 401 统一拦截：清除登录态并跳转登录页
       if (res.status === 401) {
+        // 后端不可达的静态托管环境交给演示模式处理
+        if ((res.headers.get('content-type') || '').indexOf('json') < 0) throw new Error('backend unavailable');
         window.wym_storage.logout();
         const here = location.pathname + location.search;
         location.href = 'login.html?redirect=' + encodeURIComponent(here);
@@ -62,6 +80,19 @@
       console.log('[API]', path, data);
       return data;
     } catch (err) {
+      // 后端不可达（静态托管）：回退到演示模式 mock 数据源
+      try {
+        await wym_loadMock();
+        const mocked = await window.wym_mock_handle(path, options);
+        if (mocked) {
+          if (!window.wym_mock_notified) {
+            window.wym_mock_notified = true;
+            console.warn('[演示模式] 后端接口不可达，已启用前端内置数据演示（GitHub Pages 静态托管）');
+          }
+          console.log('[API·演示]', path, mocked);
+          return mocked;
+        }
+      } catch (e2) { /* mock 也失败则走原错误提示 */ }
       console.error('[API] 请求失败', path, err);
       return { code: -1, msg: '网络请求失败: ' + err.message, data: null };
     }
