@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<!--
+  姓名：吴一鸣 | 学号：24002120305
+  时间：2026-12-04 | 大模型：GLM-5.3-FlashX
+  页面：后台管理（仪表盘 + 包裹/分类/用户三实体增删改查，token 鉴权拦截）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>后台管理 - 邻里驿站</title>
+  <link rel="stylesheet" href="css/wym_common.css">
+  <link rel="stylesheet" href="css/wym_admin.css">
+</head>
+<body>
+  <div class="wym_app">
+    <header class="wym_header">
+      <a class="wym_header_link" href="profile.html">← 我的</a>
+      <div class="wym_header_title">后台管理</div>
+      <span class="wym_header_link" id="wym_admin_user"></span>
+    </header>
+
+    <main class="wym_main">
+      <!-- 后台导航 tab -->
+      <div class="wym_tabs" id="wym_admin_tabs">
+        <button class="wym_tab wym_active" data-panel="dashboard">仪表盘</button>
+        <button class="wym_tab" data-panel="parcel">包裹管理</button>
+        <button class="wym_tab" data-panel="category">分类管理</button>
+        <button class="wym_tab" data-panel="user">用户管理</button>
+      </div>
+
+      <!-- 仪表盘（图表由统计接口真实数据驱动，纯 canvas 绘制） -->
+      <section id="wym_panel_dashboard">
+        <div class="wym_stat_row" id="wym_stat_row"></div>
+        <div class="wym_card">
+          <h3 class="wym_admin_h3">各分类包裹数量</h3>
+          <canvas id="wym_chart_category" width="430" height="220"></canvas>
+        </div>
+        <div class="wym_card">
+          <h3 class="wym_admin_h3">近7天包裹入库趋势</h3>
+          <canvas id="wym_chart_week" width="430" height="220"></canvas>
+        </div>
+        <div class="wym_card">
+          <h3 class="wym_admin_h3">包裹状态占比</h3>
+          <canvas id="wym_chart_status" width="430" height="200"></canvas>
+        </div>
+      </section>
+
+      <!-- 包裹管理 -->
+      <section id="wym_panel_parcel" class="wym_panel_hidden">
+        <div class="wym_searchbar">
+          <input type="search" id="wym_parcel_kw" placeholder="搜索包裹/寄件方">
+          <button id="wym_parcel_search" type="button">搜索</button>
+        </div>
+        <div id="wym_parcel_table"></div>
+        <div class="wym_pager">
+          <button id="wym_parcel_prev" type="button">上一页</button>
+          <span id="wym_parcel_pageinfo">1 / 1</span>
+          <button id="wym_parcel_next" type="button">下一页</button>
+          <button class="wym_btn wym_btn_mini" id="wym_parcel_new" type="button">+ 新增</button>
+        </div>
+      </section>
+
+      <!-- 分类管理 -->
+      <section id="wym_panel_category" class="wym_panel_hidden">
+        <div class="wym_searchbar">
+          <input type="search" id="wym_category_kw" placeholder="搜索分类名称">
+          <button id="wym_category_search" type="button">搜索</button>
+        </div>
+        <div id="wym_category_table"></div>
+        <div class="wym_pager">
+          <button id="wym_category_prev" type="button">上一页</button>
+          <span id="wym_category_pageinfo">1 / 1</span>
+          <button id="wym_category_next" type="button">下一页</button>
+          <button class="wym_btn wym_btn_mini" id="wym_category_new" type="button">+ 新增</button>
+        </div>
+      </section>
+
+      <!-- 用户管理 -->
+      <section id="wym_panel_user" class="wym_panel_hidden">
+        <div class="wym_searchbar">
+          <input type="search" id="wym_user_kw" placeholder="搜索用户名/昵称">
+          <button id="wym_user_search" type="button">搜索</button>
+        </div>
+        <div id="wym_user_table"></div>
+        <div class="wym_pager">
+          <button id="wym_user_prev" type="button">上一页</button>
+          <span id="wym_user_pageinfo">1 / 1</span>
+          <button id="wym_user_next" type="button">下一页</button>
+          <button class="wym_btn wym_btn_mini" id="wym_user_new" type="button">+ 新增</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 新增/编辑弹窗 -->
+  <div class="wym_modal_mask wym_modal_hidden" id="wym_modal">
+    <div class="wym_modal">
+      <h3 class="wym_admin_h3" id="wym_modal_title">编辑</h3>
+      <form class="wym_form" id="wym_modal_form"></form>
+      <div class="wym_modal_btns">
+        <button class="wym_btn wym_btn_plain" id="wym_modal_cancel" type="button">取消</button>
+        <button class="wym_btn" id="wym_modal_save" type="button">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/wym_common.js"></script>
+  <script src="js/wym_admin.js"></script>
+</body>
+</html>

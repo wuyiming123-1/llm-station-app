@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<!--
+  姓名：吴一鸣 | 学号：24002120305
+  时间：2026-12-04 | 大模型：GLM-5.3-FlashX
+  页面：搜索结果页（关键词搜索 + 搜索历史本地存储 + 结果过滤）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>搜索包裹 - 邻里驿站</title>
+  <link rel="stylesheet" href="css/wym_common.css">
+  <link rel="stylesheet" href="css/wym_search.css">
+</head>
+<body>
+  <div class="wym_app">
+    <header class="wym_header">
+      <a class="wym_header_link" href="index.html">← 首页</a>
+      <div class="wym_header_title">搜索包裹</div>
+      <a class="wym_header_link" href="list.html">列表</a>
+    </header>
+
+    <main class="wym_main">
+      <!-- 搜索框（input 触发过滤 + 回车搜索） -->
+      <div class="wym_searchbar">
+        <input type="search" id="wym_kw" placeholder="搜索包裹名称 / 描述 / 寄件人">
+        <button id="wym_search_btn" type="button">搜索</button>
+      </div>
+
+      <!-- 搜索历史（本地存储 localStorage） -->
+      <div class="wym_history_wrap" id="wym_history_wrap">
+        <div class="wym_history_head">
+          <span class="wym_section_title">搜索历史</span>
+          <button class="wym_history_clear" id="wym_history_clear" type="button">清空</button>
+        </div>
+        <div class="wym_history_chips" id="wym_history_chips"></div>
+      </div>
+
+      <!-- 搜索结果 -->
+      <div class="wym_parcel_list" id="wym_result">
+        <div class="wym_empty">输入关键词开始搜索</div>
+      </div>
+      <div class="wym_pager">
+        <button id="wym_prev" type="button">上一页</button>
+        <span id="wym_pageinfo">1 / 1</span>
+        <button id="wym_next" type="button">下一页</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/wym_common.js"></script>
+  <script src="js/wym_search.js"></script>
+</body>
+</html>

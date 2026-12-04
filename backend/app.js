@@ -34,6 +34,15 @@ wym_apiRouter.get('/health', (req, res) => {
 
 wym_app.use('/api', wym_apiRouter);
 
+// 用户模块：/api/user（注册、登录、个人信息）
+wym_app.use('/api/user', require('./routes/wym_user'));
+// 包裹与分类模块：/api/parcel、/api/category（列表、详情、搜索）
+wym_app.use('/api/parcel', require('./routes/wym_parcel').wym_parcelRouter);
+wym_app.use('/api/category', require('./routes/wym_parcel').wym_categoryRouter);
+// 后台管理模块：/api/admin（三实体增删改查 + 仪表盘统计，统一鉴权）
+wym_app.use('/api/admin', require('./routes/wym_admin'));
+// AI 智能客服：/api/ai（调用大模型）
+wym_app.use('/api/ai', require('./routes/wym_ai'));
 // 数据库模块：/api/db
 wym_app.use('/api/db', require('./routes/wym_database'));
 

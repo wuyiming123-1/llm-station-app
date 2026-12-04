@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<!--
+  姓名：吴一鸣 | 学号：24002120305
+  时间：2026-12-04 | 大模型：GLM-5.3-FlashX
+  页面：包裹列表页（tab分类筛选 + 卡片列表 + 分页，二级页面）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>包裹列表 - 邻里驿站</title>
+  <link rel="stylesheet" href="css/wym_common.css">
+</head>
+<body>
+  <div class="wym_app">
+    <header class="wym_header">
+      <a class="wym_header_link" href="index.html">← 首页</a>
+      <div class="wym_header_title">包裹列表</div>
+      <a class="wym_header_link" href="search.html">搜索</a>
+    </header>
+
+    <main class="wym_main">
+      <!-- 分类 tab 选项卡（JS效果：tab切换） -->
+      <div class="wym_tabs" id="wym_tabs">
+        <button class="wym_tab wym_active" data-id="0">全部</button>
+        <div class="wym_loading">分类加载中...</div>
+      </div>
+
+      <!-- 列表（数据驱动） -->
+      <div class="wym_parcel_list" id="wym_list">
+        <div class="wym_loading">加载中...</div>
+      </div>
+
+      <!-- 分页 -->
+      <div class="wym_pager">
+        <button id="wym_prev" type="button">上一页</button>
+        <span id="wym_pageinfo">1 / 1</span>
+        <button id="wym_next" type="button">下一页</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/wym_common.js"></script>
+  <script src="js/wym_list.js"></script>
+</body>
+</html>

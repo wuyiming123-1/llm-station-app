@@ -1,0 +1,43 @@
+/*
+ * 姓名：吴一鸣 | 学号：24002120305
+ * 时间：2026-12-04 | 大模型：GLM-5.3-FlashX
+ * 样式：搜索页（历史记录标签）
+ */
+
+.wym_history_wrap { margin-bottom: 0.875rem; }
+
+.wym_history_head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.wym_history_head .wym_section_title { margin: 0; }
+
+.wym_history_clear {
+  border: none;
+  background: none;
+  font-size: 0.72rem;
+  color: #8a97ab;
+  cursor: pointer;
+}
+
+.wym_history_chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.wym_history_chips button {
+  padding: 0.3rem 0.8rem;
+  border: none;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  color: #5c6b82;
+  background: #eaeff6;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease; /* 动画：transition */
+}
+
+.wym_history_chips button:hover { background: #ffd9ae; color: #a35400; }

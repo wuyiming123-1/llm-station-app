@@ -2,115 +2,80 @@
 <!--
   姓名：吴一鸣 | 学号：24002120305
   时间：2026-12-04 | 大模型：GLM-5.3-FlashX
-  页面：邻里驿站 LLM 应用 - 首页（项目导航）
+  页面：邻里驿站 首页（轮播图、分类宫格、推荐包裹、页面导航、canvas背景）
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>邻里驿站 - LLM 应用（三级项目）</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>邻里驿站 - 首页</title>
+  <link rel="stylesheet" href="css/wym_common.css">
   <link rel="stylesheet" href="css/wym_index.css">
 </head>
 <body>
   <!-- canvas 背景动画 -->
   <canvas id="wym_canvas"></canvas>
 
-  <div class="wym_page">
-    <!-- 顶部导航栏 -->
+  <div class="wym_app">
+    <!-- 页头 -->
     <header class="wym_header">
-      <div class="wym_logo">
-        <span class="wym_logo_icon">驿</span>
-        <div class="wym_logo_text">
-          <strong>邻里驿站</strong>
-          <small>LLM 应用 · 三级项目</small>
-        </div>
-      </div>
-      <div class="wym_author">
-        <span class="wym_author_name">吴一鸣</span>
-        <span class="wym_author_id">学号 24002120305</span>
-      </div>
+      <span class="wym_header_logo">驿</span>
+      <div class="wym_header_title">邻里驿站</div>
+      <a class="wym_header_link" href="login.html" id="wym_login_entry">登录</a>
     </header>
 
-    <!-- 主视觉区 -->
-    <section class="wym_hero">
-      <h1 class="wym_title">邻里驿站</h1>
-      <p class="wym_subtitle">社区快递驿站 · 大语言模型应用</p>
-      <div class="wym_badges">
-        <span class="wym_badge">三级项目</span>
-        <span class="wym_badge wym_badge_accent">自选题</span>
-        <span class="wym_badge wym_badge_accent">模仿菜鸟裹裹</span>
-        <span class="wym_badge">高级网页设计I · LLM应用设计</span>
+    <main class="wym_main">
+      <!-- 项目信息条 -->
+      <div class="wym_project_bar">
+        三级项目 · 自选题（模仿菜鸟裹裹） · 吴一鸣 24002120305
       </div>
-      <div class="wym_profile">
-        <div class="wym_profile_item">
-          <span class="wym_profile_label">姓名</span>
-          <span class="wym_profile_value">吴一鸣</span>
-        </div>
-        <div class="wym_profile_item">
-          <span class="wym_profile_label">学号</span>
-          <span class="wym_profile_value">24002120305</span>
-        </div>
-        <div class="wym_profile_item">
-          <span class="wym_profile_label">班级</span>
-          <span class="wym_profile_value">电子商务24003班</span>
-        </div>
-      </div>
-    </section>
 
-    <!-- 页面导航（主体）：所有完成的 html 页面在此追加超链接 -->
-    <main class="wym_nav_section">
-      <h2 class="wym_nav_title">页面导航</h2>
+      <!-- 轮播图（JS效果：自动播放+指示点；动画：指示点呼吸） -->
+      <div class="wym_banner" id="wym_banner">
+        <div class="wym_banner_track" id="wym_banner_track">
+          <img class="wym_banner_img" src="images/mascot.jpg" alt="驿站吉祥物">
+          <img class="wym_banner_img" src="images/redpacket1.jpg" alt="新年红包">
+          <img class="wym_banner_img" src="images/bird.jpg" alt="驿站驿站鸟">
+        </div>
+        <div class="wym_banner_dots" id="wym_banner_dots"></div>
+      </div>
+
+      <!-- 搜索入口（跳转搜索页） -->
+      <div class="wym_searchbar">
+        <input type="search" id="wym_home_kw" placeholder="搜索包裹名称 / 寄件人">
+        <button id="wym_home_search" type="button">搜索</button>
+      </div>
+
+      <!-- 分类宫格（数据驱动：接口渲染） -->
+      <h2 class="wym_section_title">包裹分类</h2>
+      <div class="wym_category_grid" id="wym_category_grid">
+        <div class="wym_loading">分类加载中...</div>
+      </div>
+
+      <!-- 推荐包裹（数据驱动：接口渲染） -->
+      <h2 class="wym_section_title">最新包裹</h2>
+      <div class="wym_parcel_list" id="wym_home_list">
+        <div class="wym_loading">包裹加载中...</div>
+      </div>
+      <a class="wym_more_link" href="list.html">查看全部包裹 →</a>
+
+      <!-- 项目页面导航（所有完成页面的入口） -->
+      <h2 class="wym_section_title">项目页面导航</h2>
       <div class="wym_nav_grid">
-        <a class="wym_nav_card" href="index.html">
-          <span class="wym_nav_icon">🏠</span>
-          <span class="wym_nav_name">项目首页</span>
-          <span class="wym_nav_desc">项目信息与页面导航</span>
-          <span class="wym_nav_tag">index.html</span>
-        </a>
-
-        <a class="wym_nav_card" href="database.html">
-          <span class="wym_nav_icon">🗄️</span>
-          <span class="wym_nav_name">数据库连接</span>
-          <span class="wym_nav_desc">MySQL 连接测试</span>
-          <span class="wym_nav_tag">database.html</span>
-        </a>
-
-        <div class="wym_nav_card wym_nav_card_disabled">
-          <span class="wym_nav_icon">🤖</span>
-          <span class="wym_nav_name">AI 智能客服</span>
-          <span class="wym_nav_desc">多轮对话 · 流式输出</span>
-          <span class="wym_nav_tag wym_nav_tag_todo">开发中</span>
-        </div>
-
-        <div class="wym_nav_card wym_nav_card_disabled">
-          <span class="wym_nav_icon">📚</span>
-          <span class="wym_nav_name">知识库问答</span>
-          <span class="wym_nav_desc">RAG 检索 · 引用来源</span>
-          <span class="wym_nav_tag wym_nav_tag_todo">开发中</span>
-        </div>
-
-        <div class="wym_nav_card wym_nav_card_disabled">
-          <span class="wym_nav_icon">📊</span>
-          <span class="wym_nav_name">评论分析</span>
-          <span class="wym_nav_desc">Harness 结构化输出</span>
-          <span class="wym_nav_tag wym_nav_tag_todo">开发中</span>
-        </div>
-
-        <div class="wym_nav_card wym_nav_card_disabled">
-          <span class="wym_nav_icon">📦</span>
-          <span class="wym_nav_name">AI 寄件助手</span>
-          <span class="wym_nav_desc">自然语言 · 自动填单</span>
-          <span class="wym_nav_tag wym_nav_tag_todo">开发中</span>
-        </div>
+        <a class="wym_nav_item" href="list.html"><span class="wym_icon wym_ni">&#xe60a;</span>包裹列表</a>
+        <a class="wym_nav_item" href="search.html"><span class="wym_icon wym_ni">&#xe606;</span>搜索页</a>
+        <a class="wym_nav_item" href="ai.html"><span class="wym_icon wym_ni">&#xe60b;</span>AI 智能客服</a>
+        <a class="wym_nav_item" href="profile.html"><span class="wym_icon wym_ni">&#xe607;</span>个人中心</a>
+        <a class="wym_nav_item" href="login.html"><span class="wym_icon wym_ni">&#xe605;</span>登录页</a>
+        <a class="wym_nav_item" href="register.html"><span class="wym_icon wym_ni">&#xe606;</span>注册页</a>
+        <a class="wym_nav_item" href="admin.html"><span class="wym_icon wym_ni">&#xe60a;</span>后台管理</a>
+        <a class="wym_nav_item" href="database.html"><span class="wym_icon wym_ni">&#xe606;</span>数据库连接</a>
+        <a class="wym_nav_item" href="about.html"><span class="wym_icon wym_ni">&#xe607;</span>关于项目</a>
       </div>
-      <p class="wym_nav_tip">※ 新页面完成后将在此处追加入口链接</p>
     </main>
-
-    <footer class="wym_footer">
-      <p>邻里驿站 · 高级网页设计I · LLM应用设计 · 2026</p>
-    </footer>
   </div>
 
+  <script src="js/wym_common.js"></script>
   <script src="js/wym_index.js"></script>
 </body>
 </html>

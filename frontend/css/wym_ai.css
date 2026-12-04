@@ -1,0 +1,88 @@
+/*
+ * 姓名：吴一鸣 | 学号：24002120305
+ * 时间：2026-12-04 | 大模型：GLM-5.3-FlashX
+ * 样式：AI 客服聊天页
+ */
+
+.wym_chat_box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  min-height: 46vh;
+  padding-bottom: 0.5rem;
+}
+
+.wym_msg {
+  max-width: 82%;
+  padding: 0.6rem 0.85rem;
+  border-radius: 0.875rem;
+  font-size: 0.82rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: break-word;
+  animation: wym_fade_in 0.3s ease; /* 动画：animation 消息淡入 */
+}
+
+.wym_msg_ai {
+  align-self: flex-start;
+  background: #fff;
+  color: #33445e;
+  border-bottom-left-radius: 0.25rem;
+  box-shadow: 0 2px 8px rgba(24, 60, 110, 0.06);
+}
+
+.wym_msg_user {
+  align-self: flex-end;
+  color: #fff;
+  background: linear-gradient(135deg, #ffb64d, #ff7a1a);
+  border-bottom-right-radius: 0.25rem;
+}
+
+.wym_msg_loading { color: #8a97ab; }
+
+.wym_quick { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0 0.75rem; }
+
+.wym_quick button {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid #ffd9ae;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  color: #c96a12;
+  background: #fff7ec;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.wym_quick button:hover { background: #ffe8c9; }
+
+.wym_chat_input {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.625rem 0;
+  background: inherit;
+}
+
+.wym_chat_input input {
+  flex: 1;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid #dbe4ef;
+  border-radius: 999px;
+  background: #fff;
+  outline: none;
+}
+
+.wym_chat_input input:focus { border-color: #ff9f43; }
+
+.wym_chat_input button {
+  padding: 0 1.1rem;
+  border: none;
+  border-radius: 999px;
+  font-weight: 700;
+  color: #241300;
+  background: linear-gradient(135deg, #ffd28a, #ff9f43);
+  cursor: pointer;
+}
+
+.wym_chat_input button:disabled { opacity: 0.6; }

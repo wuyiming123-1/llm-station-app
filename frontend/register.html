@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!--
+  姓名：吴一鸣 | 学号：24002120305
+  时间：2026-12-04 | 大模型：GLM-5.3-FlashX
+  页面：注册页（正则表单校验 + 注册接口，校验用户名唯一性）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>注册 - 邻里驿站</title>
+  <link rel="stylesheet" href="css/wym_common.css">
+  <link rel="stylesheet" href="css/wym_auth.css">
+</head>
+<body>
+  <div class="wym_app">
+    <header class="wym_header">
+      <a class="wym_header_link" href="index.html">← 首页</a>
+      <div class="wym_header_title">注册</div>
+      <a class="wym_header_link" href="login.html">登录</a>
+    </header>
+
+    <main class="wym_main">
+      <div class="wym_auth_card">
+        <div class="wym_auth_logo">驿</div>
+        <h1 class="wym_auth_title">加入邻里驿站</h1>
+        <p class="wym_auth_sub">注册后即可查询包裹与评价</p>
+
+        <!-- 注册表单（JS效果：submit 表单校验） -->
+        <form class="wym_form" id="wym_register_form" novalidate>
+          <div>
+            <label for="wym_username">用户名</label>
+            <input type="text" id="wym_username" placeholder="3-20位字母、数字或下划线" autocomplete="username">
+            <p class="wym_form_error" id="wym_err_username"></p>
+          </div>
+          <div>
+            <label for="wym_nickname">昵称</label>
+            <input type="text" id="wym_nickname" placeholder="选填，默认同用户名">
+            <p class="wym_form_error" id="wym_err_nickname"></p>
+          </div>
+          <div>
+            <label for="wym_phone">手机号</label>
+            <input type="tel" id="wym_phone" placeholder="11位手机号" maxlength="11">
+            <p class="wym_form_error" id="wym_err_phone"></p>
+          </div>
+          <div>
+            <label for="wym_password">密码</label>
+            <input type="password" id="wym_password" placeholder="6-20位" autocomplete="new-password">
+            <p class="wym_form_error" id="wym_err_password"></p>
+          </div>
+          <div>
+            <label for="wym_password2">确认密码</label>
+            <input type="password" id="wym_password2" placeholder="再次输入密码" autocomplete="new-password">
+            <p class="wym_form_error" id="wym_err_password2"></p>
+          </div>
+          <button class="wym_btn" type="submit" id="wym_submit">注 册</button>
+        </form>
+
+        <p class="wym_auth_switch">已有账号？<a href="login.html">去登录</a></p>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/wym_common.js"></script>
+  <script src="js/wym_register.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+/*
+ * 姓名：吴一鸣 | 学号：24002120305
+ * 时间：2026-12-04 | 大模型：GLM-5.3-FlashX
+ * 样式：详情页
+ */
+
+.wym_detail_head { padding: 0; overflow: hidden; }
+
+.wym_detail_img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.wym_detail_body { padding: 0.875rem; }
+
+.wym_detail_title { font-size: 1.05rem; font-weight: 700; line-height: 1.45; }
+
+.wym_detail_row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.6rem;
+  font-size: 0.8rem;
+  color: #5c6b82;
+}
+
+.wym_detail_price { font-size: 1.2rem; color: #ff5b1a; font-weight: 700; }
+.wym_detail_price::before { content: "¥"; font-size: 0.8rem; }
+
+.wym_detail_grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  font-size: 0.78rem;
+}
+
+.wym_detail_grid div {
+  padding: 0.5rem 0.625rem;
+  border-radius: 0.625rem;
+  background: #f4f7fb;
+  color: #5c6b82;
+}
+
+.wym_detail_grid b { color: #22314a; font-weight: 600; }
+
+.wym_detail_desc {
+  margin-top: 0.75rem;
+  font-size: 0.82rem;
+  line-height: 1.8;
+  color: #44546b;
+  white-space: pre-wrap;
+}
+
+/* 评论 */
+.wym_comment_item {
+  background: #fff;
+  border-radius: 0.75rem;
+  padding: 0.7rem 0.85rem;
+  margin-bottom: 0.625rem;
+  box-shadow: 0 2px 8px rgba(24, 60, 110, 0.05);
+}
+
+.wym_comment_head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: #8a97ab;
+  margin-bottom: 0.3rem;
+}
+
+.wym_comment_stars { color: #ffb64d; letter-spacing: 0.1em; }
+
+.wym_comment_text { font-size: 0.8rem; line-height: 1.6; color: #44546b; }
