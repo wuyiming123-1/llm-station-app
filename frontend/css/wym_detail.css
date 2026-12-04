@@ -1,0 +1,124 @@
+/*
+  姓名：吴一鸣 | 学号：24002120305
+  时间：2026-12-04 | 大模型：GLM-5.3-Flash
+  说明：包裹详情页样式
+*/
+.wym_detail_page { background: #f4f6fa; }
+
+.wym_detail_header {
+  display: flex;
+  align-items: center;
+  padding: 12px 14px;
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.wym_detail_header h1 { font-size: 16px; margin-left: 6px; }
+
+.wym_detail_main { padding: 12px; }
+
+/* 状态卡 */
+.wym_status_card {
+  background: linear-gradient(135deg, #1b6ee9, #3f8df5);
+  border-radius: 14px;
+  padding: 16px;
+  color: #fff;
+}
+
+.wym_status_top {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.wym_detail_logo {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.wym_status_top h2 { font-size: 20px; }
+
+.wym_status_top p { font-size: 12px; opacity: 0.9; margin-top: 4px; }
+
+.wym_status_meta {
+  display: flex;
+  gap: 18px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.3);
+  font-size: 12px;
+}
+
+.wym_status_meta b { font-size: 14px; display: block; }
+
+/* 轨迹卡 */
+.wym_track_card, .wym_info_card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 14px;
+  margin-top: 10px;
+}
+
+.wym_track_card h3, .wym_info_card h3 { font-size: 14px; margin-bottom: 12px; }
+
+/* 时间线 */
+.wym_track_list li {
+  position: relative;
+  padding: 0 0 18px 18px;
+  border-left: 2px solid #e3ecff;
+  margin-left: 6px;
+}
+
+.wym_track_list li:last-child { border-left-color: transparent; padding-bottom: 2px; }
+
+.wym_track_list li::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #1b5fd9;
+  box-shadow: 0 0 0 3px #e3ecff;
+}
+
+.wym_track_list .wym_track_text { font-size: 13px; color: #333; }
+
+.wym_track_list .wym_track_time { font-size: 11px; color: #999; margin-top: 3px; display: block; }
+
+/* 信息行 */
+.wym_info_rows div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  padding: 8px 0;
+  border-bottom: 1px solid #f4f6fa;
+}
+
+.wym_info_rows div:last-child { border-bottom: none; }
+.wym_info_rows span { color: #999; }
+.wym_info_rows b { color: #222; font-weight: 500; max-width: 60%; text-align: right; }
+
+/* 相关包裹 */
+.wym_rel_item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #f4f6fa;
+  font-size: 13px;
+}
+
+.wym_rel_item:last-child { border-bottom: none; }
+.wym_rel_item .wym_rel_no { color: #1b5fd9; font-family: monospace; font-size: 12px; }
+.wym_rel_item .wym_rel_status { color: #999; font-size: 12px; }
