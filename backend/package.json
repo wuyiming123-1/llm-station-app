@@ -1,0 +1,18 @@
+{
+  "name": "wym_backend",
+  "version": "1.0.0",
+  "description": "邻里驿站 LLM 应用后端（Node.js + Express，端口 8305）",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node app.js"
+  },
+  "author": "吴一鸣 24002120305",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.3",
+    "mysql2": "^3.26.1"
+  }
+}

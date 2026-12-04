@@ -1,0 +1,287 @@
+/*
+ * 姓名：吴一鸣 | 学号：24002120305
+ * 时间：2026-12-04 | 大模型：GLM-5.3-FlashX
+ * 样式：邻里驿站首页（深色渐变 + 玻璃拟态卡片）
+ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  color: #eef2f7;
+  background: linear-gradient(135deg, #0b1f3a 0%, #12315c 45%, #1c2f52 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* canvas 背景动画铺满全屏 */
+#wym_canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.wym_page {
+  position: relative;
+  z-index: 1;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 28px 24px 40px;
+}
+
+/* ===== 顶部栏 ===== */
+.wym_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.wym_logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wym_logo_icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #101c30;
+  background: linear-gradient(135deg, #ffd28a, #ff9f43);
+  box-shadow: 0 6px 18px rgba(255, 159, 67, 0.35);
+}
+
+.wym_logo_text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.wym_logo_text strong {
+  font-size: 18px;
+  letter-spacing: 1px;
+}
+
+.wym_logo_text small {
+  font-size: 12px;
+  color: #9db4d3;
+}
+
+.wym_author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+}
+
+.wym_author_name {
+  font-weight: 600;
+}
+
+.wym_author_id {
+  font-size: 13px;
+  color: #9db4d3;
+}
+
+/* ===== 主视觉 ===== */
+.wym_hero {
+  text-align: center;
+  padding: 64px 16px 40px;
+}
+
+.wym_title {
+  font-size: clamp(40px, 7vw, 68px);
+  font-weight: 800;
+  letter-spacing: 6px;
+  background: linear-gradient(120deg, #ffd28a 0%, #ff9f43 50%, #ff6b81 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 10px 40px rgba(255, 159, 67, 0.25);
+}
+
+.wym_subtitle {
+  margin-top: 14px;
+  font-size: clamp(15px, 2.4vw, 19px);
+  color: #b9cbe4;
+  letter-spacing: 3px;
+}
+
+.wym_badges {
+  margin-top: 22px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.wym_badge {
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: #d7e4f5;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.wym_badge_accent {
+  color: #241300;
+  background: linear-gradient(135deg, #ffd28a, #ff9f43);
+  border-color: transparent;
+  font-weight: 600;
+}
+
+.wym_profile {
+  margin: 36px auto 0;
+  display: inline-flex;
+  gap: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+}
+
+.wym_profile_item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 16px 34px;
+}
+
+.wym_profile_item + .wym_profile_item {
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.wym_profile_label {
+  font-size: 12px;
+  color: #93a9c9;
+  letter-spacing: 2px;
+}
+
+.wym_profile_value {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+/* ===== 页面导航 ===== */
+.wym_nav_section {
+  padding-top: 28px;
+}
+
+.wym_nav_title {
+  font-size: 20px;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+  padding-left: 12px;
+  border-left: 4px solid #ff9f43;
+}
+
+.wym_nav_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 16px;
+}
+
+.wym_nav_card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px 18px;
+  border-radius: 18px;
+  text-decoration: none;
+  color: inherit;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.wym_nav_card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 159, 67, 0.55);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 159, 67, 0.25);
+}
+
+.wym_nav_icon {
+  font-size: 30px;
+}
+
+.wym_nav_name {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.wym_nav_desc {
+  font-size: 13px;
+  color: #9db4d3;
+}
+
+.wym_nav_tag {
+  margin-top: auto;
+  align-self: flex-start;
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  color: #1a2b45;
+  background: rgba(157, 180, 211, 0.9);
+}
+
+.wym_nav_tag_todo {
+  color: #ffb27a;
+  background: rgba(255, 159, 67, 0.14);
+  border: 1px dashed rgba(255, 159, 67, 0.5);
+}
+
+.wym_nav_card_disabled {
+  opacity: 0.72;
+  cursor: default;
+}
+
+.wym_nav_tip {
+  margin-top: 16px;
+  font-size: 12px;
+  color: #7f97ba;
+  text-align: center;
+}
+
+/* ===== 页脚 ===== */
+.wym_footer {
+  margin-top: 48px;
+  text-align: center;
+  font-size: 12px;
+  color: #7f97ba;
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 560px) {
+  .wym_profile {
+    flex-direction: column;
+  }
+  .wym_profile_item + .wym_profile_item {
+    border-left: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .wym_profile_item {
+    padding: 12px 24px;
+  }
+}
