@@ -45,3 +45,8 @@ js不能是网络上的地址，都是本地地址，所有东西不能用第三
 要严格满足里面所有需求，标黄的有标记的必须必须满足，根据里面所有需求来修改网站，所有需求必须满足
 （上传了《高级网页设计I 三级项目实验指导书.docx》）
 （产出：9个前台页面+后台管理、4实体数据库及测试数据、22个接口、鉴权拦截、canvas仪表盘图表、AI客服、iconfont本地图标、汉字文件改英文名、数据库重建SQL导出）
+
+### 指令 8：配置 API Key 并发布 GitHub
+
+apl key 是sk-b91d...(完整Key已写入 backend/.env，本记录不保留明文)        并在GitHub：`https://github.com/wuyiming123-1/llm-station-app.git`里发布
+（结果：Key 实测硅基流动返回 401 Token is invalid，需用户核对；GitHub 已合并旧历史并推送成功，远端 master=9056178，本地共23次提交）
