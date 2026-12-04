@@ -7,10 +7,12 @@
 const mysql = require('mysql2/promise');
 
 // POST /api/db/connect 测试数据库连接
+// 表单字段留空时，自动回退使用 backend/.env 中的默认凭据（凭据不落入前端代码）
 async function wym_connect(req, res) {
-  const wym_user = req.body.user;
-  const wym_password = req.body.password;
-  const wym_host = req.body.host || 'localhost';
+  const wym_useEnv = !req.body.user && !req.body.password;
+  const wym_user = req.body.user || process.env.DB_USER;
+  const wym_password = req.body.password || process.env.DB_PASSWORD;
+  const wym_host = req.body.host || process.env.DB_HOST || 'localhost';
   const wym_database = req.body.database || '';
 
   if (!wym_user || !wym_password) {
@@ -39,6 +41,7 @@ async function wym_connect(req, res) {
         user: wym_user,
         database: wym_database || '(未指定)',
         version: wym_verRows[0].version,
+        credentialsSource: wym_useEnv ? 'env' : 'input',
         databases: wym_dbRows.map(function (r) { return r.Database; })
       }
     });

@@ -44,8 +44,10 @@
 
       if (wym_data.code === 0) {
         const d = wym_data.data;
+        const wym_src = d.credentialsSource === 'env' ? '.env 默认配置' : '手动输入';
         wym_showResult(true,
           '✅ 连接成功\n' +
+          '凭据来源: ' + wym_src + '\n' +
           'MySQL 版本: ' + d.version + '\n' +
           '主机: ' + d.host + '  用户: ' + d.user + '  数据库: ' + d.database + '\n' +
           '可见数据库(' + d.databases.length + '个): ' + d.databases.join('、'));

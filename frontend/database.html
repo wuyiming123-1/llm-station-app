@@ -30,22 +30,23 @@
       <form class="wym_form" id="wym_form">
         <div class="wym_field">
           <label class="wym_label" for="wym_user">用户名</label>
-          <input class="wym_input" type="text" id="wym_user" value="root" placeholder="请输入用户名">
+          <input class="wym_input" type="text" id="wym_user" value="" placeholder="留空使用 .env 默认配置">
         </div>
         <div class="wym_field">
           <label class="wym_label" for="wym_password">密码</label>
-          <input class="wym_input" type="password" id="wym_password" value="wuyiming510" placeholder="请输入密码">
+          <input class="wym_input" type="password" id="wym_password" value="" placeholder="留空使用 .env 默认配置">
         </div>
         <div class="wym_field wym_field_row">
           <div class="wym_field_half">
             <label class="wym_label" for="wym_host">主机</label>
-            <input class="wym_input" type="text" id="wym_host" value="localhost" placeholder="localhost">
+            <input class="wym_input" type="text" id="wym_host" value="" placeholder="留空使用 .env 默认配置">
           </div>
           <div class="wym_field_half">
             <label class="wym_label" for="wym_database">数据库（可留空）</label>
             <input class="wym_input" type="text" id="wym_database" value="" placeholder="如 wym_lnyz">
           </div>
         </div>
+        <p class="wym_hint">提示：全部留空直接连接，即使用 backend/.env 中的默认账号</p>
         <button class="wym_btn" type="submit" id="wym_submit">连接数据库</button>
       </form>
 

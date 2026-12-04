@@ -165,6 +165,12 @@ body {
   transform: none;
 }
 
+.wym_hint {
+  font-size: 12px;
+  color: #7f97ba;
+  margin-top: -4px;
+}
+
 /* ===== 结果提示 ===== */
 .wym_result {
   margin-top: 22px;
