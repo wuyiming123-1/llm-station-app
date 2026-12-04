@@ -1,0 +1,11 @@
+# 依赖目录
+node_modules/
+
+# 环境变量与密钥（任何目录下的 .env 都不提交）
+.env
+
+# 日志与系统文件
+npm-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db
