@@ -33,6 +33,11 @@ function wym_clear_login() {
 const WYM_IS_LOCAL = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
 const WYM_API_BASE = WYM_IS_LOCAL ? '/api' : 'http://localhost:8305/api';
 
+// 非本机部署时加载前端演示数据引擎（后端不可达时接管全部接口）
+if (!WYM_IS_LOCAL) {
+  document.write('<script src="js/wym_demo.js"><\/script>');
+}
+
 async function wym_api(path, options) {
   options = options || {};
   const wym_headers = { 'Content-Type': 'application/json' };
@@ -57,6 +62,15 @@ async function wym_api(path, options) {
     console.log('wym: GET/POST ' + path + ' 返回 =', wym_json);
     return wym_json;
   } catch (wym_err) {
+    // 网络不可达 → 前端演示数据引擎接管（GitHub Pages 静态托管场景）
+    if (window.wym_demo_route) {
+      const wym_demo_res = await window.wym_demo_route(options.method || 'GET', path, options.body);
+      console.log('wym: [演示模式] ' + path + ' 返回 =', wym_demo_res);
+      if (wym_demo_res.code === 401 && !location.pathname.includes('login')) {
+        location.href = 'login.html?from=' + encodeURIComponent(location.pathname);
+      }
+      return wym_demo_res;
+    }
     console.error('wym: 请求 ' + path + ' 失败 =', wym_err);
     return { code: -1, msg: '网络请求失败：' + wym_err.message, data: null };
   }

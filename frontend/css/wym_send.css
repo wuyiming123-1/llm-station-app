@@ -255,7 +255,7 @@
 /* ====== 下单弹层 ====== */
 .wym_order_mask {
   position: fixed; inset: 0;
-  max-width: 414px;      /* 遮罩只覆盖手机框区域 */
+  max-width: 480px;      /* 遮罩只覆盖手机框区域 */
   margin: 0 auto;
   background: rgba(0, 0, 0, 0.45);
   z-index: 200;
