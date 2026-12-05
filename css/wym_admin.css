@@ -1,86 +1,301 @@
 /*
- * 姓名：吴一鸣 | 学号：24002120305
- * 时间：2026-12-04 | 大模型：GLM-5.3-FlashX
- * 样式：后台管理（统计卡、数据表格、弹窗表单）
- */
+  姓名：吴一鸣 | 学号：24002120305
+  时间：2026-12-04 | 大模型：GLM-5.3-Flash
+  说明：驿站后台管理页样式（手机端版式：414px 手机框内，与全局一致）
+*/
+.wym_admin_page { background: #f0f3f8; padding-bottom: 30px; }
 
-.wym_panel_hidden { display: none; }
+.wym_admin_header {
+  display: flex;
+  align-items: center;
+  padding: 12px 14px;
+  background: #1b3a5c;
+  color: #fff;
+}
 
-.wym_admin_h3 { font-size: 0.85rem; margin-bottom: 0.6rem; }
+.wym_admin_header .wym_navbar_back { color: #fff; }
+.wym_admin_header h1 { font-size: 16px; margin-left: 6px; }
 
-/* 统计卡片 */
-.wym_stat_row {
+.wym_admin_logout {
+  margin-left: auto;
+  font-size: 12px;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 12px;
+  padding: 4px 12px;
+}
+
+/* 欢迎横幅 */
+.wym_admin_welcome {
+  margin: 12px 12px 0;
+  background: linear-gradient(135deg, #3f8df5, #1b5fd9);
+  border-radius: 16px;
+  padding: 18px 18px 16px;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(27, 95, 217, 0.25);
+}
+.wym_admin_welcome b { font-size: 18px; font-weight: 800; letter-spacing: 1px; }
+.wym_admin_welcome p { font-size: 12px; margin-top: 8px; opacity: 0.92; }
+
+/* 四宫格统计（2×2 Grid） */
+.wym_stat_grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 12px 12px 0;
+}
+
+.wym_stat_cell {
+  background: #fff;
+  border-radius: 14px;
+  text-align: center;
+  padding: 18px 0 14px;
+  box-shadow: 0 1px 4px rgba(30, 60, 120, 0.06);
+}
+.wym_stat_cell b { font-size: 26px; color: #1b5fd9; font-weight: 800; display: block; }
+.wym_stat_cell span { font-size: 12px; color: #999; margin-top: 4px; display: block; }
+
+/* AI 智能工具卡 */
+.wym_aitools_card {
+  background: #fff;
+  border-radius: 14px;
+  margin: 12px 12px 0;
+  padding: 14px 10px 12px;
+  box-shadow: 0 1px 4px rgba(30, 60, 120, 0.06);
+}
+.wym_aitools_card h3 { font-size: 15px; font-weight: 800; padding: 0 6px 12px; color: #222; }
+
+.wym_aitools_grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 0.625rem;
-  margin-bottom: 0.875rem;
+  row-gap: 6px;
 }
 
-.wym_stat_card {
-  padding: 0.75rem 0.5rem;
-  border-radius: 0.75rem;
-  text-align: center;
+.wym_aitool {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #333;
+  transition: transform 0.2s;
+}
+.wym_aitool:active { transform: scale(0.9); }
+.wym_aitool svg { width: 44px; height: 44px; }
+
+.wym_llmlog_link {
+  display: block;
+  margin: 12px auto 0;
+  width: max-content;
+  font-size: 13px;
+  color: #1b5fd9;
+  background: #eaf2ff;
+  border-radius: 16px;
+  padding: 7px 18px;
+  font-weight: 600;
+  transition: transform 0.2s;
+}
+.wym_llmlog_link:active { transform: scale(0.95); }
+
+/* 最近待取件表 */
+.wym_recent_card {
   background: #fff;
-  box-shadow: 0 2px 8px rgba(24, 60, 110, 0.06);
+  border-radius: 14px;
+  margin: 12px 12px 0;
+  padding: 4px 14px;
+  box-shadow: 0 1px 4px rgba(30, 60, 120, 0.06);
 }
 
-.wym_stat_num { font-size: 1.2rem; font-weight: 700; color: #ff7a1a; }
-.wym_stat_label { font-size: 0.68rem; color: #8a97ab; margin-top: 0.2rem; }
-
-/* 数据表格 */
-.wym_table_wrap {
-  background: #fff;
-  border-radius: 0.875rem;
-  overflow-x: auto;
-  box-shadow: 0 2px 10px rgba(24, 60, 110, 0.06);
-}
-
-.wym_table { width: 100%; border-collapse: collapse; font-size: 0.72rem; }
-
-.wym_table th, .wym_table td {
-  padding: 0.55rem 0.5rem;
+.wym_recent_table { width: 100%; font-size: 13px; border-collapse: collapse; }
+.wym_recent_table th {
   text-align: left;
-  border-bottom: 1px solid #eef2f7;
-  white-space: nowrap;
+  color: #999;
+  font-weight: 600;
+  padding: 12px 2px 8px;
+  border-bottom: 1px solid #eef2f8;
+}
+.wym_recent_table td {
+  padding: 12px 2px;
+  border-bottom: 1px solid #f4f6fa;
+  color: #333;
+}
+.wym_recent_table tr:last-child td { border-bottom: none; }
+.wym_recent_status { color: #ff8f1f; font-weight: 700; }
+
+/* 统计卡（保留旧类名兼容） */
+.wym_stat_row {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
 }
 
-.wym_table th { background: #f4f7fb; color: #5c6b82; font-weight: 600; }
-
-.wym_table td input, .wym_table td select {
-  width: 100%;
-  min-width: 5rem;
-  padding: 0.25rem 0.4rem;
-  border: 1px solid #dbe4ef;
-  border-radius: 0.4rem;
+.wym_stat_item {
+  flex: 1;
+  background: #fff;
+  border-radius: 12px;
+  text-align: center;
+  padding: 12px 0;
 }
 
-.wym_table_ops { display: flex; gap: 0.375rem; }
+.wym_stat_item b { font-size: 18px; color: #1b5fd9; display: block; }
+.wym_stat_item span { font-size: 10px; color: #999; }
 
-.wym_table_img { width: 2.5rem; height: 1.9rem; object-fit: cover; border-radius: 0.3rem; }
+/* 图表 */
+.wym_chart_card {
+  background: #fff;
+  border-radius: 12px;
+  margin: 0 12px 10px;
+  padding: 12px;
+}
 
-/* 弹窗 */
+.wym_chart_card h3 { font-size: 13px; margin-bottom: 8px; color: #555; }
+.wym_chart_card canvas { width: 100%; height: auto; display: block; }
+
+/* 实体选项卡 */
+.wym_entity_tabs {
+  display: flex;
+  gap: 8px;
+  padding: 6px 12px;
+}
+
+.wym_entity_tab {
+  flex: 1;
+  font-size: 13px;
+  padding: 9px 0;
+  border-radius: 10px;
+  background: #fff;
+  color: #555;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.wym_entity_tab.wym_active { background: #1b5fd9; color: #fff; font-weight: 700; }
+
+/* 实体卡 */
+.wym_entity_card { background: #fff; border-radius: 12px; margin: 8px 12px; padding: 12px; }
+
+.wym_entity_search {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.wym_entity_search input {
+  flex: 1;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid #e3eaf3;
+  background: #f8fafc;
+  padding: 0 10px;
+  font-size: 13px;
+}
+
+.wym_entity_search button {
+  font-size: 13px;
+  padding: 0 12px;
+  border-radius: 8px;
+}
+
+#wym_entity_search_btn { background: #eaf2ff; color: #1b5fd9; font-weight: 600; }
+#wym_entity_add { background: #1b5fd9; color: #fff; font-weight: 600; }
+
+/* 表格（窄屏横向滚动） */
+.wym_table_scroll { overflow-x: auto; }
+
+.wym_table { width: 100%; min-width: 340px; font-size: 12px; }
+
+.wym_table th {
+  text-align: left;
+  color: #999;
+  font-weight: 500;
+  padding: 8px 4px;
+  border-bottom: 1px solid #eef2f8;
+}
+
+.wym_table td {
+  padding: 9px 4px;
+  border-bottom: 1px solid #f4f6fa;
+  color: #333;
+  word-break: break-all;
+}
+
+.wym_table .wym_td_ops { white-space: nowrap; }
+
+.wym_table .wym_td_ops button {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 8px;
+  margin-right: 4px;
+}
+
+.wym_op_edit { background: #eaf2ff; color: #1b5fd9; }
+.wym_op_del { background: #ffecec; color: #e03030; }
+
+/* 分页 */
+.wym_pager {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding-top: 12px;
+  font-size: 13px;
+  color: #555;
+}
+
+.wym_pager button {
+  font-size: 12px;
+  padding: 5px 12px;
+  border-radius: 8px;
+  background: #f0f3f8;
+}
+
+.wym_pager button:disabled { opacity: 0.4; }
+
+/* 弹层 */
 .wym_modal_mask {
   position: fixed;
   inset: 0;
-  z-index: 90;
-  display: flex;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 200;
+  display: none;
   align-items: center;
   justify-content: center;
-  background: rgba(15, 30, 55, 0.5);
 }
 
-.wym_modal_hidden { display: none; }
+.wym_modal_mask.wym_show { display: flex; }
 
 .wym_modal {
-  width: 88%;
-  max-width: 420px;
-  max-height: 80vh;
-  overflow-y: auto;
-  padding: 1rem;
-  border-radius: 1rem;
+  width: 86%;
+  max-width: 360px;
   background: #fff;
-  animation: wym_fade_in 0.3s ease; /* 动画：animation 弹窗淡入 */
+  border-radius: 14px;
+  padding: 18px;
+  animation: wym_modal_in 0.25s ease;
 }
 
-.wym_modal_btns { display: flex; gap: 0.625rem; margin-top: 0.5rem; }
-.wym_modal_btns .wym_btn { flex: 1; }
+@keyframes wym_modal_in {
+  from { transform: scale(0.92); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.wym_modal h3 { font-size: 15px; text-align: center; margin-bottom: 12px; }
+
+.wym_modal_field { margin-bottom: 10px; }
+
+.wym_modal_field label { display: block; font-size: 12px; color: #666; margin-bottom: 4px; }
+
+.wym_modal_field input, .wym_modal_field select {
+  width: 100%;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid #e3eaf3;
+  background: #f8fafc;
+  padding: 0 10px;
+  font-size: 13px;
+}
+
+.wym_modal_btns { display: flex; gap: 10px; margin-top: 14px; }
+
+.wym_modal_btns button { flex: 1; height: 40px; border-radius: 20px; font-size: 14px; font-weight: 600; }
+
+#wym_modal_cancel { background: #f0f2f6; color: #666; }
+#wym_modal_save { background: #1b5fd9; color: #fff; }

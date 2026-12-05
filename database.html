@@ -1,64 +1,49 @@
 <!DOCTYPE html>
 <!--
   姓名：吴一鸣 | 学号：24002120305
-  时间：2026-12-04 | 大模型：GLM-5.3-FlashX
-  页面：数据库连接（输入用户名密码测试 MySQL 连接）
+  时间：2026-12-04 | 大模型：GLM-5.3-Flash
+  说明：数据库连接测试页面
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>数据库连接 - 邻里驿站</title>
+  <title>数据库连接 - 课程大作业</title>
+  <link rel="stylesheet" href="css/wym_index.css">
   <link rel="stylesheet" href="css/wym_database.css">
 </head>
 <body>
-  <div class="wym_page">
-    <!-- 顶部导航栏 -->
-    <header class="wym_header">
-      <a class="wym_back" href="index.html">← 返回首页</a>
-      <div class="wym_author">
-        <span class="wym_author_name">吴一鸣</span>
-        <span class="wym_author_id">学号 24002120305</span>
-      </div>
-    </header>
+  <canvas id="wym_bg_canvas"></canvas>
 
-    <!-- 数据库连接表单 -->
-    <main class="wym_main">
-      <h1 class="wym_title">数据库连接</h1>
-      <p class="wym_subtitle">输入 MySQL 账号密码，测试数据库连接</p>
+  <main class="wym_main wym_db_main">
+    <section class="wym_hero_card wym_db_card">
+      <h1 class="wym_hero_title wym_db_title">数据库连接</h1>
+      <p class="wym_hero_subtitle">输入 MySQL 用户名与密码，测试数据库连接</p>
 
-      <form class="wym_form" id="wym_form">
-        <div class="wym_field">
-          <label class="wym_label" for="wym_user">用户名</label>
-          <input class="wym_input" type="text" id="wym_user" value="" placeholder="留空使用 .env 默认配置">
+      <form class="wym_db_form" id="wym_db_form">
+        <div class="wym_form_item">
+          <label class="wym_form_label" for="wym_username">用户名</label>
+          <input class="wym_form_input" type="text" id="wym_username" name="wym_username"
+                 value="root" placeholder="请输入用户名" autocomplete="off">
         </div>
-        <div class="wym_field">
-          <label class="wym_label" for="wym_password">密码</label>
-          <input class="wym_input" type="password" id="wym_password" value="" placeholder="留空使用 .env 默认配置">
+        <div class="wym_form_item">
+          <label class="wym_form_label" for="wym_password">密&nbsp;&nbsp;码</label>
+          <input class="wym_form_input" type="password" id="wym_password" name="wym_password"
+                 value="wuyiming510" placeholder="请输入密码">
         </div>
-        <div class="wym_field wym_field_row">
-          <div class="wym_field_half">
-            <label class="wym_label" for="wym_host">主机</label>
-            <input class="wym_input" type="text" id="wym_host" value="" placeholder="留空使用 .env 默认配置">
-          </div>
-          <div class="wym_field_half">
-            <label class="wym_label" for="wym_database">数据库（可留空）</label>
-            <input class="wym_input" type="text" id="wym_database" value="" placeholder="如 wym_lnyz">
-          </div>
-        </div>
-        <p class="wym_hint">提示：全部留空直接连接，即使用 backend/.env 中的默认账号</p>
-        <button class="wym_btn" type="submit" id="wym_submit">连接数据库</button>
+        <button class="wym_submit_btn" type="submit" id="wym_connect_btn">连 接 数 据 库</button>
       </form>
 
-      <!-- 连接结果提示区 -->
-      <div class="wym_result wym_result_hidden" id="wym_result"></div>
-    </main>
+      <!-- 连接结果提示 -->
+      <div class="wym_result_box" id="wym_result_box" style="display: none;"></div>
+    </section>
 
     <footer class="wym_footer">
-      <p>邻里驿站 · 高级网页设计I · LLM应用设计 · 2026</p>
+      <p>© 2026 吴一鸣 24002120305 | <a class="wym_back_link" href="index.html">返回首页</a></p>
     </footer>
-  </div>
+  </main>
 
+  <script src="js/wym_index.js"></script>
   <script src="js/wym_database.js"></script>
 </body>
 </html>

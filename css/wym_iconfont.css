@@ -1,0 +1,26 @@
+/*
+  姓名：吴一鸣 | 学号：24002120305
+  时间：2026-12-04 | 大模型：GLM-5.3-Flash
+  说明：iconfont 字体图标定义（本地字体文件，无 CDN）
+  图标列表：shouye 首页 / faxian 发现 / tianjiayouhuiquan 寄件券 / xiaoxi 消息 / wode 我的
+*/
+@font-face {
+  font-family: "wym_iconfont";
+  src: url('../fonts/iconfont.woff2') format('woff2'),
+       url('../fonts/iconfont.woff') format('woff'),
+       url('../fonts/iconfont.ttf') format('truetype');
+}
+
+.wym_iconfont {
+  font-family: "wym_iconfont" !important;
+  font-size: 16px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.wym_icon_shouye:before { content: "\e8b9"; }
+.wym_icon_faxian:before { content: "\e8af"; }
+.wym_icon_youhuiquan:before { content: "\e8ba"; }
+.wym_icon_xiaoxi:before { content: "\e8bd"; }
+.wym_icon_wode:before { content: "\e8bb"; }

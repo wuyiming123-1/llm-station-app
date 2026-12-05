@@ -1,161 +1,94 @@
 /**
  * 姓名：吴一鸣 | 学号：24002120305
- * 时间：2026-12-04 | 大模型：GLM-5.3-FlashX
- * 全站公共脚本：fetch 封装（token 携带 + 401 拦截跳登录）、toast、tabbar 渲染、
- * 返回顶部（滚动监听）、本地存储工具
+ * 时间：2026-12-04 | 大模型：GLM-5.3-Flash
+ * 说明：前端公共脚本 —— 统一 API 封装（fetch + token + 401 拦截）与底部导航渲染
  */
 
-(function () {
-  'use strict';
+// ============ 登录态（localStorage 本地存储 JS 效果） ============
+function wym_get_token() {
+  return localStorage.getItem('wym_token') || '';
+}
 
-  const WYM_TOKEN_KEY = 'wym_token';
-  const WYM_USER_KEY = 'wym_user';
+function wym_save_login(data) {
+  localStorage.setItem('wym_token', data.token);
+  localStorage.setItem('wym_user', JSON.stringify(data));
+}
 
-  // ===== 本地存储工具（JS效果：本地存储） =====
-  window.wym_storage = {
-    getToken: function () { return localStorage.getItem(WYM_TOKEN_KEY) || ''; },
-    setToken: function (t) { localStorage.setItem(WYM_TOKEN_KEY, t); },
-    getUser: function () {
-      try { return JSON.parse(localStorage.getItem(WYM_USER_KEY)); }
-      catch (e) { return null; }
-    },
-    setUser: function (u) { localStorage.setItem(WYM_USER_KEY, JSON.stringify(u)); },
-    logout: function () {
-      localStorage.removeItem(WYM_TOKEN_KEY);
-      localStorage.removeItem(WYM_USER_KEY);
-    },
-    // 搜索历史等数组读写
-    getArray: function (key) {
-      try { return JSON.parse(localStorage.getItem(key)) || []; }
-      catch (e) { return []; }
-    },
-    pushArray: function (key, value, max) {
-      let arr = window.wym_storage.getArray(key).filter(function (v) { return v !== value; });
-      arr.unshift(value);
-      if (max && arr.length > max) arr = arr.slice(0, max);
-      localStorage.setItem(key, JSON.stringify(arr));
-      return arr;
-    }
-  };
-
-  // ===== 演示模式按需加载（后端不可达时启用 mock 数据源） =====
-  let wym_mockLoading = null;
-  function wym_loadMock() {
-    if (window.wym_mock_handle) return Promise.resolve();
-    if (!wym_mockLoading) {
-      wym_mockLoading = new Promise(function (resolve, reject) {
-        const s = document.createElement('script');
-        s.src = 'js/wym_mock.js';
-        s.onload = resolve;
-        s.onerror = reject;
-        document.head.appendChild(s);
-      });
-    }
-    return wym_mockLoading;
+function wym_get_user() {
+  try {
+    return JSON.parse(localStorage.getItem('wym_user') || 'null');
+  } catch (e) {
+    return null;
   }
+}
 
-  // ===== 统一请求封装：自动携带 token，401 统一拦截跳登录 =====
-  window.wym_api = async function (path, options) {
-    options = options || {};
-    const headers = { 'Content-Type': 'application/json' };
-    const token = window.wym_storage.getToken();
-    if (token) headers['Authorization'] = 'Bearer ' + token;
-    try {
-      const res = await fetch(path, {
-        method: options.method || 'GET',
-        headers: headers,
-        body: options.body ? JSON.stringify(options.body) : undefined
-      });
-      // 401 统一拦截：清除登录态并跳转登录页
-      if (res.status === 401) {
-        // 后端不可达的静态托管环境交给演示模式处理
-        if ((res.headers.get('content-type') || '').indexOf('json') < 0) throw new Error('backend unavailable');
-        window.wym_storage.logout();
-        const here = location.pathname + location.search;
-        location.href = 'login.html?redirect=' + encodeURIComponent(here);
-        return { code: 401, msg: '未登录', data: null };
+function wym_clear_login() {
+  localStorage.removeItem('wym_token');
+  localStorage.removeItem('wym_user');
+}
+
+// ============ 统一 API 封装：服务器返回的数据与错误均输出到控制台 ============
+// 本机访问走同源 /api；部署到 GitHub Pages 等静态托管时回退到本机后端 8305
+// （CORS 已全开放，演示者本机开着后端即可让线上页面加载真实数据）
+const WYM_IS_LOCAL = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+const WYM_API_BASE = WYM_IS_LOCAL ? '/api' : 'http://localhost:8305/api';
+
+async function wym_api(path, options) {
+  options = options || {};
+  const wym_headers = { 'Content-Type': 'application/json' };
+  if (options.auth !== false) {
+    wym_headers['wym_token'] = wym_get_token();
+  }
+  try {
+    const wym_res = await fetch(WYM_API_BASE + path, {
+      method: options.method || 'GET',
+      headers: wym_headers,
+      body: options.body ? JSON.stringify(options.body) : undefined
+    });
+    // 统一 401 拦截：跳转登录页
+    if (wym_res.status === 401) {
+      console.error('wym: 未登录或登录已过期，跳转登录页');
+      if (!location.pathname.includes('login')) {
+        location.href = 'login.html?from=' + encodeURIComponent(location.pathname);
       }
-      const data = await res.json();
-      // 服务器返回的数据输出到浏览器控制台
-      console.log('[API]', path, data);
-      return data;
-    } catch (err) {
-      // 后端不可达（静态托管）：回退到演示模式 mock 数据源
-      try {
-        await wym_loadMock();
-        const mocked = await window.wym_mock_handle(path, options);
-        if (mocked) {
-          if (!window.wym_mock_notified) {
-            window.wym_mock_notified = true;
-            console.warn('[演示模式] 后端接口不可达，已启用前端内置数据演示（GitHub Pages 静态托管）');
-          }
-          console.log('[API·演示]', path, mocked);
-          return mocked;
-        }
-      } catch (e2) { /* mock 也失败则走原错误提示 */ }
-      console.error('[API] 请求失败', path, err);
-      return { code: -1, msg: '网络请求失败: ' + err.message, data: null };
+      return { code: 401, msg: '未登录', data: null };
     }
-  };
-
-  // ===== 轻提示 =====
-  window.wym_toast = function (text, duration) {
-    const el = document.createElement('div');
-    el.className = 'wym_toast';
-    el.textContent = text;
-    document.body.appendChild(el);
-    setTimeout(function () { el.remove(); }, duration || 2200);
-  };
-
-  // ===== 底部 tabbar（wym_active 标识当前页） =====
-  window.wym_renderTabbar = function (active) {
-    const bar = document.createElement('nav');
-    bar.className = 'wym_tabbar';
-    const items = [
-      { name: '首页', icon: 'shouye', href: 'index.html', key: 'index' },
-      { name: '列表', icon: 'daohang', href: 'list.html', key: 'list' },
-      { name: 'AI客服', icon: 'duihua', href: 'ai.html', key: 'ai' },
-      { name: '我的', icon: 'wode', href: 'profile.html', key: 'profile' }
-    ];
-    bar.innerHTML = items.map(function (it) {
-      return '<a href="' + it.href + '"' + (it.key === active ? ' class="wym_active"' : '') + '>' +
-        '<span class="wym_icon">&#x' + wym_iconCode(it.icon) + ';</span>' +
-        '<span>' + it.name + '</span></a>';
-    }).join('');
-    document.body.appendChild(bar);
-  };
-
-  // iconfont 图标 unicode 对照（字体来自 frontend/fonts/ 本地文件）
-  function wym_iconCode(name) {
-    const map = { shouye: 'e605', wenjian: 'e606', wode: 'e607', daohang: 'e60a', duihua: 'e60b' };
-    return map[name] || 'e605';
+    const wym_json = await wym_res.json();
+    console.log('wym: GET/POST ' + path + ' 返回 =', wym_json);
+    return wym_json;
+  } catch (wym_err) {
+    console.error('wym: 请求 ' + path + ' 失败 =', wym_err);
+    return { code: -1, msg: '网络请求失败：' + wym_err.message, data: null };
   }
-  window.wym_iconCode = wym_iconCode;
+}
 
-  // ===== 返回顶部 + 滚动监听（JS效果：scroll） =====
-  window.wym_initBackTop = function () {
-    const btn = document.createElement('button');
-    btn.className = 'wym_backtop';
-    btn.innerHTML = '↑';
-    btn.setAttribute('aria-label', '返回顶部');
-    document.body.appendChild(btn);
-    window.addEventListener('scroll', function () {
-      btn.classList.toggle('wym_show', window.scrollY > 300);
-    });
-    btn.addEventListener('click', function () {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  };
+// ============ 底部导航（iconfont 字体图标，固定定位，自适应宽度） ============
+const WYM_TABS = [
+  { name: '首页', icon: 'wym_icon_shouye', href: 'index.html', badge: false },
+  { name: '发现', icon: 'wym_icon_faxian', href: 'discover.html', badge: false },
+  { name: '寄件券', icon: 'wym_icon_youhuiquan', href: 'send.html', badge: false },
+  { name: '消息', icon: 'wym_icon_xiaoxi', href: 'message.html', badge: true },
+  { name: '我的', icon: 'wym_icon_wode', href: 'profile.html', badge: false }
+];
 
-  // ===== 页面初始化：注入页脚与返回顶部 =====
-  window.wym_pageInit = function (tabbarKey) {
-    if (tabbarKey) window.wym_renderTabbar(tabbarKey);
-    window.wym_initBackTop();
-    const foot = document.createElement('footer');
-    foot.className = 'wym_footer';
-    foot.innerHTML = '邻里驿站 · 高级网页设计I · LLM应用设计<br>吴一鸣 24002120305 电子商务24003班';
-    const main = document.querySelector('.wym_main');
-    (main || document.body).appendChild(foot);
-    console.log('[邻里驿站]', document.title, '页面加载完成');
-  };
-})();
+function wym_render_tabbar(wym_active_name) {
+  const wym_bar = document.createElement('nav');
+  wym_bar.className = 'wym_tabbar';
+  wym_bar.innerHTML = WYM_TABS.map(function (t) {
+    const wym_active = t.name === wym_active_name ? ' wym_active' : '';
+    const wym_badge = t.badge ? '<i class="wym_tabbar_badge">99+</i>' : '';
+    return '<a class="wym_tabbar_item' + wym_active + '" href="' + t.href + '">' +
+      '<i class="wym_iconfont ' + t.icon + '"></i><span>' + t.name + '</span>' + wym_badge + '</a>';
+  }).join('');
+  document.body.appendChild(wym_bar);
+}
+
+// 包裹状态 → 文案与颜色
+function wym_status_text(s) {
+  return {
+    transporting: ['运输中', '#1b5fd9'],
+    signed: ['已签收', '#2eaf6c'],
+    pending: ['待取件', '#ff8f1f'],
+    returned: ['已寄退', '#999']
+  }[s] || ['未知', '#999'];
+}

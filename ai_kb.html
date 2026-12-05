@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!--
+  姓名：吴一鸣 | 学号：24002120305
+  时间：2026-12-04 | 大模型：GLM-5.3-Flash
+  说明：AI 知识库问答（LLM 方向2：RAG 文件上传/解析/检索问答 + 引用来源）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>邻里驿站 - AI 知识库问答</title>
+  <link rel="stylesheet" href="css/wym_iconfont.css">
+  <link rel="stylesheet" href="css/wuyiming.css">
+  <link rel="stylesheet" href="css/wym_ai.css">
+</head>
+<body>
+<div class="wym_page wym_ai_page">
+  <header class="wym_ai_header">
+    <a class="wym_navbar_back" href="index.html">‹</a>
+    <h1>知识库问答（RAG）</h1>
+    <span class="wym_ai_sub">上传文档 · 智能检索</span>
+  </header>
+
+  <nav class="wym_ai_nav">
+    <a href="ai_chat.html">智能客服</a>
+    <a class="wym_ai_nav_active" href="ai_kb.html">知识库问答</a>
+    <a href="ai_review.html">评论分析</a>
+    <a href="ai_address.html">智能寄件</a>
+  </nav>
+
+  <main class="wym_ai_main">
+    <!-- 文件上传（txt/md/json，前端 FileReader 读取后走接口解析入库） -->
+    <button class="wym_upload_btn" id="wym_upload_btn">📄 点击上传知识库文件（txt / md / json）</button>
+    <input type="file" id="wym_file_input" accept=".txt,.md,.json" style="display:none">
+    <div id="wym_kb_list"></div>
+
+    <!-- 问答 -->
+    <div class="wym_json_card">
+      <h3 style="font-size:14px;margin-bottom:10px">向知识库提问</h3>
+      <div class="wym_ai_sample" id="wym_kb_samples"></div>
+      <textarea class="wym_ai_input" id="wym_kb_question" style="height:70px;margin-top:10px"
+                placeholder="例如：包裹超期了怎么收费？"></textarea>
+      <button class="wym_btn_primary" id="wym_kb_ask" style="margin-top:10px">提问</button>
+    </div>
+
+    <div id="wym_kb_answer"></div>
+  </main>
+</div>
+
+<script src="js/wym_common.js"></script>
+<script src="js/wym_ai_kb.js"></script>
+</body>
+</html>

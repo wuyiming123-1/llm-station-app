@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!--
+  姓名：吴一鸣 | 学号：24002120305
+  时间：2026-12-04 | 大模型：GLM-5.3-Flash
+  说明：AI 评论分析（LLM 方向3：Harness Engineering 结构化 JSON 输出 + 校验兜底）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>邻里驿站 - AI 评论分析</title>
+  <link rel="stylesheet" href="css/wym_iconfont.css">
+  <link rel="stylesheet" href="css/wuyiming.css">
+  <link rel="stylesheet" href="css/wym_ai.css">
+</head>
+<body>
+<div class="wym_page wym_ai_page">
+  <header class="wym_ai_header">
+    <a class="wym_navbar_back" href="index.html">‹</a>
+    <h1>评论情感分析</h1>
+    <span class="wym_ai_sub">结构化 JSON 输出</span>
+  </header>
+
+  <nav class="wym_ai_nav">
+    <a href="ai_chat.html">智能客服</a>
+    <a href="ai_kb.html">知识库问答</a>
+    <a class="wym_ai_nav_active" href="ai_review.html">评论分析</a>
+    <a href="ai_address.html">智能寄件</a>
+  </nav>
+
+  <main class="wym_ai_main">
+    <div class="wym_json_card">
+      <h3 style="font-size:14px;margin-bottom:10px">输入要分析的评论</h3>
+      <div class="wym_ai_sample" id="wym_review_samples"></div>
+      <textarea class="wym_ai_input" id="wym_review_text" style="margin-top:10px"
+                placeholder="粘贴用户评论，模型将输出情感极性、置信度、涉及维度、实体等结构化 JSON"></textarea>
+      <button class="wym_btn_primary" id="wym_review_btn" style="margin-top:10px">开始分析</button>
+    </div>
+
+    <div id="wym_review_result"></div>
+  </main>
+</div>
+
+<script src="js/wym_common.js"></script>
+<script src="js/wym_ai_review.js"></script>
+</body>
+</html>

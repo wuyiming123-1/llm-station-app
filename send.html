@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<!--
+  姓名：吴一鸣 | 学号：24002120305
+  时间：2026-12-04 | 大模型：当前模型
+  说明：邻里驿站-寄件券页 —— 1:1 复刻菜鸟裹裹寄件页
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>邻里驿站 - 寄件券</title>
+  <link rel="stylesheet" href="css/wym_iconfont.css">
+  <link rel="stylesheet" href="css/wuyiming.css">
+  <link rel="stylesheet" href="css/wym_send.css">
+</head>
+<body>
+<div class="wym_page wym_send_page">
+
+  <!-- 顶部 Banner（单张大图：省钱攻略 + 日历插画） -->
+  <section class="wym_send_banner">
+    <div class="wym_banner_left">
+      <div class="wym_banner_logo">
+        <svg viewBox="0 0 60 36">
+          <text x="0" y="14" font-size="10" font-weight="900" fill="#0d47a1">CAI</text>
+          <text x="0" y="26" font-size="10" font-weight="900" fill="#0d47a1">NIAO</text>
+        </svg>
+        <span>邻里APP</span>
+      </div>
+      <h2 class="wym_banner_title">省钱攻略上线</h2>
+      <p class="wym_banner_sub">快来收藏薅羊毛攻略</p>
+      <button class="wym_banner_btn">
+        <span>查看活动详情</span>
+        <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke="#1b5fd9" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="wym_banner_right">
+      <!-- 日历插画 SVG -->
+      <svg viewBox="0 0 140 140" class="wym_banner_calendar">
+        <!-- 日历板 -->
+        <rect x="20" y="14" width="110" height="100" rx="6" fill="#fff" stroke="#ff8f1f" stroke-width="2"/>
+        <rect x="20" y="14" width="110" height="18" rx="6" fill="#ff8f1f"/>
+        <rect x="20" y="28" width="110" height="4" fill="#ff8f1f"/>
+        <!-- 日历格 -->
+        <g font-size="9" font-weight="600" fill="#333">
+          <text x="32" y="50">周一</text>
+          <text x="54" y="50">周二</text>
+          <text x="76" y="50">周三</text>
+          <text x="98" y="50">周四</text>
+        </g>
+        <g font-size="9" fill="#333">
+          <text x="32" y="70">活动</text>
+          <text x="54" y="70">周神券</text>
+          <rect x="68" y="58" width="22" height="14" rx="3" fill="#ff5f2e"/>
+          <text x="72" y="69" fill="#fff" font-size="8" font-weight="700">航空日</text>
+          <text x="98" y="70">热卖</text>
+        </g>
+        <!-- 周五周六 -->
+        <g font-size="9" font-weight="600" fill="#333">
+          <text x="32" y="88">周五</text>
+          <text x="54" y="88">周六</text>
+          <text x="76" y="88">周日</text>
+        </g>
+        <g font-size="9" fill="#333">
+          <text x="32" y="104">捡漏</text>
+          <rect x="48" y="92" width="28" height="12" rx="3" fill="#7f9cff"/>
+          <text x="51" y="102" fill="#fff" font-size="7" font-weight="700">超值大件</text>
+          <rect x="88" y="60" width="14" height="14" rx="3" fill="#ffd23e"/>
+          <text x="91" y="71" font-size="7" font-weight="700" fill="#b3261e">5折</text>
+        </g>
+        <!-- 装饰小星星 -->
+        <path d="M120 8l3 6 6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1z" fill="#ffd23e"/>
+        <path d="M6 110l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z" fill="#7f9cff"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 会员条 -->
+  <section class="wym_member_strip">
+    <svg viewBox="0 0 32 32"><circle cx="16" cy="12" r="6" fill="#fff"/><path d="M7 26c1-4 4-7 9-7s8 3 9 7" fill="#fff"/></svg>
+    <b>普通会员</b>
+    <span class="wym_member_text">您有 <em>4.5元</em> 寄件券待领取</span>
+    <button class="wym_member_btn" id="wym_get_coupon">去领取</button>
+  </section>
+
+  <!-- 寄国内 / 寄国际 -->
+  <section class="wym_send_cards">
+    <a class="wym_send_card" id="wym_send_domestic">
+      <svg class="wym_send_icon" viewBox="0 0 56 56">
+        <path d="M8 48L14 34L48 10L44 46L14 40z" fill="#ff7a1f"/>
+        <path d="M14 34l8 4 22-22" stroke="#fff" stroke-width="2" fill="none"/>
+      </svg>
+      <div class="wym_send_text">
+        <b>寄国内</b>
+        <p>极速上门 · 丢损必赔</p>
+      </div>
+    </a>
+    <a class="wym_send_card" id="wym_send_intl">
+      <svg class="wym_send_icon" viewBox="0 0 56 56">
+        <rect x="10" y="10" width="32" height="40" rx="4" fill="#3ec3ff"/>
+        <rect x="36" y="18" width="12" height="18" rx="2" fill="#1b5fd9"/>
+        <path d="M4 28h48M26 6v8" stroke="#3ec3ff" stroke-width="2" fill="none"/>
+      </svg>
+      <div class="wym_send_text">
+        <b>寄国际</b>
+        <p>国际/港澳台 6元起</p>
+      </div>
+    </a>
+  </section>
+
+  <!-- 寄件满返 -->
+  <section class="wym_cashback_strip">
+    <svg viewBox="0 0 40 40">
+      <rect x="6" y="4" width="28" height="32" rx="4" fill="#ff4d2d"/>
+      <rect x="6" y="4" width="28" height="8" rx="4" fill="#b3261e"/>
+      <rect x="12" y="8" width="16" height="4" rx="2" fill="#fff"/>
+      <text x="20" y="26" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">¥</text>
+    </svg>
+    <div class="wym_cashback_text">
+      <b>寄件满返</b>
+      <span>寄件可得券，越寄越省</span>
+    </div>
+    <button class="wym_cashback_btn">去参加</button>
+  </section>
+
+  <!-- 寄件方式宫格 -->
+  <section class="wym_grid_card">
+    <span class="wym_grid_tag">低至3.8元起</span>
+    <div class="wym_grid" id="wym_send_grid">
+      <!-- JS 动态渲染 -->
+    </div>
+  </section>
+</div>
+
+<!-- 寄件下单弹层 -->
+<div class="wym_order_mask" id="wym_order_mask">
+  <div class="wym_order_sheet">
+    <div class="wym_order_handle"></div>
+    <h3 id="wym_order_title">特惠寄</h3>
+    <div class="wym_order_form">
+      <label>寄件地址<input id="wym_from_addr" placeholder="辽宁省大连市甘井子区大连东软信息学院"></label>
+      <label>收件地址<input id="wym_to_addr" placeholder="请输入收件地址"></label>
+      <label>重量 (kg)<input id="wym_weight" type="number" step="0.1" min="0.1" value="1"></label>
+      <p class="wym_fee_preview" id="wym_fee_preview">预估运费：¥8.50</p>
+      <div class="wym_order_btns">
+        <button id="wym_order_cancel">取消</button>
+        <button id="wym_order_submit">提交订单</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/wym_common.js"></script>
+<script src="js/wym_send.js"></script>
+<script>wym_render_tabbar('寄件券');</script>
+</body>
+</html>

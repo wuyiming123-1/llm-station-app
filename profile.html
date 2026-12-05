@@ -1,59 +1,208 @@
 <!DOCTYPE html>
 <!--
   姓名：吴一鸣 | 学号：24002120305
-  时间：2026-12-04 | 大模型：GLM-5.3-FlashX
-  页面：个人中心（token 登录态，用户信息 + 最近包裹 + 后台入口）
+  时间：2026-12-04 | 大模型：当前模型
+  说明：邻里驿站-我的页 —— 1:1 复刻菜鸟驿站个人中心
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>个人中心 - 邻里驿站</title>
-  <link rel="stylesheet" href="css/wym_common.css">
-  <link rel="stylesheet" href="css/wym_auth.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>邻里驿站 - 我的</title>
+  <link rel="stylesheet" href="css/wym_iconfont.css">
+  <link rel="stylesheet" href="css/wuyiming.css">
+  <link rel="stylesheet" href="css/wym_profile.css">
 </head>
 <body>
-  <div class="wym_app">
-    <header class="wym_header">
-      <a class="wym_header_link" href="index.html">← 首页</a>
-      <div class="wym_header_title">个人中心</div>
-      <a class="wym_header_link" href="ai.html">AI客服</a>
-    </header>
+<div class="wym_page wym_profile_page">
 
-    <main class="wym_main">
-      <!-- 用户信息（未登录跳转由 wym_api 401 拦截处理） -->
-      <div class="wym_profile_head" id="wym_profile_head">
-        <img class="wym_profile_avatar" src="images/mascot.jpg" alt="头像">
-        <div>
-          <div class="wym_profile_name" id="wym_nickname">加载中...</div>
-          <div class="wym_profile_meta" id="wym_usermeta"></div>
+  <!-- ====== 顶部用户区 ====== -->
+  <header class="wym_pf_header">
+    <div class="wym_pf_row1">
+      <div class="wym_avatar" id="wym_avatar">
+        <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#1b5fd9"/><circle cx="32" cy="24" r="10" fill="#c8e4ff"/><path d="M12 56c2-10 10-16 20-16s18 6 20 16" fill="#c8e4ff"/></svg>
+      </div>
+      <div class="wym_pf_userinfo">
+        <div class="wym_pf_name_row">
+          <h2 id="wym_pf_username">cn060711578...</h2>
+          <span class="wym_outcode_pill">⌗ 出库码</span>
         </div>
+        <p class="wym_user_station">常用驿站 | 大连东软博川校区内菜鸟驿站 ›</p>
       </div>
+      <a class="wym_pf_setting" href="admin.html">
+        <svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="4" fill="none" stroke="#444" stroke-width="1.8"/><path d="M14 3v3M14 22v3M3 14h3M22 14h3M6.3 6.3l2.1 2.1M19.6 19.6l2.1 2.1M21.7 6.3l-2.1 2.1M8.4 19.6l-2.1 2.1" stroke="#444" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </a>
+    </div>
 
-      <!-- 功能菜单（iconfont 本地图标） -->
-      <div class="wym_menu_list" style="margin-top: 1rem;">
-        <a class="wym_menu_item" href="list.html">
-          <span class="wym_icon">&#xe60a;</span>全部包裹<span class="wym_arrow">›</span>
-        </a>
-        <a class="wym_menu_item" href="search.html">
-          <span class="wym_icon">&#xe606;</span>搜索包裹<span class="wym_arrow">›</span>
-        </a>
-        <a class="wym_menu_item" href="ai.html">
-          <span class="wym_icon">&#xe60b;</span>AI 智能客服<span class="wym_arrow">›</span>
-        </a>
-        <a class="wym_menu_item" href="database.html">
-          <span class="wym_icon">&#xe605;</span>数据库连接<span class="wym_arrow">›</span>
-        </a>
-        <a class="wym_menu_item" href="admin.html" id="wym_admin_entry">
-          <span class="wym_icon">&#xe607;</span>后台管理（管理员）<span class="wym_arrow">›</span>
-        </a>
+    <!-- 会员横幅 -->
+    <div class="wym_vip_banner">
+      <svg class="wym_vip_icon" viewBox="0 0 40 40"><circle cx="20" cy="14" r="7" fill="#fff"/><path d="M8 34c2-5 6-9 12-9s10 4 12 9" fill="#fff"/><text x="20" y="19" text-anchor="middle" font-size="7" fill="#ff5f2e" font-weight="900">V3</text></svg>
+      <div class="wym_vip_text">
+        <b>V3 达人会员</b><span>领最高15元话费</span>
       </div>
+      <button class="wym_vip_btn" id="wym_vip_go">去看看</button>
+    </div>
+  </header>
 
-      <button class="wym_logout_btn" id="wym_logout" type="button">退出登录</button>
-    </main>
-  </div>
+  <!-- ====== 四项资产 ====== -->
+  <section class="wym_assets_card">
+    <a class="wym_asset" href="profile.html">
+      <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#ffd23e"/><circle cx="13" cy="16" r="2" fill="#7a4a00"/><circle cx="27" cy="16" r="2" fill="#7a4a00"/><path d="M10 25c2.5 3 6 4 10 4s7.5-1 10-4" stroke="#7a4a00" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      <b id="wym_asset_points">3</b><span>裹酱积分</span>
+    </a>
+    <a class="wym_asset" href="list.html">
+      <svg viewBox="0 0 40 40"><rect x="6" y="8" width="28" height="24" rx="4" fill="#2f7bf6"/><rect x="6" y="8" width="28" height="7" rx="4" fill="#1b5fd9"/><path d="M20 12v5l-2.5-1.5v3.5L20 18.5l2.5-2v-3.5L20 17z" fill="#fff"/></svg>
+      <b id="wym_asset_pkgs">14个</b><span>超时享</span>
+    </a>
+    <a class="wym_asset" href="send.html">
+      <svg viewBox="0 0 40 40"><rect x="6" y="6" width="28" height="28" rx="4" fill="#ff4d6a"/><rect x="6" y="6" width="28" height="8" rx="4" fill="#b3261e"/><text x="20" y="26" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">¥</text></svg>
+      <b id="wym_asset_coupons">4个</b><span>红包卡券</span>
+    </a>
+    <a class="wym_asset" href="send.html">
+      <svg viewBox="0 0 40 40"><rect x="6" y="10" width="28" height="20" rx="4" fill="#2eaf6c"/><rect x="6" y="10" width="28" height="6" rx="4" fill="#1b8a52"/><path d="M12 21h18" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <b>9元</b><span>寄件优惠</span>
+    </a>
+  </section>
 
-  <script src="js/wym_common.js"></script>
-  <script src="js/wym_profile.js"></script>
+  <!-- ====== 常用功能 ====== -->
+  <section class="wym_pf_card">
+    <h3 class="wym_pf_card_title">常用功能</h3>
+    <div class="wym_pf_grid" id="wym_pf_grid">
+      <!-- 4列 icon -->
+      <a class="wym_pf_gfunc" href="profile.html">
+        <svg viewBox="0 0 40 40"><rect x="12" y="4" width="16" height="32" rx="4" fill="none" stroke="#444" stroke-width="2.2"/><rect x="12" y="4" width="16" height="6" rx="4" fill="#444"/><circle cx="20" cy="28" r="3" fill="#444"/></svg>
+        <span>手机号</span>
+      </a>
+      <a class="wym_pf_gfunc" href="profile.html">
+        <svg viewBox="0 0 40 40"><circle cx="20" cy="15" r="5" fill="none" stroke="#444" stroke-width="2.2"/><path d="M8 34c2-6 6-9 12-9s10 3 12 9" stroke="#444" stroke-width="2.2" fill="none"/><path d="M14 22c1-2 3-3 6-3s5 1 6 3" stroke="#444" stroke-width="2" fill="none"/></svg>
+        <span>我的好友</span>
+      </a>
+      <a class="wym_pf_gfunc" href="profile.html">
+        <svg viewBox="0 0 40 40"><path d="M20 4c-6 0-12 5-12 12c0 8 12 20 12 20s12-12 12-20c0-7-6-12-12-12z" fill="none" stroke="#444" stroke-width="2.2"/><circle cx="20" cy="16" r="4" fill="none" stroke="#444" stroke-width="2"/></svg>
+        <span>地址簿</span>
+      </a>
+      <a class="wym_pf_gfunc" href="ai_chat.html">
+        <svg viewBox="0 0 40 40"><path d="M8 12h24v16H20l-8 8v-8H8z" fill="none" stroke="#444" stroke-width="2.2"/></svg>
+        <span>我的客服</span>
+      </a>
+    </div>
+
+    <!-- 三个子卡片 -->
+    <div class="wym_pf_subcards">
+      <a class="wym_pf_subcard" href="list.html">
+        <div class="wym_subcard_icon wym_ico_orange">
+          <svg viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="2" fill="#fff"/><path d="M3 7h14M7 3v14" stroke="#ff8f1f" stroke-width="1.5"/></svg>
+        </div>
+        <div>
+          <b>我的包裹</b>
+          <span id="wym_sub_pkg">1个包裹已发货</span>
+        </div>
+        <svg class="wym_subcard_arrow" viewBox="0 0 12 12"><path d="M4 3l5 3-5 3" stroke="#ccc" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+      </a>
+      <a class="wym_pf_subcard" href="profile.html">
+        <div class="wym_subcard_icon wym_ico_red">
+          <svg viewBox="0 0 20 20"><path d="M4 12l4-6 4 6-3-1v4H7v-4z" fill="#fff"/></svg>
+        </div>
+        <div>
+          <b>分享赚现金</b>
+          <span>最高1000元</span>
+        </div>
+        <svg class="wym_subcard_arrow" viewBox="0 0 12 12"><path d="M4 3l5 3-5 3" stroke="#ccc" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+      </a>
+      <a class="wym_pf_subcard" href="profile.html">
+        <div class="wym_subcard_icon wym_ico_blue">
+          <svg viewBox="0 0 20 20"><path d="M3 6h14v10H3zM3 6l4-3h6l4 3" fill="none" stroke="#fff" stroke-width="1.5"/></svg>
+        </div>
+        <div>
+          <b>包裹账单</b>
+          <span>统计你的包裹</span>
+        </div>
+        <svg class="wym_subcard_arrow" viewBox="0 0 12 12"><path d="M4 3l5 3-5 3" stroke="#ccc" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ====== 我的钱包 ====== -->
+  <section class="wym_pf_card">
+    <h3 class="wym_pf_card_title">
+      我的钱包
+      <span class="wym_wallet_link">
+        <svg viewBox="0 0 14 14"><path d="M7 2l3 4h-2v4h-2V6H4z" fill="#2eaf6c"/></svg>
+        绿色回收 <span class="wym_warn_tag">旧衣回收最高0.7元/kg ›</span>
+      </span>
+    </h3>
+  </section>
+
+  <!-- ====== 我的订单 ====== -->
+  <section class="wym_pf_card">
+    <h3 class="wym_pf_card_title">我的订单</h3>
+    <div class="wym_pf_grid" id="wym_pf_orders">
+      <a class="wym_pf_gfunc" href="list.html">
+        <svg viewBox="0 0 40 40"><path d="M4 14l16-6 16 6v16H4z" fill="none" stroke="#444" stroke-width="2.2"/><path d="M20 8v22" stroke="#444" stroke-width="2"/><path d="M4 14l16 8 16-8" stroke="#444" stroke-width="2" fill="none"/></svg>
+        <span>物流订单</span>
+      </a>
+      <a class="wym_pf_gfunc" href="profile.html">
+        <svg viewBox="0 0 40 40"><rect x="6" y="8" width="28" height="24" rx="2" fill="none" stroke="#444" stroke-width="2.2"/><path d="M6 14h28M14 8v6M26 8v6" stroke="#444" stroke-width="2"/></svg>
+        <span>购物订单</span>
+      </a>
+      <a class="wym_pf_gfunc" href="send.html">
+        <svg viewBox="0 0 40 40"><path d="M10 34h20v-8l4-10H6l4 10z" fill="none" stroke="#444" stroke-width="2.2"/><path d="M16 16h8l-2 6H18z" fill="none" stroke="#444" stroke-width="2"/></svg>
+        <span>送货订单</span>
+      </a>
+      <a class="wym_pf_gfunc" href="send.html">
+        <svg viewBox="0 0 40 40"><circle cx="20" cy="10" r="6" fill="none" stroke="#444" stroke-width="2.2"/><path d="M14 22l6 4 6-4" stroke="#444" stroke-width="2.2" fill="none"/><rect x="14" y="24" width="12" height="10" rx="2" fill="none" stroke="#444" stroke-width="2.2"/></svg>
+        <span>回收订单</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ====== 热门活动 ====== -->
+  <section class="wym_pf_card">
+    <h3 class="wym_pf_card_title">热门活动</h3>
+    <div class="wym_hot_cards">
+      <a class="wym_hot_card wym_hot_a">
+        <div class="wym_hot_info">
+          <b>红包乐园</b>
+          <span>大家都来玩 越玩越省钱</span>
+        </div>
+        <svg class="wym_hot_art" viewBox="0 0 60 60">
+          <rect x="10" y="14" width="40" height="38" rx="4" fill="#ffd23e"/>
+          <rect x="10" y="14" width="40" height="10" rx="4" fill="#b3261e"/>
+          <rect x="26" y="10" width="8" height="4" fill="#b3261e"/>
+          <path d="M30 10c-6-6-12-2-12 2M30 10c6-6 12-2 12 2" stroke="#ffd23e" stroke-width="3" fill="none"/>
+        </svg>
+      </a>
+      <a class="wym_hot_card wym_hot_b">
+        <div class="wym_hot_info">
+          <b>欢乐赢红包</b>
+          <span>赢100/7红包</span>
+        </div>
+        <svg class="wym_hot_art" viewBox="0 0 60 60">
+          <path d="M30 6l5 12 14 2-10 10 3 14-12-6-12 6 3-14-10-10 14-2z" fill="#fff" opacity=".9"/>
+          <circle cx="30" cy="30" r="8" fill="#ff4d2d"/>
+          <text x="30" y="34" text-anchor="middle" font-size="10" fill="#fff" font-weight="800">100</text>
+        </svg>
+      </a>
+      <a class="wym_hot_card wym_hot_c">
+        <div class="wym_hot_info">
+          <b>地图寻宝</b>
+          <span>寻宝藏 赢免单</span>
+        </div>
+        <svg class="wym_hot_art" viewBox="0 0 60 60">
+          <path d="M30 8c-8 0-14 6-14 14c0 10 14 28 14 28s14-18 14-28c0-8-6-14-14-14z" fill="#fff" opacity=".9"/>
+          <circle cx="30" cy="22" r="6" fill="#b3261e"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <p class="wym_logout_row">
+    <a id="wym_logout_link">退出登录</a> · <a href="login.html">切换账号</a>
+  </p>
+</div>
+
+<script src="js/wym_common.js"></script>
+<script src="js/wym_profile.js"></script>
+<script>wym_render_tabbar('我的');</script>
 </body>
 </html>

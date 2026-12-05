@@ -1,66 +1,47 @@
 /**
  * 姓名：吴一鸣 | 学号：24002120305
- * 时间：2026-12-04 | 大模型：GLM-5.3-FlashX
- * 脚本：登录页（正则校验、登录接口、token 保存、redirect 回跳）
+ * 时间：2026-12-04 | 大模型：GLM-5.3-Flash
+ * 说明：登录逻辑 —— 极简登录：任意账号密码均可登录，新账号自动注册（后端支持）
  */
-
 (function () {
-  'use strict';
+  const wym_username = document.getElementById('wym_login_username');
+  const wym_password = document.getElementById('wym_login_password');
 
-  // 已登录直接跳走
-  if (window.wym_storage.getToken()) {
-    location.href = 'profile.html';
-    return;
-  }
-
-  const wym_redirect = new URLSearchParams(location.search).get('redirect') || 'profile.html';
-  const form = document.getElementById('wym_login_form');
-
-  // 正则校验（JS效果：表单校验）
+  // 仅要求非空
   function wym_validate() {
-    const username = document.getElementById('wym_username').value.trim();
-    const password = document.getElementById('wym_password').value;
     let ok = true;
-    if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
-      document.getElementById('wym_err_username').textContent = '用户名须为3-20位字母、数字或下划线';
-      ok = false;
-    } else {
-      document.getElementById('wym_err_username').textContent = '';
-    }
-    if (password.length < 6 || password.length > 20) {
-      document.getElementById('wym_err_password').textContent = '密码长度须为6-20位';
-      ok = false;
-    } else {
-      document.getElementById('wym_err_password').textContent = '';
-    }
+    document.getElementById('wym_err_username').textContent =
+      wym_username.value.trim() ? '' : (ok = false, '请输入用户名');
+    document.getElementById('wym_err_password').textContent =
+      wym_password.value ? '' : (ok = false, '请输入密码');
     return ok;
   }
 
-  form.addEventListener('submit', async function (e) {
+  document.getElementById('wym_login_form').addEventListener('submit', async function (e) {
     e.preventDefault();
     if (!wym_validate()) return;
-    const btn = document.getElementById('wym_submit');
+
+    const btn = document.getElementById('wym_login_btn');
     btn.disabled = true;
     btn.textContent = '登录中...';
-    const res = await window.wym_api('/api/user/login', {
+
+    const wym_res = await wym_api('/user/login', {
       method: 'POST',
-      body: {
-        username: document.getElementById('wym_username').value.trim(),
-        password: document.getElementById('wym_password').value
-      }
+      body: { username: wym_username.value.trim(), password: wym_password.value },
+      auth: false
     });
-    if (res.code === 0) {
-      // 登录态保持：token 存 localStorage
-      window.wym_storage.setToken(res.data.token);
-      window.wym_storage.setUser(res.data.user);
-      window.wym_toast('登录成功，正在跳转...');
-      setTimeout(function () { location.href = wym_redirect; }, 800);
+
+    if (wym_res.code === 0) {
+      // 登录态保持：token 与用户信息存入 localStorage
+      wym_save_login(wym_res.data);
+      console.log('wym: 登录成功，token 已保存');
+      const wym_from = new URLSearchParams(location.search).get('from');
+      location.href = wym_from || 'index.html';
     } else {
-      window.wym_toast(res.msg);
+      console.error('wym: 登录失败', wym_res);
+      alert(wym_res.msg);
       btn.disabled = false;
       btn.textContent = '登 录';
     }
   });
-
-  window.wym_pageInit();
 })();

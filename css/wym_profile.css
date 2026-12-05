@@ -1,0 +1,283 @@
+/*
+  姓名：吴一鸣 | 学号：24002120305
+  时间：2026-12-04 | 大模型：当前模型
+  说明：我的页（个人中心）样式 —— 1:1 复刻菜鸟驿站个人中心
+*/
+
+.wym_profile_page {
+  background: linear-gradient(180deg, #dcecff 0%, #f0f5fb 260px, #f4f6fa 100%);
+  padding-bottom: 70px;
+  min-height: 100vh;
+}
+
+/* ====== 顶部用户信息 ====== */
+.wym_pf_header {
+  padding: 18px 16px 4px;
+}
+
+.wym_pf_row1 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wym_avatar {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(0, 40, 100, 0.1);
+  overflow: hidden;
+}
+.wym_avatar svg { width: 52px; height: 52px; }
+
+.wym_pf_userinfo { flex: 1; min-width: 0; }
+
+.wym_pf_name_row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wym_pf_name_row h2 {
+  font-size: 19px;
+  color: #222;
+  font-weight: 800;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 160px;
+}
+
+.wym_outcode_pill {
+  font-size: 10px;
+  border: 1px solid rgba(27, 95, 217, 0.4);
+  color: #1b5fd9;
+  border-radius: 10px;
+  padding: 1px 8px;
+  background: rgba(255, 255, 255, 0.6);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.wym_pf_setting { flex-shrink: 0; }
+.wym_pf_setting svg { width: 24px; height: 24px; }
+
+.wym_user_station {
+  font-size: 12px;
+  color: #66788f;
+  margin-top: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ====== V3 会员横幅 ====== */
+.wym_vip_banner {
+  margin-top: 14px;
+  background: linear-gradient(90deg, #ffb02e 0%, #ff8f1f 50%, #ff6a3d 100%);
+  border-radius: 14px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(255, 143, 31, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+.wym_vip_banner::before {
+  content: '';
+  position: absolute;
+  right: -40px; top: -20px;
+  width: 120px; height: 80px;
+  background: radial-gradient(circle, rgba(255,255,255,0.25) 0%, transparent 70%);
+}
+
+.wym_vip_icon { width: 36px; height: 36px; flex-shrink: 0; }
+
+.wym_vip_text { flex: 1; }
+.wym_vip_text b { font-size: 16px; font-weight: 900; }
+.wym_vip_text span {
+  font-size: 12px;
+  margin-left: 8px;
+  opacity: 0.92;
+  font-weight: 500;
+}
+
+.wym_vip_btn {
+  background: #fff;
+  color: #ff5f2e;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 16px;
+  border-radius: 16px;
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+.wym_vip_btn:active { transform: scale(0.95); }
+
+/* ====== 四项资产 ====== */
+.wym_assets_card {
+  margin: 12px 12px 0;
+  background: #fff;
+  border-radius: 14px;
+  display: flex;
+  padding: 18px 0;
+  box-shadow: 0 1px 4px rgba(30, 60, 120, 0.04);
+}
+
+.wym_asset {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: #666;
+  transition: transform 0.2s;
+}
+.wym_asset:active { transform: scale(0.95); }
+.wym_asset svg { width: 38px; height: 38px; }
+.wym_asset b { font-size: 17px; color: #222; font-weight: 800; margin-top: 2px; }
+
+/* ====== 通用卡片 ====== */
+.wym_pf_card {
+  background: #fff;
+  border-radius: 14px;
+  margin: 12px 12px 0;
+  padding: 14px 14px 16px;
+  box-shadow: 0 1px 4px rgba(30, 60, 120, 0.04);
+}
+
+.wym_pf_card_title {
+  font-size: 15px;
+  font-weight: 800;
+  margin-bottom: 14px;
+  color: #222;
+  display: flex;
+  align-items: center;
+}
+
+/* 钱包链接 */
+.wym_wallet_link {
+  margin-left: auto;
+  font-size: 11px;
+  color: #2eaf6c;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.wym_wallet_link svg { width: 12px; height: 12px; }
+.wym_warn_tag { font-weight: 400; opacity: 0.85; }
+
+/* ====== 九宫格 ====== */
+.wym_pf_grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  row-gap: 20px;
+}
+
+.wym_pf_gfunc {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #333;
+  transition: transform 0.2s;
+}
+.wym_pf_gfunc:active { transform: scale(0.9); }
+.wym_pf_gfunc svg { width: 32px; height: 32px; }
+
+/* ====== 三个子卡片 ====== */
+.wym_pf_subcards {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.wym_pf_subcard {
+  flex: 1;
+  background: #f5f8fc;
+  border-radius: 12px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.2s;
+}
+.wym_pf_subcard:active { transform: scale(0.97); }
+
+.wym_pf_subcard > div { flex: 1; min-width: 0; }
+.wym_pf_subcard b { font-size: 13px; color: #222; display: block; font-weight: 600; }
+.wym_pf_subcard span { font-size: 10px; color: #999; display: block; margin-top: 2px; }
+
+.wym_subcard_icon {
+  width: 26px; height: 26px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.wym_subcard_icon svg { width: 20px; height: 20px; }
+.wym_ico_orange { background: #ff8f1f; }
+.wym_ico_red { background: #ff4d2d; }
+.wym_ico_blue { background: #2f7bf6; }
+
+.wym_subcard_arrow { width: 10px; height: 10px; flex-shrink: 0; }
+
+/* ====== 热门活动卡片 ====== */
+.wym_hot_cards {
+  display: flex;
+  gap: 10px;
+}
+
+.wym_hot_card {
+  flex: 1;
+  border-radius: 14px;
+  padding: 14px 12px 12px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  min-height: 96px;
+  transition: transform 0.2s;
+}
+.wym_hot_card:active { transform: scale(0.96); }
+
+.wym_hot_a { background: linear-gradient(150deg, #ff8f5f 0%, #ff5f8f 100%); }
+.wym_hot_b { background: linear-gradient(150deg, #ffb02e 0%, #ff7a1f 100%); }
+.wym_hot_c { background: linear-gradient(150deg, #7f9cff 0%, #7f52ff 100%); }
+
+.wym_hot_info b {
+  font-size: 14px;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 4px;
+}
+.wym_hot_info span {
+  font-size: 10px;
+  opacity: 0.9;
+  font-weight: 500;
+}
+
+.wym_hot_art {
+  position: absolute;
+  right: -6px;
+  bottom: -10px;
+  width: 64px;
+  height: 64px;
+  opacity: 0.92;
+}
+
+/* ====== 退出登录 ====== */
+.wym_logout_row {
+  text-align: center;
+  font-size: 12px;
+  color: #999;
+  padding: 8px 0 14px;
+}
+.wym_logout_row a { color: #1b5fd9; }

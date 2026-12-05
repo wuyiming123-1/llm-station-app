@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!--
+  姓名：吴一鸣 | 学号：24002120305
+  时间：2026-12-04 | 大模型：GLM-5.3-Flash
+  说明：AI 智能寄件（LLM 方向4 自选题目：从自然语言中结构化抽取寄件信息）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>邻里驿站 - AI 智能寄件</title>
+  <link rel="stylesheet" href="css/wym_iconfont.css">
+  <link rel="stylesheet" href="css/wuyiming.css">
+  <link rel="stylesheet" href="css/wym_ai.css">
+</head>
+<body>
+<div class="wym_page wym_ai_page">
+  <header class="wym_ai_header">
+    <a class="wym_navbar_back" href="index.html">‹</a>
+    <h1>AI 智能寄件</h1>
+    <span class="wym_ai_sub">自然语言 → 结构化地址</span>
+  </header>
+
+  <nav class="wym_ai_nav">
+    <a href="ai_chat.html">智能客服</a>
+    <a href="ai_kb.html">知识库问答</a>
+    <a href="ai_review.html">评论分析</a>
+    <a class="wym_ai_nav_active" href="ai_address.html">智能寄件</a>
+  </nav>
+
+  <main class="wym_ai_main">
+    <div class="wym_json_card">
+      <h3 style="font-size:14px;margin-bottom:10px">描述寄件需求</h3>
+      <p style="font-size:12px;color:#999;margin-bottom:10px">例如：帮我寄给张三 13804111234，地址是辽宁省大连市甘井子区黄浦路502号</p>
+      <textarea class="wym_ai_input" id="wym_addr_text" style="height:80px"
+                placeholder="用一句话描述收件人和地址..."></textarea>
+      <button class="wym_btn_primary" id="wym_addr_btn" style="margin-top:10px">AI 解析</button>
+    </div>
+
+    <div id="wym_addr_result"></div>
+  </main>
+</div>
+
+<script src="js/wym_common.js"></script>
+<script src="js/wym_ai_address.js"></script>
+</body>
+</html>

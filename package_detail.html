@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!--
+  姓名：吴一鸣 | 学号：24002120305
+  时间：2026-12-04 | 大模型：GLM-5.3-Flash
+  说明：包裹详情页（三级页面）—— URL 传参取 id（location.search），调用详情接口按 id 加载
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>邻里驿站 - 包裹详情</title>
+  <link rel="stylesheet" href="css/wym_iconfont.css">
+  <link rel="stylesheet" href="css/wuyiming.css">
+  <link rel="stylesheet" href="css/wym_detail.css">
+</head>
+<body>
+<div class="wym_page wym_detail_page">
+  <!-- 页头 -->
+  <header class="wym_detail_header">
+    <a class="wym_navbar_back" href="javascript:history.back()">‹</a>
+    <h1>包裹详情</h1>
+  </header>
+
+  <main class="wym_detail_main">
+    <!-- 状态卡 -->
+    <section class="wym_status_card">
+      <div class="wym_status_top">
+        <div class="wym_detail_logo" id="wym_detail_logo">中通</div>
+        <div>
+          <h2 id="wym_detail_status">加载中...</h2>
+          <p id="wym_detail_desc"></p>
+        </div>
+      </div>
+      <div class="wym_status_meta" id="wym_detail_meta"></div>
+    </section>
+
+    <!-- 物流轨迹 -->
+    <section class="wym_track_card">
+      <h3>物流轨迹</h3>
+      <ul class="wym_track_list" id="wym_track_list"></ul>
+    </section>
+
+    <!-- 运单信息 -->
+    <section class="wym_info_card">
+      <h3>运单信息</h3>
+      <div class="wym_info_rows" id="wym_info_rows"></div>
+    </section>
+
+    <!-- 相关推荐（同一快递公司的其他包裹） -->
+    <section class="wym_info_card">
+      <h3>相关包裹</h3>
+      <div id="wym_detail_related"></div>
+    </section>
+  </main>
+
+  <footer class="wym_page_footer">
+    <p>邻里驿站 · 包裹详情</p>
+    <p><a href="list.html" style="color:#1b5fd9">返回列表</a></p>
+  </footer>
+</div>
+
+<script src="js/wym_common.js"></script>
+<script src="js/wym_detail.js"></script>
+</body>
+</html>

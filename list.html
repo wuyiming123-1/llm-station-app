@@ -1,46 +1,65 @@
 <!DOCTYPE html>
 <!--
   姓名：吴一鸣 | 学号：24002120305
-  时间：2026-12-04 | 大模型：GLM-5.3-FlashX
-  页面：包裹列表页（tab分类筛选 + 卡片列表 + 分页，二级页面）
+  时间：2026-12-04 | 大模型：GLM-5.3-Flash
+  说明：包裹列表页（二级页面）—— 搜索、筛选、分页加载（数据来自 /api/packages/list 与 /search）
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>包裹列表 - 邻里驿站</title>
-  <link rel="stylesheet" href="css/wym_common.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>邻里驿站 - 全部包裹</title>
+  <link rel="stylesheet" href="css/wym_iconfont.css">
+  <link rel="stylesheet" href="css/wuyiming.css">
+  <link rel="stylesheet" href="css/wym_list.css">
 </head>
 <body>
-  <div class="wym_app">
-    <header class="wym_header">
-      <a class="wym_header_link" href="index.html">← 首页</a>
-      <div class="wym_header_title">包裹列表</div>
-      <a class="wym_header_link" href="search.html">搜索</a>
-    </header>
+<div class="wym_page wym_list_page">
+  <!-- 页头 -->
+  <header class="wym_list_header">
+    <a class="wym_navbar_back" href="index.html">‹</a>
+    <div class="wym_list_search">
+      <input type="text" id="wym_kw_input" placeholder="搜索运单号 / 快递公司 / 物流信息">
+      <button id="wym_kw_clear" style="display:none">✕</button>
+    </div>
+    <button class="wym_list_search_btn" id="wym_kw_btn">搜索</button>
+  </header>
 
-    <main class="wym_main">
-      <!-- 分类 tab 选项卡（JS效果：tab切换） -->
-      <div class="wym_tabs" id="wym_tabs">
-        <button class="wym_tab wym_active" data-id="0">全部</button>
-        <div class="wym_loading">分类加载中...</div>
-      </div>
-
-      <!-- 列表（数据驱动） -->
-      <div class="wym_parcel_list" id="wym_list">
-        <div class="wym_loading">加载中...</div>
-      </div>
-
-      <!-- 分页 -->
-      <div class="wym_pager">
-        <button id="wym_prev" type="button">上一页</button>
-        <span id="wym_pageinfo">1 / 1</span>
-        <button id="wym_next" type="button">下一页</button>
-      </div>
-    </main>
+  <!-- 搜索历史（本地存储） -->
+  <div class="wym_history_box" id="wym_history_box" style="display:none">
+    <div class="wym_history_head">
+      <span>搜索历史</span><a id="wym_history_clear">清空</a>
+    </div>
+    <div class="wym_history_tags" id="wym_history_tags"></div>
   </div>
 
-  <script src="js/wym_common.js"></script>
-  <script src="js/wym_list.js"></script>
+  <!-- 状态筛选 -->
+  <div class="wym_filter_row" id="wym_filter_row">
+    <button class="wym_filter_btn wym_active" data-status="all">全部</button>
+    <button class="wym_filter_btn" data-status="transporting">运输中</button>
+    <button class="wym_filter_btn" data-status="pending">待取件</button>
+    <button class="wym_filter_btn" data-status="signed">已签收</button>
+    <button class="wym_filter_btn" data-status="returned">已寄退</button>
+  </div>
+
+  <!-- 列表主体 -->
+  <main class="wym_list_main">
+    <div id="wym_list_box"></div>
+    <button class="wym_load_more" id="wym_load_more" style="display:none">加载更多</button>
+    <div class="wym_empty" id="wym_list_empty" style="display:none">没有找到相关包裹</div>
+    <div class="wym_list_loading" id="wym_list_loading" style="display:none"><i></i>加载中...</div>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="wym_page_footer">
+    <p>邻里驿站 · 全部包裹</p>
+    <p><a href="index.html" style="color:#1b5fd9">返回首页</a></p>
+  </footer>
+
+  <button class="wym_backtop" id="wym_backtop">顶部</button>
+</div>
+
+<script src="js/wym_common.js"></script>
+<script src="js/wym_list.js"></script>
 </body>
 </html>

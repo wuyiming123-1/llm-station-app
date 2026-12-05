@@ -1,0 +1,152 @@
+/*
+  姓名：吴一鸣 | 学号：24002120305
+  时间：2026-12-04 | 大模型：GLM-5.3-Flash
+  说明：包裹列表页样式
+*/
+.wym_list_page { background: #f4f6fa; }
+
+/* 页头 */
+.wym_list_header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 50; /* 滚动吸顶 */
+  box-shadow: 0 1px 4px rgba(30, 60, 120, 0.06);
+}
+
+.wym_list_search {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  height: 36px;
+  background: #f2f4f8;
+  border-radius: 18px;
+  padding: 0 12px;
+}
+
+.wym_list_search input { flex: 1; font-size: 13px; color: #333; }
+.wym_list_search button { color: #999; font-size: 13px; }
+
+.wym_list_search_btn { color: #1b5fd9; font-size: 14px; font-weight: 600; }
+
+/* 搜索历史 */
+.wym_history_box {
+  background: #fff;
+  margin: 10px 12px;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.wym_history_head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #666;
+}
+
+.wym_history_head a { color: #999; }
+
+.wym_history_tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+.wym_history_tags button {
+  background: #f2f4f8;
+  color: #555;
+  font-size: 12px;
+  border-radius: 13px;
+  padding: 5px 12px;
+}
+
+/* 筛选行 */
+.wym_filter_row {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px 2px;
+  overflow-x: auto;
+}
+
+.wym_filter_btn {
+  flex-shrink: 0;
+  font-size: 13px;
+  color: #555;
+  background: #fff;
+  border-radius: 14px;
+  padding: 6px 14px;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.wym_filter_btn.wym_active {
+  background: #1b5fd9;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* 列表 */
+.wym_list_main { padding: 8px 12px 20px; }
+
+.wym_list_card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  display: flex;
+  gap: 10px;
+  transition: transform 0.3s ease;
+}
+
+.wym_list_card:active { transform: scale(0.985); }
+
+.wym_list_logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.wym_list_body { flex: 1; min-width: 0; }
+
+.wym_list_body h4 {
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wym_list_body p { font-size: 12px; color: #888; margin-top: 5px; }
+
+.wym_list_body .wym_track_no { color: #1b5fd9; font-family: monospace; }
+
+.wym_load_more {
+  width: 100%;
+  text-align: center;
+  color: #1b5fd9;
+  font-size: 13px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.wym_list_loading { text-align: center; color: #999; font-size: 13px; padding: 12px; }
+
+.wym_list_loading i {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #1b5fd9;
+  border-top-color: transparent;
+  border-radius: 50%;
+  vertical-align: -2px;
+  margin-right: 6px;
+  animation: wym_spin 0.8s linear infinite;
+}
+
+@keyframes wym_spin { to { transform: rotate(360deg); } }

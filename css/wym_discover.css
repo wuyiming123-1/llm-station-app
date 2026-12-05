@@ -1,0 +1,352 @@
+/*
+  姓名：吴一鸣 | 学号：24002120305
+  时间：2026-12-04 | 大模型：当前模型
+  说明：发现页（喂小鸟游戏）样式 —— 1:1 复刻菜鸟驿站发现页
+*/
+
+.wym_discover_page {
+  background: linear-gradient(180deg, #3fa9f5 0%, #7fd0ff 30%, #cdeaff 50%, #e8f7e9 66%, #f4f6fa 100%);
+  padding-bottom: 80px;
+}
+
+/* ====== 顶部 ====== */
+.wym_game_header {
+  display: flex;
+  align-items: center;
+  padding: 14px 16px 6px;
+}
+
+.wym_game_header h1 {
+  font-size: 20px;
+  color: #fff;
+  font-weight: 900;
+  text-shadow: 0 1px 3px rgba(20, 80, 160, 0.3);
+}
+
+.wym_sauce_pill {
+  margin-left: 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(0, 60, 130, 0.35);
+  border-radius: 16px;
+  padding: 4px 12px 4px 6px;
+  color: #fff;
+  font-size: 13px;
+}
+.wym_sauce_pill svg { width: 20px; height: 20px; }
+.wym_sauce_pill b { font-size: 15px; margin-right: 2px; }
+
+.wym_header_more {
+  margin-left: auto;
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+/* ====== 浮动功能图标 ====== */
+.wym_float_funcs { position: relative; height: 170px; }
+
+.wym_float_func {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+  color: #fff;
+  font-weight: 600;
+  transition: transform 0.2s;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+.wym_float_func:active { transform: scale(0.9); }
+.wym_float_func svg { width: 44px; height: 44px; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.2)); }
+
+/* 位置布局（根据原型图精调） */
+.wym_float_prize   { right: 18px; top: -4px; }
+.wym_float_sign    { left: 16px; top: 30px; }
+.wym_float_subsidy { left: 14px; top: 88px; }
+.wym_float_manor   { right: 16px; top: 72px; }
+.wym_float_dress   { right: 18px; top: 128px; }
+.wym_float_gongyi  { left: 14px; top: 138px; }
+
+/* ====== 夺宝赢苹果手机 横幅 ====== */
+.wym_banner_apple {
+  margin: 6px 12px;
+  height: 44px;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 3px 10px rgba(255, 143, 31, 0.3);
+}
+.wym_banner_apple_bg {
+  position: absolute; inset: 0;
+}
+.wym_banner_apple_bg svg { position: absolute; inset: 0; }
+
+.wym_banner_apple_content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+}
+
+.wym_banner_apple_icon { width: 28px; height: 28px; }
+.wym_banner_apple_text { color: #fff; font-size: 15px; font-weight: 800; letter-spacing: 1px; }
+
+.wym_banner_apple_go {
+  margin-left: auto;
+  background: #fff;
+  color: #ff5f2e;
+  font-size: 13px;
+  font-weight: 900;
+  padding: 5px 14px;
+  border-radius: 14px;
+  letter-spacing: 1px;
+}
+
+/* ====== 游戏场景 ====== */
+.wym_game_scene { position: relative; height: 260px; overflow: hidden; }
+
+.wym_cloud {
+  position: absolute;
+  width: 80px; height: 24px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  animation: wym_cloud_move 22s linear infinite;
+}
+.wym_cloud::after {
+  content: '';
+  position: absolute;
+  width: 40px; height: 30px;
+  border-radius: 15px;
+  background: inherit;
+  top: -14px; left: 20px;
+}
+.wym_cloud1 { top: 20px; left: -80px; }
+.wym_cloud2 { top: 70px; left: -120px; animation-duration: 32s; }
+
+@keyframes wym_cloud_move {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(100vw + 160px)); }
+}
+
+.wym_bird {
+  position: absolute;
+  width: 160px;
+  left: 50%;
+  bottom: 40px;
+  transform: translateX(-50%);
+  animation: wym_bird_bob 2.4s ease-in-out infinite;
+  filter: drop-shadow(0 6px 10px rgba(0, 40, 100, 0.2));
+}
+@keyframes wym_bird_bob {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-8px); }
+}
+
+/* 体力气泡 */
+.wym_power_badge {
+  position: absolute;
+  left: 28%;
+  bottom: 160px;
+  background: #3ec3ff;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 14px;
+  padding: 4px 10px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  box-shadow: 0 3px 8px rgba(0, 80, 160, 0.3);
+}
+.wym_power_badge svg { width: 12px; height: 12px; }
+
+.wym_ground {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 70px;
+  background: linear-gradient(180deg, #bfe8a8, #96d788);
+  border-radius: 60% 60% 0 0 / 28px 28px 0 0;
+}
+
+/* ====== 进度卡片（悬浮） ====== */
+.wym_progress_card {
+  margin: -32px 16px 0;
+  position: relative;
+  z-index: 3;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.08));
+}
+
+.wym_mode_row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f5c98a;
+  border-radius: 14px 14px 0 0;
+  padding: 9px 14px;
+  font-size: 13px;
+  color: #6b3a00;
+  font-weight: 700;
+}
+.wym_mode_label { font-weight: 700; }
+.wym_mode_switch { font-weight: 500; font-size: 12px; }
+
+.wym_progress_bar_wrap {
+  background: #fde3bd;
+  border-radius: 0 0 14px 14px;
+  padding: 12px 14px 10px;
+}
+
+.wym_progress_text {
+  font-size: 13px;
+  color: #8a4a00;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.wym_progress_bar {
+  height: 16px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.wym_progress_fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #ff9d2e, #ff5f2e);
+  transition: width 0.6s ease;
+}
+
+.wym_progress_tip {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #a26a4a;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wym_switch_tag {
+  background: linear-gradient(90deg, #ff8f1f, #ff5f2e);
+  color: #fff;
+  border-radius: 10px;
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ====== 喂小鸟主按钮 ====== */
+.wym_feed_btn {
+  display: block;
+  margin: 16px auto 0;
+  width: 220px;
+  padding: 14px 0 12px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #ff9d5c, #ff5f2e);
+  color: #fff;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 6px;
+  box-shadow: 0 8px 0 #d43d10, 0 12px 24px rgba(255, 100, 40, 0.4);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.wym_feed_btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 4px 0 #d43d10;
+}
+.wym_feed_btn small {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  margin-top: 4px;
+  opacity: 0.92;
+}
+
+/* ====== 右侧加速卡 ====== */
+.wym_side_boost {
+  position: absolute;
+  right: 12px;
+  top: 490px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(180deg, #ffb02e, #ff7a1f);
+  color: #fff;
+  border-radius: 14px;
+  padding: 10px 8px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(255, 122, 31, 0.35);
+  gap: 2px;
+}
+.wym_side_boost svg { width: 22px; height: 22px; }
+.wym_side_boost b { font-size: 10px; font-weight: 500; }
+
+/* ====== 底部功能行 ====== */
+.wym_game_bottom {
+  display: flex;
+  justify-content: space-around;
+  padding: 22px 8px 8px;
+}
+.wym_gfunc {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: #333;
+  font-weight: 600;
+  transition: transform 0.2s;
+}
+.wym_gfunc:active { transform: scale(0.9); }
+.wym_gfunc svg { width: 42px; height: 42px; }
+
+/* ====== 裹酱商城 ====== */
+.wym_sauce_mall {
+  background: #fff;
+  border-radius: 16px 16px 0 0;
+  margin: 14px 0 0;
+  padding: 14px 16px 16px;
+  box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.04);
+}
+.wym_mall_title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 800;
+}
+.wym_mall_title b { color: #222; }
+.wym_mall_title span { color: #ff6a2b; font-size: 12px; font-weight: 500; }
+
+.wym_seckill {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 12px;
+}
+.wym_seckill_label {
+  font-size: 16px;
+  font-weight: 900;
+  color: #1b5fd9;
+  line-height: 1.1;
+  font-style: italic;
+}
+.wym_seckill_slot {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+.wym_seckill_slot b { font-size: 14px; color: #222; }
+.wym_seckill_slot span { font-size: 11px; color: #999; }
+.wym_seckill_slot.wym_seckill_soon span { color: #ff5f2e; font-weight: 700; }
+.wym_seckill_more {
+  margin-left: auto; font-size: 12px; color: #1b5fd9; font-weight: 500;
+}

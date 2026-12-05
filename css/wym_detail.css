@@ -1,75 +1,124 @@
 /*
- * 姓名：吴一鸣 | 学号：24002120305
- * 时间：2026-12-04 | 大模型：GLM-5.3-FlashX
- * 样式：详情页
- */
+  姓名：吴一鸣 | 学号：24002120305
+  时间：2026-12-04 | 大模型：GLM-5.3-Flash
+  说明：包裹详情页样式
+*/
+.wym_detail_page { background: #f4f6fa; }
 
-.wym_detail_head { padding: 0; overflow: hidden; }
-
-.wym_detail_img {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
+.wym_detail_header {
+  display: flex;
+  align-items: center;
+  padding: 12px 14px;
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 50;
 }
 
-.wym_detail_body { padding: 0.875rem; }
+.wym_detail_header h1 { font-size: 16px; margin-left: 6px; }
 
-.wym_detail_title { font-size: 1.05rem; font-weight: 700; line-height: 1.45; }
+.wym_detail_main { padding: 12px; }
 
-.wym_detail_row {
+/* 状态卡 */
+.wym_status_card {
+  background: linear-gradient(135deg, #1b6ee9, #3f8df5);
+  border-radius: 14px;
+  padding: 16px;
+  color: #fff;
+}
+
+.wym_status_top {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.wym_detail_logo {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.wym_status_top h2 { font-size: 20px; }
+
+.wym_status_top p { font-size: 12px; opacity: 0.9; margin-top: 4px; }
+
+.wym_status_meta {
+  display: flex;
+  gap: 18px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.3);
+  font-size: 12px;
+}
+
+.wym_status_meta b { font-size: 14px; display: block; }
+
+/* 轨迹卡 */
+.wym_track_card, .wym_info_card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 14px;
+  margin-top: 10px;
+}
+
+.wym_track_card h3, .wym_info_card h3 { font-size: 14px; margin-bottom: 12px; }
+
+/* 时间线 */
+.wym_track_list li {
+  position: relative;
+  padding: 0 0 18px 18px;
+  border-left: 2px solid #e3ecff;
+  margin-left: 6px;
+}
+
+.wym_track_list li:last-child { border-left-color: transparent; padding-bottom: 2px; }
+
+.wym_track_list li::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #1b5fd9;
+  box-shadow: 0 0 0 3px #e3ecff;
+}
+
+.wym_track_list .wym_track_text { font-size: 13px; color: #333; }
+
+.wym_track_list .wym_track_time { font-size: 11px; color: #999; margin-top: 3px; display: block; }
+
+/* 信息行 */
+.wym_info_rows div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  padding: 8px 0;
+  border-bottom: 1px solid #f4f6fa;
+}
+
+.wym_info_rows div:last-child { border-bottom: none; }
+.wym_info_rows span { color: #999; }
+.wym_info_rows b { color: #222; font-weight: 500; max-width: 60%; text-align: right; }
+
+/* 相关包裹 */
+.wym_rel_item {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 0.6rem;
-  font-size: 0.8rem;
-  color: #5c6b82;
+  padding: 10px 0;
+  border-bottom: 1px solid #f4f6fa;
+  font-size: 13px;
 }
 
-.wym_detail_price { font-size: 1.2rem; color: #ff5b1a; font-weight: 700; }
-.wym_detail_price::before { content: "¥"; font-size: 0.8rem; }
-
-.wym_detail_grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.5rem;
-  margin-top: 0.75rem;
-  font-size: 0.78rem;
-}
-
-.wym_detail_grid div {
-  padding: 0.5rem 0.625rem;
-  border-radius: 0.625rem;
-  background: #f4f7fb;
-  color: #5c6b82;
-}
-
-.wym_detail_grid b { color: #22314a; font-weight: 600; }
-
-.wym_detail_desc {
-  margin-top: 0.75rem;
-  font-size: 0.82rem;
-  line-height: 1.8;
-  color: #44546b;
-  white-space: pre-wrap;
-}
-
-/* 评论 */
-.wym_comment_item {
-  background: #fff;
-  border-radius: 0.75rem;
-  padding: 0.7rem 0.85rem;
-  margin-bottom: 0.625rem;
-  box-shadow: 0 2px 8px rgba(24, 60, 110, 0.05);
-}
-
-.wym_comment_head {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.75rem;
-  color: #8a97ab;
-  margin-bottom: 0.3rem;
-}
-
-.wym_comment_stars { color: #ffb64d; letter-spacing: 0.1em; }
-
-.wym_comment_text { font-size: 0.8rem; line-height: 1.6; color: #44546b; }
+.wym_rel_item:last-child { border-bottom: none; }
+.wym_rel_item .wym_rel_no { color: #1b5fd9; font-family: monospace; font-size: 12px; }
+.wym_rel_item .wym_rel_status { color: #999; font-size: 12px; }

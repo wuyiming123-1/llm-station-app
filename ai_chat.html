@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!--
+  姓名：吴一鸣 | 学号：24002120305
+  时间：2026-12-04 | 大模型：GLM-5.3-Flash
+  说明：AI 智能客服（LLM 方向1：多轮对话 + 会话持久化 + 历史压缩）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>邻里驿站 - AI 客服小邻</title>
+  <link rel="stylesheet" href="css/wym_iconfont.css">
+  <link rel="stylesheet" href="css/wuyiming.css">
+  <link rel="stylesheet" href="css/wym_ai.css">
+</head>
+<body class="wym_ai_body">
+<div class="wym_page wym_ai_page">
+  <header class="wym_ai_header">
+    <a class="wym_navbar_back" href="index.html">‹</a>
+    <h1>AI 客服 · 小邻</h1>
+    <button class="wym_session_btn" id="wym_session_btn">会话</button>
+  </header>
+
+  <!-- AI 功能导航 -->
+  <nav class="wym_ai_nav">
+    <a class="wym_ai_nav_active" href="ai_chat.html">智能客服</a>
+    <a href="ai_kb.html">知识库问答</a>
+    <a href="ai_review.html">评论分析</a>
+    <a href="ai_address.html">智能寄件</a>
+  </nav>
+
+  <!-- 消息区 -->
+  <div class="wym_chat_area" id="wym_chat_area">
+    <div class="wym_chat_msg">
+      <div class="wym_msg_avatar wym_bot">🤖</div>
+      <div class="wym_chat_bubble">您好，我是邻里驿站 AI 客服小邻～ 请问有什么可以帮您？可以问我取件、寄件、退换货、营业时间等问题。</div>
+    </div>
+  </div>
+
+  <!-- 输入栏：Enter 发送 / Shift+Enter 换行 -->
+  <div class="wym_chat_inputbar">
+    <textarea id="wym_chat_input" placeholder="输入消息，Enter 发送，Shift+Enter 换行"></textarea>
+    <button id="wym_chat_send">发送</button>
+  </div>
+</div>
+
+<!-- 会话抽屉 -->
+<div class="wym_session_drawer" id="wym_session_drawer">
+  <div class="wym_session_panel">
+    <button class="wym_session_new" id="wym_session_new">＋ 新建会话</button>
+    <div id="wym_session_list"></div>
+  </div>
+</div>
+
+<script src="js/wym_common.js"></script>
+<script src="js/wym_ai_chat.js"></script>
+</body>
+</html>
