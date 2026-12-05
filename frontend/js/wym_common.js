@@ -28,6 +28,11 @@ function wym_clear_login() {
 }
 
 // ============ 统一 API 封装：服务器返回的数据与错误均输出到控制台 ============
+// 本机访问走同源 /api；部署到 GitHub Pages 等静态托管时回退到本机后端 8305
+// （CORS 已全开放，演示者本机开着后端即可让线上页面加载真实数据）
+const WYM_IS_LOCAL = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+const WYM_API_BASE = WYM_IS_LOCAL ? '/api' : 'http://localhost:8305/api';
+
 async function wym_api(path, options) {
   options = options || {};
   const wym_headers = { 'Content-Type': 'application/json' };
@@ -35,7 +40,7 @@ async function wym_api(path, options) {
     wym_headers['wym_token'] = wym_get_token();
   }
   try {
-    const wym_res = await fetch('/api' + path, {
+    const wym_res = await fetch(WYM_API_BASE + path, {
       method: options.method || 'GET',
       headers: wym_headers,
       body: options.body ? JSON.stringify(options.body) : undefined

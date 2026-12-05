@@ -15,6 +15,7 @@
   let wym_page = 1;
   const WYM_SIZE = 5;
   let wym_kw = '';
+  let wym_rows_cache = {};   // 当前列表数据缓存（id → 行对象），编辑弹层回填用
 
   // ============ 仪表盘统计 + canvas 图表 ============
   const WYM_STATUS_CN = {
@@ -28,12 +29,27 @@
     if (res.code !== 0) { console.error('wym: 统计加载失败', res); return; }
     const d = res.data;
 
-    document.getElementById('wym_stat_row').innerHTML =
-      '<div class="wym_stat_item"><b>' + d.user_num + '</b><span>用户数</span></div>' +
-      '<div class="wym_stat_item"><b>' + d.order_num + '</b><span>订单数</span></div>' +
-      '<div class="wym_stat_item"><b>' + d.revenue + '</b><span>累计运费(元)</span></div>' +
-      '<div class="wym_stat_item"><b>' + d.pkg_status.reduce(function (s, x) { return s + x.num; }, 0) + '</b><span>包裹总数</span></div>';
+    // 欢迎横幅日期
+    const wym_now = new Date();
+    document.getElementById('wym_admin_date').textContent =
+      '今天是 ' + wym_now.getFullYear() + '年' + (wym_now.getMonth() + 1) + '月' + wym_now.getDate() + '日';
 
+    // 四宫格：今日入库 / 今日出库 / 待取件 / 累计包裹
+    document.getElementById('wym_stat_grid').innerHTML =
+      '<div class="wym_stat_cell"><b>' + d.today_in + '</b><span>今日入库</span></div>' +
+      '<div class="wym_stat_cell"><b>' + d.today_out + '</b><span>今日出库</span></div>' +
+      '<div class="wym_stat_cell"><b>' + d.pending_num + '</b><span>待取件</span></div>' +
+      '<div class="wym_stat_cell"><b>' + d.pkg_total + '</b><span>累计包裹</span></div>';
+
+    // 最近待取件（取件码由货架号+单号尾号生成，快递公司/状态为真实数据）
+    const WYM_STATUS_CLS = { pending: '待取件', transporting: '运输中', signed: '已签收', returned: '已寄退' };
+    document.getElementById('wym_recent_body').innerHTML = (d.recent_pending || []).map(function (p) {
+      const code = ((p.id % 4) + 1) + '-' + ((p.id % 8) + 1) + '-' + String(p.tracking_no).slice(-4);
+      return '<tr><td>' + code + '</td><td>' + p.company + '</td>' +
+        '<td class="wym_recent_status">' + (WYM_STATUS_CLS[p.status] || p.status) + '</td></tr>';
+    }).join('') || '<tr><td colspan="3" style="text-align:center;color:#999;padding:14px 0">暂无待取件包裹</td></tr>';
+
+    // 柱状图 + 饼图
     wym_draw_bar(d.daily_packages);
     wym_draw_pie(d.pkg_status);
   }
@@ -155,8 +171,12 @@
     if (res.code === 401) return;
     if (res.code !== 0) { console.error('wym: 实体列表加载失败', res); return; }
 
+    // 缓存当前页数据，供编辑弹层回填
+    wym_rows_cache = {};
+    res.data.list.forEach(r => { wym_rows_cache[r.id] = r; });
+
     const rows = res.data.list.map(function (r) {
-      return '<tr><td>' + conf.cols.map(c => {
+      return '<tr>' + conf.cols.map(c => {
         let v = r[c[0]];
         if (c[0] === 'status') v = WYM_STATUS_CN[v] || v;
         return '<td>' + (v === null || v === undefined ? '-' : v) + '</td>';
@@ -201,6 +221,36 @@
     if (e.key === 'Enter') document.getElementById('wym_entity_search_btn').click();
   });
 
+  // 编辑弹层字段（与后端 PUT 接口实际支持更新的字段对应）
+  const WYM_EDIT_FIELDS = {
+    packages: [
+      ['company', '快递公司', 'text'], ['status', '状态', 'select', ['transporting', 'signed', 'pending', 'returned']],
+      ['status_desc', '物流描述', 'text'], ['phone_tail', '手机尾号', 'text'], ['station', '所在驿站', 'text']
+    ],
+    users: [
+      ['phone', '手机号', 'text'], ['points', '积分', 'number'], ['coupons', '卡券数', 'number']
+    ],
+    orders: [
+      ['type', '寄件类型', 'select', ['特惠寄', '到站寄', '寄大件', '到柜寄']],
+      ['status', '状态', 'select', ['pending', 'picked', 'transporting', 'delivered', 'cancelled']],
+      ['price', '运费(元)', 'number']
+    ]
+  };
+
+  // 弹层字段 HTML（可带初始值）
+  function wym_field_html(fields, row) {
+    return fields.map(function (f) {
+      const v = row && row[f[0]] !== null && row[f[0]] !== undefined ? String(row[f[0]]) : '';
+      if (f[2] === 'select') {
+        return '<div class="wym_modal_field"><label>' + f[1] + '</label><select id="wym_mf_' + f[0] + '">' +
+          f[3].map(v2 => '<option value="' + v2 + '"' + (v2 === v ? ' selected' : '') + '>' +
+            (WYM_STATUS_CN[v2] || v2) + '</option>').join('') + '</select></div>';
+      }
+      return '<div class="wym_modal_field"><label>' + f[1] + '</label><input id="wym_mf_' + f[0] +
+        '" type="' + f[2] + '" value="' + v.replace(/"/g, '&quot;') + '"></div>';
+    }).join('');
+  }
+
   // ============ 新增 / 编辑弹层 ============
   const wym_mask = document.getElementById('wym_modal_mask');
   let wym_edit_id = 0;
@@ -208,13 +258,8 @@
   document.getElementById('wym_entity_add').addEventListener('click', function () {
     wym_edit_id = 0;
     document.getElementById('wym_modal_title').textContent = '新增' + WYM_ENTITIES[wym_entity].label;
-    document.getElementById('wym_modal_fields').innerHTML = WYM_ENTITIES[wym_entity].fields.map(function (f) {
-      if (f[2] === 'select') {
-        return '<div class="wym_modal_field"><label>' + f[1] + '</label><select id="wym_mf_' + f[0] + '">' +
-          f[3].map(v => '<option value="' + v + '">' + (WYM_STATUS_CN[v] || v) + '</option>').join('') + '</select></div>';
-      }
-      return '<div class="wym_modal_field"><label>' + f[1] + '</label><input id="wym_mf_' + f[0] + '" type="' + f[2] + '"></div>';
-    }).join('');
+    document.getElementById('wym_modal_fields').innerHTML =
+      wym_field_html(WYM_ENTITIES[wym_entity].fields, null);
     wym_mask.classList.add('wym_show');
   });
 
@@ -227,26 +272,24 @@
       else if (res.code !== 401) alert(res.msg);
       return;
     }
-    // 编辑：拉取当前行数据（从列表缓存中简化为弹层预填当前值）
+    // 编辑：从当前列表缓存回填该行数据
     if (e.target.dataset.edit) {
       wym_edit_id = parseInt(e.target.dataset.edit);
-      document.getElementById('wym_modal_title').textContent = '编辑' + WYM_ENTITIES[wym_entity].label + ' #' + wym_edit_id;
-      document.getElementById('wym_modal_fields').innerHTML = WYM_ENTITIES[wym_entity].fields.map(function (f) {
-        if (f[2] === 'select') {
-          return '<div class="wym_modal_field"><label>' + f[1] + '</label><select id="wym_mf_' + f[0] + '">' +
-            f[3].map(v => '<option value="' + v + '">' + (WYM_STATUS_CN[v] || v) + '</option>').join('') + '</select></div>';
-        }
-        return '<div class="wym_modal_field"><label>' + f[1] + '</label><input id="wym_mf_' + f[0] + '" type="' + f[2] + '"></div>';
-      }).join('');
+      const conf = WYM_ENTITIES[wym_entity];
+      document.getElementById('wym_modal_title').textContent = '编辑' + conf.label + ' #' + wym_edit_id;
+      document.getElementById('wym_modal_fields').innerHTML =
+        wym_field_html(WYM_EDIT_FIELDS[wym_entity], wym_rows_cache[wym_edit_id] || {});
       wym_mask.classList.add('wym_show');
     }
   });
 
-  // 保存（新增或修改）
+  // 保存（新增或修改）：新增用完整字段集，编辑用与后端 PUT 对应的字段集
   document.getElementById('wym_modal_save').addEventListener('click', async function () {
+    const wym_fields = wym_edit_id ? WYM_EDIT_FIELDS[wym_entity] : WYM_ENTITIES[wym_entity].fields;
     const body = {};
-    WYM_ENTITIES[wym_entity].fields.forEach(function (f) {
-      body[f[0]] = document.getElementById('wym_mf_' + f[0]).value;
+    wym_fields.forEach(function (f) {
+      const el = document.getElementById('wym_mf_' + f[0]);
+      body[f[0]] = el ? el.value : '';
     });
     let res;
     if (wym_edit_id) {

@@ -1,193 +1,234 @@
 /*
   姓名：吴一鸣 | 学号：24002120305
-  时间：2026-12-04 | 大模型：GLM-5.3-Flash
-  说明：寄件券页样式
+  时间：2026-12-04 | 大模型：当前模型
+  说明：寄件券页样式 —— 1:1 复刻菜鸟裹裹寄件页
 */
-.wym_send_page { background: #f0f5fb; padding-bottom: 70px; }
 
-.wym_send_title { text-align: center; font-size: 17px; padding: 14px 0 8px; }
-
-/* ============ 轮播图 ============ */
-.wym_banner {
-  position: relative;
-  margin: 6px 12px;
-  border-radius: 14px;
-  overflow: hidden;
-  height: 150px;
+.wym_send_page {
+  background: #f0f5fb;
+  padding-bottom: 70px;
 }
 
-.wym_banner_track {
+/* ====== Banner（固定大图风格） ====== */
+.wym_send_banner {
+  margin: 0 12px;
+  margin-top: 8px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #d8efff 0%, #c8e4ff 50%, #e8f4ff 100%);
+  padding: 18px 16px;
   display: flex;
-  height: 100%;
-  transition: transform 0.5s ease; /* transition 动画 */
-}
-
-.wym_banner_slide {
-  min-width: 100%;
-  height: 100%;
-  padding: 20px 22px;
-  color: #fff;
+  align-items: stretch;
   position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(27, 95, 217, 0.15);
+  min-height: 180px;
+}
+.wym_send_banner::before {
+  content: '';
+  position: absolute;
+  right: -30px; bottom: -30px;
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
 }
 
-.wym_slide_a { background: linear-gradient(120deg, #2f7bf6, #6fc3ff); }
-.wym_slide_b { background: linear-gradient(120deg, #ff5f2e, #ffb02e); }
-.wym_slide_c { background: linear-gradient(120deg, #7f52ff, #c47dff); }
+.wym_banner_left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
 
-.wym_slide_tag {
-  display: inline-block;
-  font-size: 11px;
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  border-radius: 10px;
-  padding: 1px 8px;
+.wym_banner_logo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   margin-bottom: 8px;
 }
+.wym_banner_logo svg { width: 48px; height: 28px; }
+.wym_banner_logo span {
+  font-size: 11px;
+  font-weight: 700;
+  color: #1b5fd9;
+  background: #fff;
+  padding: 2px 8px;
+  border-radius: 8px;
+}
 
-.wym_banner_slide h2 { font-size: 24px; letter-spacing: 2px; }
+.wym_banner_title {
+  font-size: 26px;
+  font-weight: 900;
+  color: #1b5fd9;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+  text-shadow: 0 1px 2px rgba(27, 95, 217, 0.1);
+}
 
-.wym_banner_slide p { font-size: 13px; margin-top: 6px; opacity: 0.95; }
+.wym_banner_sub {
+  font-size: 13px;
+  color: #0d47a1;
+  opacity: 0.8;
+  margin-bottom: 14px;
+}
 
-.wym_slide_link {
-  position: absolute;
-  right: 18px;
-  bottom: 16px;
+.wym_banner_btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   background: #fff;
   color: #1b5fd9;
   font-size: 12px;
   font-weight: 700;
-  border-radius: 14px;
   padding: 6px 12px;
+  border-radius: 14px;
+  align-self: flex-start;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
+.wym_banner_btn svg { width: 12px; height: 12px; }
 
-.wym_banner_dots {
-  position: absolute;
-  bottom: 8px;
-  left: 0;
-  right: 0;
+.wym_banner_right {
+  width: 130px;
+  flex-shrink: 0;
   display: flex;
+  align-items: center;
   justify-content: center;
-  gap: 6px;
+  position: relative;
+  z-index: 1;
+}
+.wym_banner_calendar {
+  width: 126px;
+  height: 126px;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
 }
 
-.wym_banner_dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 3px;
-  background: rgba(255, 255, 255, 0.5);
-  transition: width 0.3s ease, background 0.3s ease;
-}
-
-.wym_banner_dot.wym_dot_active {
-  width: 16px;
-  background: #fff;
-  animation: wym_dot_pulse 1.5s ease-in-out infinite; /* animation 动画：指示点呼吸 */
-}
-
-@keyframes wym_dot_pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.5; }
-}
-
-/* ============ 会员条 ============ */
+/* ====== 会员条 ====== */
 .wym_member_strip {
-  margin: 10px 12px;
+  margin: 12px 12px 0;
   background: linear-gradient(90deg, #fbf3e4, #fde8c8);
-  border-radius: 12px;
+  border-radius: 14px;
   display: flex;
   align-items: center;
   gap: 8px;
   padding: 12px 14px;
   font-size: 13px;
+  box-shadow: 0 1px 4px rgba(140, 90, 0, 0.08);
 }
-
-.wym_member_strip svg { width: 26px; height: 26px; }
-.wym_member_strip b { color: #8a5a00; }
-.wym_member_strip span { color: #a97a2c; flex: 1; }
+.wym_member_strip svg { width: 28px; height: 28px; flex-shrink: 0; }
+.wym_member_strip b { color: #8a5a00; font-weight: 700; flex-shrink: 0; }
+.wym_member_text { flex: 1; color: #a97a2c; }
+.wym_member_text em { font-style: normal; color: #ff5f2e; font-weight: 700; }
 
 .wym_member_btn {
-  background: #6b4a00;
+  background: linear-gradient(90deg, #8a5a00, #6b4a00);
   color: #fff;
   font-size: 12px;
+  font-weight: 600;
   padding: 7px 14px;
-  border-radius: 15px;
+  border-radius: 14px;
+  transition: transform 0.2s;
 }
+.wym_member_btn:active { transform: scale(0.95); }
 
-/* ============ 寄国内/寄国际 ============ */
+/* ====== 寄国内/寄国际 ====== */
 .wym_send_cards {
   display: flex;
   gap: 10px;
-  margin: 10px 12px;
+  margin: 12px 12px 0;
 }
 
 .wym_send_card {
   flex: 1;
   background: #fff;
-  border-radius: 12px;
-  padding: 16px 14px;
+  border-radius: 14px;
+  padding: 18px 16px;
   display: flex;
   align-items: center;
-  gap: 10px;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  gap: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s, box-shadow 0.2s;
 }
-
 .wym_send_card:active {
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(30, 60, 120, 0.12);
 }
 
-.wym_send_card svg { width: 38px; height: 38px; flex-shrink: 0; }
-.wym_send_card b { font-size: 16px; display: block; }
-.wym_send_card p { font-size: 11px; color: #999; margin-top: 3px; }
+.wym_send_icon { width: 46px; height: 46px; flex-shrink: 0; }
 
-/* ============ 寄件满返 ============ */
-.wym_cashback_strip {
-  margin: 10px 12px;
-  background: #fff;
-  border-radius: 12px;
-  padding: 12px 14px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.wym_send_text b {
+  font-size: 17px;
+  color: #222;
+  font-weight: 700;
+  display: block;
+}
+.wym_send_text p {
+  font-size: 11px;
+  color: #999;
+  margin-top: 3px;
 }
 
-.wym_cashback_strip svg { width: 34px; height: 34px; }
-.wym_cashback_strip b { font-size: 15px; display: block; }
-.wym_cashback_strip span { font-size: 11px; color: #999; }
-
+/* ====== 寄件满返 ====== */
+.wym_cashback_strip {
+  margin: 12px 12px 0;
+  background: #fff;
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+.wym_cashback_strip svg { width: 40px; height: 40px; flex-shrink: 0; }
+.wym_cashback_text b {
+  font-size: 15px;
+  color: #222;
+  font-weight: 700;
+  display: block;
+}
+.wym_cashback_text span {
+  font-size: 12px;
+  color: #999;
+}
 .wym_cashback_btn {
   margin-left: auto;
   background: linear-gradient(90deg, #ff5f2e, #ff3d7f);
   color: #fff;
   font-size: 12px;
   font-weight: 600;
-  padding: 8px 14px;
-  border-radius: 15px;
+  padding: 8px 16px;
+  border-radius: 16px;
+  transition: transform 0.2s;
 }
+.wym_cashback_btn:active { transform: scale(0.95); }
 
-/* ============ 宫格 ============ */
+/* ====== 宫格 ====== */
 .wym_grid_card {
   background: #fff;
-  border-radius: 12px;
-  margin: 10px 12px;
-  padding: 16px 8px 8px;
+  border-radius: 14px;
+  margin: 14px 12px 0;
+  padding: 18px 8px 12px;
   position: relative;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
 }
 
 .wym_grid_tag {
   position: absolute;
-  left: 14px;
-  top: -9px;
+  left: 16px;
+  top: -10px;
   background: linear-gradient(90deg, #ff5f2e, #ff8f1f);
   color: #fff;
-  font-size: 10px;
-  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 12px;
   border-radius: 10px 10px 10px 2px;
+  box-shadow: 0 2px 6px rgba(255, 95, 46, 0.3);
 }
 
 .wym_grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr); /* Grid 布局，自适应宽度 */
-  row-gap: 18px;
+  grid-template-columns: repeat(4, 1fr);
+  row-gap: 22px;
   column-gap: 4px;
 }
 
@@ -195,50 +236,60 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   font-size: 12px;
   color: #333;
-  transition: transform 0.3s ease;
+  transition: transform 0.2s;
 }
-
 .wym_grid_item:active { transform: scale(0.9); }
 
-.wym_grid_item .wym_gicon {
-  width: 34px;
-  height: 34px;
+.wym_grid_icon {
+  width: 40px; height: 40px;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
+.wym_grid_icon svg { width: 28px; height: 28px; }
 
-.wym_grid_item .wym_gicon svg { width: 30px; height: 30px; }
-
-/* ============ 下单弹层 ============ */
+/* ====== 下单弹层 ====== */
 .wym_order_mask {
-  position: fixed;
-  inset: 0;
+  position: fixed; inset: 0;
+  max-width: 414px;      /* 遮罩只覆盖手机框区域 */
+  margin: 0 auto;
   background: rgba(0, 0, 0, 0.45);
   z-index: 200;
   display: none;
   align-items: flex-end;
 }
-
 .wym_order_mask.wym_show { display: flex; }
 
 .wym_order_sheet {
   width: 100%;
   background: #fff;
-  border-radius: 18px 18px 0 0;
-  padding: 18px 18px 28px;
+  border-radius: 20px 20px 0 0;
+  padding: 14px 18px 28px;
   animation: wym_sheet_up 0.3s ease;
 }
-
 @keyframes wym_sheet_up {
   from { transform: translateY(100%); }
   to { transform: translateY(0); }
 }
 
-.wym_order_sheet h3 { text-align: center; font-size: 16px; margin-bottom: 14px; }
+.wym_order_handle {
+  width: 40px; height: 4px;
+  background: #ddd;
+  border-radius: 2px;
+  margin: 0 auto 12px;
+}
+
+.wym_order_sheet h3 {
+  text-align: center;
+  font-size: 17px;
+  color: #222;
+  margin-bottom: 14px;
+  font-weight: 700;
+}
 
 .wym_order_form label {
   display: flex;
@@ -249,7 +300,6 @@
   border-bottom: 1px solid #f0f2f6;
   padding: 12px 0;
 }
-
 .wym_order_form input { flex: 1; font-size: 14px; color: #222; }
 
 .wym_fee_preview {
@@ -257,21 +307,18 @@
   color: #ff5f2e;
   font-size: 14px;
   font-weight: 700;
-  padding: 12px 0;
+  padding: 14px 0;
 }
 
-.wym_order_btns {
-  display: flex;
-  gap: 12px;
-}
-
+.wym_order_btns { display: flex; gap: 12px; }
 .wym_order_btns button {
   flex: 1;
-  height: 42px;
-  border-radius: 21px;
+  height: 44px;
+  border-radius: 22px;
   font-size: 15px;
   font-weight: 600;
+  transition: transform 0.2s;
 }
-
+.wym_order_btns button:active { transform: scale(0.97); }
 #wym_order_cancel { background: #f0f2f6; color: #666; }
 #wym_order_submit { background: linear-gradient(90deg, #2f7bf6, #1b5fd9); color: #fff; }

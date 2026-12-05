@@ -2,98 +2,156 @@
 <!--
   姓名：吴一鸣 | 学号：24002120305
   时间：2026-12-04 | 大模型：GLM-5.3-Flash
-  说明：邻里驿站首页（1:1 复刻菜鸟驿站首页）
+  说明：邻里驿站首页 —— 1:1 复刻菜鸟驿站首页（蓝色头部 + 查收/寄退 + 包裹分组，数据由 /api/packages 驱动）
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>邻里驿站 - 首页</title>
   <link rel="stylesheet" href="css/wym_iconfont.css">
   <link rel="stylesheet" href="css/wuyiming.css">
   <link rel="stylesheet" href="css/wym_index.css">
 </head>
 <body>
-<div class="wym_page" id="wym_page">
-  <!-- 蓝色头部：搜索栏 + 主功能 + 子功能 -->
+<div class="wym_page">
+  <!-- ========== 蓝色头部 ========== -->
   <header class="wym_home_header">
+    <!-- 搜索栏 -->
     <div class="wym_search_wrap">
       <div class="wym_search_box">
-        <svg class="wym_svg_icon" viewBox="0 0 24 24"><path d="M4 7h3l2-2h6l2 2h3v11H4V7zm8 9a4 4 0 100-8 4 4 0 000 8z" fill="#1b5fd9"/></svg>
+        <svg class="wym_search_icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="#a0aec0" stroke-width="2"/><path d="M16 16l5 5" stroke="#a0aec0" stroke-width="2" stroke-linecap="round"/></svg>
         <input type="text" id="wym_search_input" placeholder="每日首次添加包裹有奖" readonly>
       </div>
-      <button class="wym_search_btn" id="wym_search_go">搜索</button>
-      <svg class="wym_svg_icon wym_scan_icon" viewBox="0 0 24 24"><path d="M3 5h4V3H3v2zm14-2v2h4V3h-4zM3 19h4v2H3v-2zm14 2v-2h4v2h-4zM5 11h14v2H5v-2z" fill="#fff"/></svg>
+      <span class="wym_search_btn" id="wym_search_go">搜索</span>
+      <a class="wym_scan_icon" href="list.html">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" fill="none" stroke="#fff" stroke-width="1.8"/><rect x="14" y="3" width="7" height="7" fill="none" stroke="#fff" stroke-width="1.8"/><rect x="3" y="14" width="7" height="7" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M14 14h7v7h-7z M14 17h7" fill="none" stroke="#fff" stroke-width="1.8"/></svg>
+      </a>
     </div>
 
-    <!-- 四大主功能（内联 SVG 图标） -->
+    <!-- 四大主功能 -->
     <div class="wym_main_funcs">
       <a class="wym_main_func" href="list.html">
-        <svg viewBox="0 0 24 24"><path d="M3 6h8v12H3V6zm10 0h8v12h-8V6zM5 8h4v2H5V8zm10 0h4v2h-4V8z" fill="#fff"/></svg>
+        <svg viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="22" rx="2.5" fill="#fff"/><rect x="7" y="13" width="7" height="4" rx="1" fill="#1b5fd9" opacity=".3"/><rect x="7" y="19" width="11" height="3" rx="1" fill="#1b5fd9" opacity=".2"/><circle cx="24" cy="22" r="3" fill="#1b5fd9"/></svg>
         <span>取包裹</span>
       </a>
       <a class="wym_main_func" href="send.html">
-        <svg viewBox="0 0 24 24"><path d="M21 3L3 10.5l6 2.5 2.5 6L21 3zM9.5 13.5V19l3-3.5" fill="#fff"/></svg>
+        <svg viewBox="0 0 32 32"><path d="M3 29l6-10 19-15-15 21z" fill="#fff"/><path d="M9 19l8 4" stroke="#1b5fd9" stroke-width="1.6" stroke-linecap="round" fill="none"/><circle cx="12" cy="17" r="2.5" fill="#ffb02e"/></svg>
         <span>寄包裹</span>
       </a>
       <a class="wym_main_func" href="send.html">
-        <svg viewBox="0 0 24 24"><path d="M2 6h11v9H2V6zm12 3h4l3 3v3h-7V9zM6 18a2 2 0 104 0 2 2 0 00-4 0zm9 0a2 2 0 104 0 2 2 0 00-4 0z" fill="#fff"/></svg>
+        <svg viewBox="0 0 32 32"><path d="M3 12h14v10H3z" fill="#fff"/><path d="M17 15h4l5 5v2h-9z" fill="#fff"/><circle cx="7" cy="25" r="3" fill="#1b5fd9"/><circle cx="22" cy="25" r="3" fill="#1b5fd9"/></svg>
         <span>同城闪送</span>
       </a>
       <a class="wym_main_func" href="profile.html">
-        <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4V5zm3 4h4v2H7V9zm0 4h7v2H7v-2zm10-4a3 3 0 110 6 3 3 0 010-6z" fill="#fff"/></svg>
+        <svg viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" rx="3" fill="none" stroke="#fff" stroke-width="2"/><path d="M8 10v4M8 18v4M14 8v2M14 14v4M14 20v4M20 10v2M20 16v2M20 20v4M26 14v4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
         <span>出库码</span>
       </a>
     </div>
 
-    <!-- 白色圆角面板：五个子功能 -->
+    <!-- 白色圆角子功能面板 -->
     <div class="wym_sub_panel">
       <a class="wym_sub_func" href="profile.html">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ff9d2e"/><circle cx="9" cy="10" r="1.5" fill="#fff"/><circle cx="15" cy="10" r="1.5" fill="#fff"/><path d="M8 14c1.2 1.5 2.5 2 4 2s2.8-.5 4-2" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#ffb02e"/><circle cx="14" cy="16" r="2.4" fill="#7a4a00"/><circle cx="26" cy="16" r="2.4" fill="#7a4a00"/><path d="M12 24c2 2.5 4.5 3 8 3s6-.5 8-3" stroke="#7a4a00" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
         <span>裹酱积分</span>
       </a>
       <a class="wym_sub_func" href="send.html">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ff5f57"/><rect x="8" y="7" width="8" height="10" rx="1" fill="#fff"/><path d="M10 10h4M10 13h4" stroke="#ff5f57" stroke-width="1.4"/></svg>
+        <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#ff5f57"/><circle cx="14" cy="18" r="3" fill="#fff"/><circle cx="26" cy="18" r="3" fill="#fff"/><circle cx="14" cy="18" r="1.2" fill="#ff5f57"/><circle cx="26" cy="18" r="1.2" fill="#ff5f57"/><path d="M12 27c1.5-2 4-3 8-3s6.5 1 8 3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
         <span>万人团</span>
       </a>
       <a class="wym_sub_func" href="send.html">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ff4d6a"/><path d="M7 12l5 4 5-4M12 4v8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#ff4d6a"/><path d="M10 14h20l-2 16H12z" fill="#ff8fa3"/><path d="M16 14v-3a4 4 0 018 0v3" stroke="#fff" stroke-width="2" fill="none"/><path d="M15 21l2 2 5-5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
         <span>欢乐赢红包</span>
       </a>
       <a class="wym_sub_func" href="send.html">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#3dbd7f"/><path d="M9 8h6l1 8H8l1-8z" fill="#fff"/><path d="M10 8V7a2 2 0 014 0v1" stroke="#fff" stroke-width="1.5" fill="none"/></svg>
-        <span>邻里回收</span>
+        <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#2eaf6c"/><path d="M11 22l5-5-5-5" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M29 18l-5 5 5 5" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 10l-4 20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>菜鸟回收</span>
       </a>
-      <a class="wym_sub_func" href="profile.html">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#7f9cff"/><circle cx="7" cy="12" r="1.6" fill="#fff"/><circle cx="12" cy="12" r="1.6" fill="#fff"/><circle cx="17" cy="12" r="1.6" fill="#fff"/></svg>
+      <a class="wym_sub_func" id="wym_more_btn">
+        <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#7f9cff"/><circle cx="10" cy="20" r="2.4" fill="#fff"/><circle cx="20" cy="20" r="2.4" fill="#fff"/><circle cx="30" cy="20" r="2.4" fill="#fff"/></svg>
         <span>更多</span>
       </a>
     </div>
   </header>
 
-  <!-- 优惠券横幅 -->
-  <section class="wym_coupon_banner" id="wym_coupon_banner">
+  <!-- ========== 优惠券横幅 ========== -->
+  <section class="wym_coupon_banner">
     <div class="wym_coupon_text">
       <strong>周三领8元券包 <em>会员折上折</em></strong>
-      <p>0元起寄 券与折扣可叠加</p>
+      <p>0元起寄 · 券与折扣可叠加</p>
     </div>
-    <button class="wym_coupon_btn">立即领取 ›</button>
+    <button class="wym_coupon_btn" id="wym_coupon_get">立即领取</button>
+    <svg class="wym_coupon_coin" viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="#ffd23e" stroke="#e8a900" stroke-width="2"/><text x="30" y="37" text-anchor="middle" font-size="20" font-weight="800" fill="#b3261e">¥</text></svg>
   </section>
 
-  <!-- 包裹区域：查收 / 寄退 选项卡 -->
+  <!-- ========== 包裹区域（查收 / 寄退 选项卡，JS 选项卡效果） ========== -->
   <section class="wym_pkg_section">
     <div class="wym_pkg_tabs">
-      <button class="wym_pkg_tab wym_active" data-status="all">查收<b id="wym_tab_num">12</b>▾</button>
-      <button class="wym_pkg_tab" data-status="returned">寄退<b>1</b></button>
-      <span class="wym_quick_add">⚡快速添加</span>
+      <button class="wym_pkg_tab wym_active" data-status="all">查收<b id="wym_tab_num">-</b></button>
+      <button class="wym_pkg_tab" data-status="returned">寄退<b id="wym_tab_return">-</b></button>
+      <button class="wym_quick_add" id="wym_quick_add">⚡ 快速添加</button>
+      <a class="wym_pkg_settings" href="list.html">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="#ccc"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3" stroke="#ccc" stroke-width="2" stroke-linecap="round"/></svg>
+      </a>
     </div>
 
-    <div id="wym_transport_group" class="wym_group"></div>
-    <div id="wym_signed_group" class="wym_group"></div>
-    <div id="wym_all_group" class="wym_group"></div>
+    <!-- 运输中 -->
+    <div class="wym_group" id="wym_transport_group">
+      <div class="wym_group_title">
+        <span class="wym_group_circle">
+          <svg viewBox="0 0 16 16"><rect x="1" y="4" width="10" height="8" rx="1" fill="#fff"/><path d="M11 6h3l1.5 2.5V12H11z" fill="#fff"/><circle cx="5" cy="13" r="1.6" fill="#fff"/><circle cx="13" cy="13" r="1.6" fill="#fff"/></svg>
+        </span>
+        <b>运输中</b><span class="wym_group_count" id="wym_transport_count">·-件</span>
+        <svg class="wym_group_arrow" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" stroke="#999" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      </div>
+      <div id="wym_transport_list"></div>
+    </div>
+
+    <!-- 近日签收 -->
+    <div class="wym_group" id="wym_signed_group">
+      <div class="wym_group_title">
+        <span class="wym_group_circle wym_circle_orange">
+          <svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1.5" fill="#fff"/><path d="M5 8l2 2 4-4" stroke="#ff7a1f" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+        </span>
+        <b>近日签收</b><span class="wym_group_count" id="wym_signed_count">·-件</span>
+        <button class="wym_redeem_btn" id="wym_redeem_btn">
+          <svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="2" fill="#ff4d6a"/><text x="8" y="10" text-anchor="middle" font-size="6" fill="#fff" font-weight="800">券</text></svg>
+          299元寄件礼待领取
+        </button>
+      </div>
+      <div id="wym_signed_list"></div>
+      <div class="wym_pkg_expand" id="wym_signed_expand">还有<b>0件</b>近日签收包裹
+        <svg viewBox="0 0 12 12"><path d="M3 4l3 4 3-4" stroke="#999" stroke-width="1.5" fill="none"/></svg>
+      </div>
+    </div>
+
+    <!-- 全部包裹 -->
+    <div class="wym_group" id="wym_all_group">
+      <div class="wym_group_title">
+        <span class="wym_group_circle wym_circle_gray">
+          <svg viewBox="0 0 16 16"><rect x="2" y="4" width="12" height="9" rx="1" fill="#fff"/><path d="M2 7h12M7 4v9" stroke="#8aa0bf" stroke-width="1.2"/></svg>
+        </span>
+        <b>全部包裹</b>
+        <a class="wym_group_more" href="list.html"><span id="wym_all_total">-件</span>
+          <svg viewBox="0 0 16 16"><path d="M6 4l4 4-4 4" stroke="#1b5fd9" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+        </a>
+      </div>
+      <div id="wym_all_list"></div>
+    </div>
+
+    <!-- 寄退列表（切到寄退 tab 时显示） -->
+    <div class="wym_group" id="wym_returned_group" style="display:none">
+      <div class="wym_group_title">
+        <span class="wym_group_circle wym_circle_gray">
+          <svg viewBox="0 0 16 16"><path d="M3 7a6 6 0 0110-3M13 9a6 6 0 01-10 3" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M13 2v3h-3M3 14v-3h3" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+        </span>
+        <b>寄退包裹</b><span class="wym_group_count" id="wym_returned_count">·-件</span>
+      </div>
+      <div id="wym_returned_list"></div>
+    </div>
   </section>
 
-  <!-- 页脚（移动端页脚信息） -->
+  <!-- ========== 页脚 + 全部页面入口（AGENTS.md 约定） ========== -->
   <footer class="wym_page_footer">
     <p>邻里驿站 · 校园智慧快递服务</p>
     <p>吴一鸣 24002120305 © 2026</p>
@@ -102,8 +160,33 @@
       <div class="wym_pages_links" id="wym_pages_links"></div>
     </details>
   </footer>
+</div>
 
-  <button class="wym_backtop" id="wym_backtop">顶部</button>
+<!-- 更多 → AI 智能工具 弹层 -->
+<div class="wym_more_mask" id="wym_more_mask">
+  <div class="wym_more_sheet">
+    <div class="wym_more_handle"></div>
+    <h3>AI 智能工具</h3>
+    <div class="wym_more_grid">
+      <a class="wym_more_item" href="ai_chat.html">
+        <svg viewBox="0 0 40 40"><rect x="6" y="8" width="28" height="22" rx="6" fill="#5b8def"/><circle cx="15" cy="18" r="3" fill="#fff"/><circle cx="25" cy="18" r="3" fill="#fff"/><path d="M14 25h12" stroke="#fff" stroke-width="2" stroke-linecap="round"/><rect x="16" y="3" width="8" height="5" rx="2" fill="#ffd23e"/></svg>
+        <span>AI客服</span>
+      </a>
+      <a class="wym_more_item" href="ai_kb.html">
+        <svg viewBox="0 0 40 40"><rect x="5" y="9" width="12" height="24" rx="2" fill="#2eaf6c"/><rect x="14" y="6" width="12" height="27" rx="2" fill="#3ec3ff"/><rect x="23" y="10" width="12" height="23" rx="2" fill="#ffd23e"/><path d="M17 13h6M17 18h6M26 16h6M26 21h6" stroke="#fff" stroke-width="1.5"/></svg>
+        <span>知识库</span>
+      </a>
+      <a class="wym_more_item" href="ai_review.html">
+        <svg viewBox="0 0 40 40"><rect x="6" y="8" width="28" height="26" rx="4" fill="#8f6fef"/><rect x="11" y="14" width="18" height="3" rx="1.5" fill="#fff"/><rect x="11" y="20" width="18" height="3" rx="1.5" fill="#fff" opacity=".8"/><rect x="11" y="26" width="12" height="3" rx="1.5" fill="#fff" opacity=".6"/></svg>
+        <span>评论分析</span>
+      </a>
+      <a class="wym_more_item" href="ai_address.html">
+        <svg viewBox="0 0 40 40"><path d="M6 14l14-7 14 7v14l-14 7-14-7z" fill="#e8a25a"/><path d="M6 14l14 7 14-7M20 21v14" stroke="#fff" stroke-width="1.8" fill="none"/><path d="M13 10.5l14 7" stroke="#fff" stroke-width="1.5"/></svg>
+        <span>AI寄件</span>
+      </a>
+    </div>
+    <a class="wym_more_llmlog" href="llm_logs.html">LLM调用日志（终端取证）</a>
+  </div>
 </div>
 
 <script src="js/wym_common.js"></script>

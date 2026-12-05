@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!--
+  姓名：吴一鸣 | 学号：24002120305
+  时间：2026-12-04 | 大模型：GLM-5.3-Flash
+  说明：LLM 调用日志（终端取证）—— 终端风格展示大模型每次请求/响应（含降级模式），
+        支持按方向筛选（全部/聊天/RAG/情感分析/AI寄件），数据来自 GET /api/ai/logs
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>邻里驿站 - LLM调用日志</title>
+  <link rel="stylesheet" href="css/wym_iconfont.css">
+  <link rel="stylesheet" href="css/wuyiming.css">
+  <link rel="stylesheet" href="css/wym_llmlogs.css">
+</head>
+<body>
+<div class="wym_page wym_llmlog_page">
+  <!-- 顶栏 -->
+  <header class="wym_llmlog_header">
+    <a class="wym_navbar_back" href="admin.html">‹</a>
+    <h1>LLM调用日志（终端取证）</h1>
+    <button class="wym_llmlog_refresh" id="wym_llmlog_refresh">刷新</button>
+  </header>
+
+  <!-- 方向筛选 -->
+  <div class="wym_llmlog_tags" id="wym_llmlog_tags">
+    <button class="wym_llmlog_tag wym_active" data-tag="all">全部</button>
+    <button class="wym_llmlog_tag" data-tag="chat">聊天</button>
+    <button class="wym_llmlog_tag" data-tag="rag">RAG</button>
+    <button class="wym_llmlog_tag" data-tag="analyze">情感分析</button>
+    <button class="wym_llmlog_tag" data-tag="address">AI寄件</button>
+  </div>
+
+  <!-- 终端窗口 -->
+  <section class="wym_terminal">
+    <div class="wym_terminal_head">
+      <span class="wym_dot wym_dot_red"></span>
+      <span class="wym_dot wym_dot_yellow"></span>
+      <span class="wym_dot wym_dot_green"></span>
+      <span class="wym_terminal_title">node server.js — 后端终端（端口8325）</span>
+    </div>
+    <pre class="wym_terminal_body" id="wym_terminal_body">加载中...</pre>
+  </section>
+</div>
+
+<script src="js/wym_common.js"></script>
+<script src="js/wym_llmlogs.js"></script>
+</body>
+</html>

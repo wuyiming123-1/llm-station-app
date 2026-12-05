@@ -1,42 +1,47 @@
 /*
   姓名：吴一鸣 | 学号：24002120305
-  时间：2026-12-04 | 大模型：GLM-5.3-Flash
-  说明：消息中心页样式
+  时间：2026-12-04 | 大模型：当前模型
+  说明：消息中心页样式 —— 1:1 复刻菜鸟驿站消息中心
 */
-.wym_msg_page { background: #f4f6fa; padding-bottom: 70px; }
 
+.wym_msg_page {
+  background: #f4f6fa;
+  padding-bottom: 70px;
+  min-height: 100vh;
+}
+
+/* ====== 标题栏 ====== */
 .wym_msg_header {
   display: flex;
   align-items: flex-end;
-  padding: 16px 16px 8px;
+  padding: 16px 16px 10px;
 }
-
-.wym_msg_header h1 { font-size: 22px; font-weight: 800; }
+.wym_msg_header h1 { font-size: 24px; font-weight: 900; color: #222; }
 
 .wym_header_ops {
   margin-left: auto;
   display: flex;
-  gap: 16px;
+  gap: 18px;
 }
 
 .wym_header_op {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
+  gap: 3px;
   font-size: 10px;
   color: #333;
+  transition: transform 0.2s;
 }
+.wym_header_op:active { transform: scale(0.9); }
+.wym_header_op svg { width: 24px; height: 24px; }
 
-.wym_header_op svg { width: 22px; height: 22px; }
-
-/* 两大入口 */
+/* ====== 两大入口 ====== */
 .wym_msg_entries {
   display: flex;
-  gap: 26px;
-  padding: 12px 16px 14px;
+  gap: 28px;
+  padding: 14px 16px 16px;
 }
-
 .wym_msg_entry {
   display: flex;
   flex-direction: column;
@@ -44,56 +49,104 @@
   gap: 5px;
   font-size: 12px;
   color: #333;
+  font-weight: 600;
+  transition: transform 0.2s;
 }
+.wym_msg_entry:active { transform: scale(0.92); }
+.wym_msg_entry svg { width: 58px; height: 58px; }
 
-.wym_msg_entry svg { width: 52px; height: 52px; transition: transform 0.3s ease; }
-.wym_msg_entry:active svg { transform: scale(0.9); }
-
-/* 消息列表 */
-.wym_msg_list { background: #fff; }
+/* ====== 消息列表 ====== */
+.wym_msg_list {
+  background: #fff;
+  margin: 0;
+  border-radius: 14px;
+  overflow: hidden;
+}
 
 .wym_msg_item {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 13px 14px;
+  padding: 14px 16px;
   border-bottom: 1px solid #f4f6fa;
+  transition: background 0.15s;
   position: relative;
-  transition: background 0.3s ease;
 }
-
+.wym_msg_item:last-child { border-bottom: none; }
 .wym_msg_item:active { background: #f7f9fd; }
 
+/* 消息图标容器 */
 .wym_msg_icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
+  overflow: hidden;
 }
+.wym_msg_icon svg { width: 48px; height: 48px; }
 
-.wym_msg_icon svg { width: 30px; height: 30px; }
+/* 不同颜色的图标背景/样式 */
+.wym_icon_bird {
+  width: 54px; height: 54px;
+  background: #fff;
+  border-radius: 16px;
+}
+.wym_icon_bird svg { width: 54px; height: 54px; }
 
-.wym_msg_icon .wym_msg_badge {
+.wym_icon_pkg {
+  background: transparent;
+}
+.wym_icon_pkg svg { width: 52px; height: 52px; }
+
+.wym_icon_qa {
+  background: transparent;
+}
+.wym_icon_qa svg { width: 52px; height: 52px; }
+
+.wym_icon_gift svg, .wym_icon_sauce svg, .wym_icon_logi svg { width: 44px; height: 44px; }
+
+/* 角标 */
+.wym_badge_99 {
   position: absolute;
-  top: -4px;
-  right: -6px;
+  top: -2px; right: -4px;
   background: #ff4d2d;
   color: #fff;
-  font-size: 9px;
-  border-radius: 9px;
-  padding: 1px 5px;
-  font-weight: 700;
+  font-size: 10px;
+  font-weight: 800;
+  border-radius: 10px;
+  padding: 1px 6px;
+  line-height: 1.4;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 3px rgba(255, 77, 45, 0.4);
 }
 
+.wym_badge_dot {
+  position: absolute;
+  top: -2px; right: -2px;
+  width: 10px; height: 10px;
+  background: #ff4d2d;
+  border-radius: 50%;
+  border: 2px solid #fff;
+}
+
+.wym_msg_emoji {
+  font-size: 16px;
+  margin-left: 2px;
+}
+
+/* 消息正文 */
 .wym_msg_body { flex: 1; min-width: 0; }
-
-.wym_msg_body h4 { font-size: 15px; font-weight: 700; color: #222; }
-
-.wym_msg_body h4 .wym_msg_count { color: #1b5fd9; font-size: 13px; margin-right: 4px; }
+.wym_msg_body h4 {
+  font-size: 15px;
+  color: #222;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+}
 
 .wym_msg_body p {
   font-size: 13px;
@@ -102,13 +155,43 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  line-height: 1.4;
+}
+.wym_msg_body p b { color: #ff4d2d; font-weight: 700; }
+
+.wym_msg_count {
+  color: #1b5fd9;
+  font-weight: 700;
+  margin-right: 2px;
 }
 
-.wym_msg_body time { display: block; font-size: 11px; color: #999; margin-top: 4px; }
+.wym_msg_more {
+  color: #1b5fd9;
+  font-weight: 600;
+}
 
-.wym_msg_group_title {
-  font-size: 14px;
+.wym_msg_body time {
+  display: block;
+  font-size: 11px;
   color: #999;
-  padding: 14px 16px 6px;
+  margin-top: 6px;
+}
+
+.wym_msg_arrow {
+  width: 14px; height: 14px;
+  flex-shrink: 0;
+}
+
+/* ====== 分组标题 ====== */
+.wym_msg_group_title {
+  font-size: 13px;
+  color: #999;
+  padding: 14px 16px 8px;
   font-weight: 500;
+}
+
+.wym_msg_old {
+  background: #fff;
+  margin: 0;
+  border-radius: 14px;
 }

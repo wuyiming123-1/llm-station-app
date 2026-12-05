@@ -15,11 +15,20 @@ html, body {
   min-height: 100%;
 }
 
+/* 桌面浏览器查看时：两侧留灰底，页面按手机端宽度居中显示 */
+html { background: #e9edf3; }
+
 body {
   font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
   font-size: 14px;
   color: #222;
   background: #f4f6fa;
+  /* 手机端尺寸（与原型图一致的手机屏宽度） */
+  max-width: 414px;
+  margin: 0 auto;
+  min-height: 100vh;
+  box-shadow: 0 0 24px rgba(0, 0, 0, 0.14);
+  position: relative;
 }
 
 img, svg { display: block; }
@@ -79,6 +88,8 @@ ul, li { list-style: none; }
   left: 0;
   right: 0;
   bottom: 0;
+  max-width: 414px;      /* 与 body 手机宽度一致，桌面端居中 */
+  margin: 0 auto;
   z-index: 100;
   display: flex;
   height: 56px;
@@ -195,10 +206,19 @@ ul, li { list-style: none; }
   padding: 30px 0;
 }
 
-/* 返回顶部按钮 */
+/* 通用页脚（所有页面共用：居中） */
+.wym_page_footer {
+  text-align: center;
+  color: #aab2c0;
+  font-size: 11px;
+  padding: 18px 0 10px;
+  line-height: 1.8;
+}
+
+/* 返回顶部按钮（right 用 max() 保证在 414px 手机框内） */
 .wym_backtop {
   position: fixed;
-  right: 14px;
+  right: max(14px, calc(50% - 193px));
   bottom: 76px;
   width: 40px;
   height: 40px;

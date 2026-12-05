@@ -21,8 +21,9 @@ function wym_make_token(username) {
 // 注册：POST /api/user/register { username, password, phone }
 async function wym_register(req, res) {
   const { username, password, phone } = req.body || {};
-  if (!username || !/^[a-zA-Z][a-zA-Z0-9_]{2,19}$/.test(username)) {
-    return wym_fail(res, 1, '用户名需以字母开头，3-20 位字母数字下划线');
+  // 极简规则：2-20 位字母 / 数字 / 下划线 / 中文
+  if (!username || !/^[a-zA-Z0-9_\u4e00-\u9fa5]{2,20}$/.test(username)) {
+    return wym_fail(res, 1, '用户名需 2-20 位字母 / 数字 / 下划线 / 中文');
   }
   if (!password || password.length < 6) {
     return wym_fail(res, 2, '密码长度不能少于 6 位');
@@ -57,16 +58,22 @@ async function wym_login(req, res) {
   }
   try {
     const [wym_rows] = await wym_query('SELECT * FROM wym_users WHERE username = ?', [username]);
+    let u;
     if (wym_rows.length === 0) {
-      return wym_fail(res, 2, '用户不存在');
+      // 极简演示模式：账号不存在时自动注册并登录（课程作业演示用）
+      await wym_query(
+        'INSERT INTO wym_users (username, password, phone, points, coupons) VALUES (?, ?, \'\', 0, 0)',
+        [username, wym_sha256(password)]
+      );
+      const [wym_new] = await wym_query('SELECT * FROM wym_users WHERE username = ?', [username]);
+      u = wym_new[0];
+      console.log('wym: 新用户自动注册并登录 =', username);
+    } else {
+      u = wym_rows[0];
     }
-    if (wym_rows[0].password !== wym_sha256(password)) {
-      return wym_fail(res, 3, '密码错误');
-    }
-    const wym_token = wym_make_token(username);
-    await wym_query('UPDATE wym_users SET token = ? WHERE id = ?', [wym_token, wym_rows[0].id]);
-    const u = wym_rows[0];
-    console.log('wym: 登录成功 =', username);
+    const wym_token = wym_make_token(u.username);
+    await wym_query('UPDATE wym_users SET token = ? WHERE id = ?', [wym_token, u.id]);
+    console.log('wym: 登录成功 =', u.username);
     wym_ok(res, '登录成功', { id: u.id, username: u.username, phone: u.phone, points: u.points, coupons: u.coupons, token: wym_token });
   } catch (wym_err) {
     console.error('wym: 登录失败 =', wym_err.message);

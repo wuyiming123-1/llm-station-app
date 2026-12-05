@@ -24,4 +24,7 @@ wym_router.post('/kb/query', wym_auth, wym_ai.wym_kb_query);
 wym_router.post('/analyze', wym_auth, wym_ai.wym_analyze);
 wym_router.post('/address', wym_auth, wym_ai.wym_address);
 
+// LLM 调用日志（终端取证）
+wym_router.get('/logs', wym_auth, wym_ai.wym_logs);
+
 module.exports = wym_router;

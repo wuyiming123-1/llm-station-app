@@ -1,7 +1,7 @@
 @echo off
-REM ÐÕÃû£ºÎâÒ»Ãù  Ñ§ºÅ£º24002120305
-REM Ê±¼ä£º2026-12-04  ´óÄ£ÐÍ£ºGLM-5.3-Flash
-REM ËµÃ÷£ºÆô¶¯ºó¶Ë·þÎñ Express ¶Ë¿Ú 8305
+REM ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½  Ñ§ï¿½Å£ï¿½24002120305
+REM Ê±ï¿½ä£º2026-12-04  ï¿½ï¿½Ä£ï¿½Í£ï¿½GLM-5.3-Flash
+REM Ëµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ë·ï¿½ï¿½ï¿½ Express ï¿½Ë¿ï¿½ 8305
 title wym backend - port 8305
 cd /d "%~dp0backend"
 echo Starting wym backend at http://localhost:8305 ...

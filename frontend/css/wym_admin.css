@@ -1,7 +1,7 @@
 /*
   姓名：吴一鸣 | 学号：24002120305
   时间：2026-12-04 | 大模型：GLM-5.3-Flash
-  说明：后台管理页样式
+  说明：驿站后台管理页样式（手机端版式：414px 手机框内，与全局一致）
 */
 .wym_admin_page { background: #f0f3f8; padding-bottom: 30px; }
 
@@ -25,7 +25,104 @@
   padding: 4px 12px;
 }
 
-/* 统计卡 */
+/* 欢迎横幅 */
+.wym_admin_welcome {
+  margin: 12px 12px 0;
+  background: linear-gradient(135deg, #3f8df5, #1b5fd9);
+  border-radius: 16px;
+  padding: 18px 18px 16px;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(27, 95, 217, 0.25);
+}
+.wym_admin_welcome b { font-size: 18px; font-weight: 800; letter-spacing: 1px; }
+.wym_admin_welcome p { font-size: 12px; margin-top: 8px; opacity: 0.92; }
+
+/* 四宫格统计（2×2 Grid） */
+.wym_stat_grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 12px 12px 0;
+}
+
+.wym_stat_cell {
+  background: #fff;
+  border-radius: 14px;
+  text-align: center;
+  padding: 18px 0 14px;
+  box-shadow: 0 1px 4px rgba(30, 60, 120, 0.06);
+}
+.wym_stat_cell b { font-size: 26px; color: #1b5fd9; font-weight: 800; display: block; }
+.wym_stat_cell span { font-size: 12px; color: #999; margin-top: 4px; display: block; }
+
+/* AI 智能工具卡 */
+.wym_aitools_card {
+  background: #fff;
+  border-radius: 14px;
+  margin: 12px 12px 0;
+  padding: 14px 10px 12px;
+  box-shadow: 0 1px 4px rgba(30, 60, 120, 0.06);
+}
+.wym_aitools_card h3 { font-size: 15px; font-weight: 800; padding: 0 6px 12px; color: #222; }
+
+.wym_aitools_grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  row-gap: 6px;
+}
+
+.wym_aitool {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #333;
+  transition: transform 0.2s;
+}
+.wym_aitool:active { transform: scale(0.9); }
+.wym_aitool svg { width: 44px; height: 44px; }
+
+.wym_llmlog_link {
+  display: block;
+  margin: 12px auto 0;
+  width: max-content;
+  font-size: 13px;
+  color: #1b5fd9;
+  background: #eaf2ff;
+  border-radius: 16px;
+  padding: 7px 18px;
+  font-weight: 600;
+  transition: transform 0.2s;
+}
+.wym_llmlog_link:active { transform: scale(0.95); }
+
+/* 最近待取件表 */
+.wym_recent_card {
+  background: #fff;
+  border-radius: 14px;
+  margin: 12px 12px 0;
+  padding: 4px 14px;
+  box-shadow: 0 1px 4px rgba(30, 60, 120, 0.06);
+}
+
+.wym_recent_table { width: 100%; font-size: 13px; border-collapse: collapse; }
+.wym_recent_table th {
+  text-align: left;
+  color: #999;
+  font-weight: 600;
+  padding: 12px 2px 8px;
+  border-bottom: 1px solid #eef2f8;
+}
+.wym_recent_table td {
+  padding: 12px 2px;
+  border-bottom: 1px solid #f4f6fa;
+  color: #333;
+}
+.wym_recent_table tr:last-child td { border-bottom: none; }
+.wym_recent_status { color: #ff8f1f; font-weight: 700; }
+
+/* 统计卡（保留旧类名兼容） */
 .wym_stat_row {
   display: flex;
   gap: 8px;
@@ -101,8 +198,10 @@
 #wym_entity_search_btn { background: #eaf2ff; color: #1b5fd9; font-weight: 600; }
 #wym_entity_add { background: #1b5fd9; color: #fff; font-weight: 600; }
 
-/* 表格 */
-.wym_table { width: 100%; font-size: 12px; }
+/* 表格（窄屏横向滚动） */
+.wym_table_scroll { overflow-x: auto; }
+
+.wym_table { width: 100%; min-width: 340px; font-size: 12px; }
 
 .wym_table th {
   text-align: left;

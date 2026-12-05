@@ -124,7 +124,7 @@ async function wym_overview(req, res) {
       "SELECT COUNT(*) AS num FROM wym_packages WHERE status = 'transporting'"
     );
     const [wym_recent] = await wym_query(
-      `SELECT id, tracking_no, company, status, status_desc, signed_at, created_at FROM wym_packages
+      `SELECT id, tracking_no, company, status, status_desc, phone_tail, station, signed_at, created_at FROM wym_packages
        WHERE status = 'signed' ORDER BY signed_at DESC LIMIT 4`
     );
     const [wym_total] = await wym_query('SELECT COUNT(*) AS num FROM wym_packages');

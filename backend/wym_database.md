@@ -158,3 +158,14 @@ INSERT INTO wym_kb_docs (user_id, filename, content, created_at) VALUES
 (5, '包裹保管规定.txt', '包裹保管：到站包裹免费保管 3 天；易腐品保管 1 天；超期包裹将退回仓库，请及时取件。代取件需出示取件码与本人授权。', '2026-12-03 11:00:00'),
 (6, '同城闪送说明.txt', '同城闪送：大连市内当日达，10kg 内 12 元起，1 小时内揽收，全程可实时查看骑手位置。', '2026-12-03 12:00:00');
 ```
+-- ===== 2026-12-05 包裹补货（保证驿站一直有包裹） =====
+-- 为 wym_packages 追加 4 条测试数据（含 2026-12-05 当日入库/出库，供后台四宫格统计展示）
+-- 本次同时为 tracking_no 添加唯一索引，配合 init 脚本 INSERT IGNORE 实现自动补货去重
+ALTER TABLE wym_packages ADD UNIQUE KEY wym_uk_tracking (tracking_no);
+INSERT INTO wym_packages (user_id, tracking_no, company, status, status_desc, phone_tail, station, signed_at, created_at) VALUES
+(1, 'ZT9911887766552', '中通快递', 'signed', '已签收 | 从邻里驿站取出', '5326', '邻里驿站', '2026-12-05 10:20:00', '2026-12-04 09:10:00'),
+(3, 'SF2200331144556', '顺丰速运', 'transporting', '快件已到达大连航空部，正在分拣', '3361', '邻里驿站', NULL, '2026-12-05 08:05:00'),
+(4, 'JD5500116677889', '京东物流', 'transporting', '您的包裹预计今日 18:00 前送达邻里驿站', '6650', '邻里驿站', NULL, '2026-12-05 10:40:00'),
+(2, 'YD8877661122334', '韵达快递', 'pending', '已到站，请凭取件码 1-4-2277 到驿站取件', '9012', '邻里驿站', NULL, '2026-12-05 09:15:00');
+-- 执行后 wym_packages 共 16 条（运输中6 / 已签收6 / 待取件3 / 已寄退1）
+-- 维护方式：重复运行 node scripts/wym_init_db.js 即可自动补齐缺失单号（幂等）

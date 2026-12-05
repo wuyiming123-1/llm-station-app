@@ -1,0 +1,123 @@
+/*
+  姓名：吴一鸣 | 学号：24002120305
+  时间：2026-12-04 | 大模型：GLM-5.3-Flash
+  说明：LLM 调用日志页（终端取证）样式
+*/
+.wym_llmlog_page {
+  background: linear-gradient(180deg, #4a9cf5 0%, #1b5fd9 130px, #eef1f6 130px, #eef1f6 100%);
+  padding-bottom: 30px;
+}
+
+/* 顶栏 */
+.wym_llmlog_header {
+  display: flex;
+  align-items: center;
+  padding: 14px 14px 16px;
+}
+.wym_llmlog_header .wym_navbar_back { color: #fff; font-size: 22px; }
+.wym_llmlog_header h1 {
+  flex: 1;
+  font-size: 18px;
+  color: #fff;
+  font-weight: 800;
+  margin-left: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wym_llmlog_refresh {
+  background: rgba(255, 255, 255, 0.9);
+  color: #1b5fd9;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 16px;
+  padding: 7px 16px;
+  transition: transform 0.2s;
+}
+.wym_llmlog_refresh:active { transform: scale(0.94); }
+
+/* 筛选 chips */
+.wym_llmlog_tags {
+  display: flex;
+  gap: 8px;
+  padding: 2px 12px 12px;
+  overflow-x: auto;
+}
+.wym_llmlog_tag {
+  flex-shrink: 0;
+  font-size: 13px;
+  color: #1b5fd9;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 16px;
+  padding: 6px 14px;
+  transition: all 0.2s;
+}
+.wym_llmlog_tag.wym_active {
+  background: #fff;
+  color: #ff5f2e;
+  font-weight: 800;
+  box-shadow: 0 2px 8px rgba(0, 40, 100, 0.15);
+}
+
+/* 终端窗口 */
+.wym_terminal {
+  margin: 0 12px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0d1117;
+  box-shadow: 0 6px 20px rgba(0, 20, 60, 0.4);
+}
+
+.wym_terminal_head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: #161b22;
+  padding: 10px 12px;
+}
+.wym_dot { width: 11px; height: 11px; border-radius: 50%; }
+.wym_dot_red { background: #ff5f57; }
+.wym_dot_yellow { background: #febc2e; }
+.wym_dot_green { background: #28c840; }
+
+.wym_terminal_title {
+  margin-left: 6px;
+  font-size: 11px;
+  color: #8b949e;
+  font-family: Consolas, "Courier New", monospace;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wym_terminal_body {
+  margin: 0;
+  padding: 12px 14px 16px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+  line-height: 1.75;
+  color: #c9d1d9;
+  white-space: pre-wrap;
+  word-break: break-all;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+/* 日志着色 */
+.wym_t_time { color: #8b949e; }
+.wym_t_req { color: #7ee787; font-weight: 700; }
+.wym_t_resp { color: #ffa657; font-weight: 700; }
+.wym_t_tag { color: #79c0ff; font-weight: 700; }
+.wym_t_key { color: #79c0ff; }
+.wym_t_str { color: #a5d6ff; }
+.wym_t_num { color: #f2cc60; }
+.wym_t_bool { color: #ff7b72; }
+.wym_t_mode_fb { color: #ff7b72; font-weight: 700; }
+.wym_t_mode_llm { color: #7ee787; font-weight: 700; }
+
+/* 空状态 */
+.wym_llmlog_empty {
+  color: #8b949e;
+  font-family: Consolas, "Courier New", monospace;
+}

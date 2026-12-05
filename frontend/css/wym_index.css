@@ -1,24 +1,76 @@
 /*
   姓名：吴一鸣 | 学号：24002120305
-  时间：2026-12-04 | 大模型：GLM-5.3-Flash
-  说明：首页样式（复刻菜鸟驿站首页蓝色头部布局）
+  时间：2026-12-04 | 大模型：当前模型
+  说明：首页样式 —— 1:1 复刻菜鸟驿站首页（蓝色头部 + 查收/寄退 + 包裹分组卡片）
 */
+
+/* ====== 蓝色头部 ====== */
 .wym_home_header {
-  background: linear-gradient(180deg, #1b6ee9 0%, #3f8df5 78%, #f4f6fa 100%);
-  padding: 10px 0 0;
-  padding-top: max(10px, env(safe-area-inset-top));
+  background: linear-gradient(180deg, #1e6ee8 0%, #3f8df5 60%, #f0f5fb 100%);
+  padding-top: max(8px, env(safe-area-inset-top));
+  padding-bottom: 0;
+  position: relative;
 }
 
-/* 搜索栏 */
-.wym_home_header .wym_search_wrap { margin-bottom: 14px; }
-.wym_search_box svg { width: 18px; height: 18px; flex-shrink: 0; }
-.wym_scan_icon { width: 22px; height: 22px; }
+/* ====== 搜索栏 ====== */
+.wym_home_header .wym_search_wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 12px 0;
+}
 
-/* 四大主功能 */
+.wym_search_box {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 18px;
+  background: #fff;
+}
+
+.wym_search_icon { width: 16px; height: 16px; flex-shrink: 0; }
+
+.wym_search_box input {
+  flex: 1;
+  font-size: 13px;
+  color: #333;
+  background: transparent;
+}
+
+.wym_search_btn {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #5ea0ff, #1b5fd9);
+  border-radius: 18px;
+  padding: 0 16px;
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+.wym_search_btn:active { transform: scale(0.94); }
+
+.wym_scan_icon {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wym_scan_icon svg { width: 24px; height: 24px; }
+
+/* ====== 四大主功能 ====== */
 .wym_main_funcs {
   display: flex;
   justify-content: space-around;
-  padding: 4px 8px 14px;
+  padding: 14px 8px 16px;
 }
 
 .wym_main_func {
@@ -27,23 +79,23 @@
   align-items: center;
   gap: 6px;
   color: #fff;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
-  transition: transform 0.3s ease;
+  transition: transform 0.2s;
 }
 
-.wym_main_func:active { transform: scale(0.92); }
+.wym_main_func:active { transform: scale(0.9); }
+.wym_main_func svg { width: 36px; height: 36px; }
 
-.wym_main_func svg { width: 34px; height: 34px; }
-
-/* 白色圆角子功能面板 */
+/* ====== 白色子功能面板 ====== */
 .wym_sub_panel {
   background: #fff;
   border-radius: 16px 16px 0 0;
-  margin: 0 0;
-  padding: 14px 6px 12px;
+  padding: 14px 4px 14px;
+  margin: 0;
   display: flex;
   justify-content: space-around;
+  box-shadow: 0 -2px 6px rgba(30, 60, 120, 0.04);
 }
 
 .wym_sub_func {
@@ -54,70 +106,86 @@
   font-size: 11px;
   color: #333;
   flex: 1;
+  transition: transform 0.2s;
 }
 
-.wym_sub_func svg { width: 34px; height: 34px; transition: transform 0.3s ease; }
-.wym_sub_func:active svg { transform: scale(0.9); }
+.wym_sub_func:active { transform: scale(0.9); }
+.wym_sub_func svg { width: 40px; height: 40px; }
 
-/* 优惠券横幅（animation 呼吸动画） */
+/* ====== 优惠券横幅 ====== */
 .wym_coupon_banner {
-  margin: 10px 12px;
-  border-radius: 12px;
-  padding: 14px 16px;
+  margin: 14px 12px 12px;
+  border-radius: 14px;
+  padding: 12px 16px 12px 14px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  background: linear-gradient(90deg, #fff3e8, #ffd8bd);
+  gap: 12px;
+  background: linear-gradient(90deg, #fff2e5, #ffd5b8);
+  position: relative;
+  overflow: hidden;
   animation: wym_breathe 3s ease-in-out infinite;
 }
 
 @keyframes wym_breathe {
-  0%, 100% { box-shadow: 0 2px 8px rgba(255, 120, 60, 0.15); }
-  50% { box-shadow: 0 4px 16px rgba(255, 120, 60, 0.4); }
+  0%, 100% { box-shadow: 0 2px 8px rgba(255, 120, 60, 0.12); }
+  50% { box-shadow: 0 4px 16px rgba(255, 120, 60, 0.32); }
 }
 
-.wym_coupon_text strong {
-  font-size: 16px;
-  color: #b3261e;
-}
-
+.wym_coupon_text { flex: 1; min-width: 0; }
+.wym_coupon_text strong { font-size: 16px; color: #b3261e; font-weight: 700; }
 .wym_coupon_text em {
   font-style: normal;
+  font-size: 12px;
   margin-left: 6px;
   color: #ff6a2b;
+  background: rgba(255, 255, 255, 0.7);
+  padding: 1px 6px;
+  border-radius: 8px;
+  font-weight: 500;
 }
-
-.wym_coupon_text p {
-  font-size: 11px;
-  color: #a26a4a;
-  margin-top: 4px;
-}
+.wym_coupon_text p { font-size: 11px; color: #a26a4a; margin-top: 4px; }
 
 .wym_coupon_btn {
+  position: relative;
+  z-index: 2;
   background: linear-gradient(90deg, #ff5f2e, #ff3d7f);
   color: #fff;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
   padding: 8px 14px;
   border-radius: 16px;
+  white-space: nowrap;
 }
 
-/* 包裹区块 */
+/* 金币装饰：压在按钮后面，只露出边角 */
+.wym_coupon_coin {
+  position: absolute;
+  right: -18px;
+  top: -26px;
+  width: 64px;
+  height: 64px;
+  opacity: 0.9;
+  z-index: 0;
+}
+
+/* ====== 包裹区域 ====== */
 .wym_pkg_section { padding: 0 12px; }
 
+/* Tab */
 .wym_pkg_tabs {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 12px 2px 8px;
+  gap: 10px;
+  padding: 4px 2px 8px;
 }
 
 .wym_pkg_tab {
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 700;
-  color: #333;
-  padding: 2px 0;
+  color: #222;
+  padding: 4px 0;
   border-bottom: 3px solid transparent;
+  background: none;
 }
 
 .wym_pkg_tab.wym_active {
@@ -125,113 +193,247 @@
   border-bottom-color: #1b5fd9;
 }
 
-.wym_pkg_tab b { font-size: 13px; margin-left: 2px; }
+.wym_pkg_tab b { font-size: 14px; margin-left: 3px; }
+.wym_pkg_tab .wym_tab_dot { font-size: 14px; margin-left: -2px; }
 
 .wym_quick_add {
   margin-left: auto;
   font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(90deg, #ff5f2e, #ff3d7f);
+  padding: 5px 10px;
+  border-radius: 14px;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  transition: transform 0.2s;
+}
+.wym_quick_add:active { transform: scale(0.95); }
+
+.wym_pkg_settings {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wym_pkg_settings svg { width: 20px; height: 20px; }
+
+/* 分组卡片容器 */
+.wym_group {
+  background: #fff;
+  border-radius: 14px;
+  margin-bottom: 10px;
+  padding: 2px 14px 12px;
+  box-shadow: 0 1px 3px rgba(30, 60, 120, 0.04);
+}
+
+/* 分组标题栏 */
+.wym_group_title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 10px 0 4px;
+}
+
+.wym_group_title b { font-size: 14px; color: #222; font-weight: 700; }
+
+.wym_group_circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background: #1b5fd9;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+.wym_group_circle.wym_circle_orange { background: #ff7a1f; }
+
+.wym_group_count { font-size: 13px; color: #666; font-weight: 500; }
+
+.wym_group_arrow { width: 16px; height: 16px; margin-left: 4px; }
+
+.wym_redeem_btn {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  background: #fff3e8;
+  color: #ff5f2e;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 12px;
+  border: none;
+  transition: transform 0.2s;
+}
+.wym_redeem_btn:active { transform: scale(0.95); }
+.wym_redeem_btn svg { width: 16px; height: 16px; }
+
+/* 全部包裹的右侧链接 */
+.wym_group_more {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 2px;
   color: #1b5fd9;
+  font-size: 14px;
+  font-weight: 500;
+}
+.wym_group_more svg { width: 14px; height: 14px; }
+
+/* ====== 包裹条目 ====== */
+.wym_pkg_card {
+  display: flex;
+  gap: 12px;
+  padding: 10px 0 6px;
+  border-top: 1px solid #f2f4f8;
+  align-items: flex-start;
+}
+
+.wym_pkg_left { flex-shrink: 0; }
+
+.wym_pkg_avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  overflow: hidden;
+}
+.wym_pkg_avatar svg { width: 44px; height: 44px; }
+
+.wym_pkg_logo_zto {
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.wym_pkg_logo_zto svg { width: 50px; height: 50px; display: block; }
+
+.wym_pkg_body { flex: 1; min-width: 0; }
+
+.wym_pkg_body h4 {
+  font-size: 15px;
+  color: #222;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wym_pkg_time { font-size: 12px; color: #999; font-weight: 400; }
+
+.wym_pkg_body p {
+  font-size: 12px;
+  color: #888;
+  margin-top: 4px;
+  line-height: 1.5;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wym_pkg_detail svg {
+  width: 14px;
+  height: 14px;
+  vertical-align: middle;
+  margin-left: 4px;
+}
+
+.wym_pkg_auth {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px !important;
+  color: #1b5fd9 !important;
+  font-size: 11px !important;
+}
+.wym_pkg_auth svg { width: 14px; height: 14px; margin: 0; }
+
+.wym_pkg_ship { color: #555 !important; font-size: 13px !important; margin-top: 2px !important; }
+
+.wym_pkg_right { flex-shrink: 0; align-self: center; }
+
+.wym_pkg_btn {
   background: #eaf2ff;
+  color: #1b5fd9;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 14px;
+  transition: transform 0.2s;
+}
+.wym_pkg_btn:active { transform: scale(0.95); }
+
+/* "还有3件近日签收包裹" 展开行 */
+.wym_pkg_expand {
+  border-top: 1px solid #f2f4f8;
+  padding: 10px 0 2px;
+  text-align: center;
+  font-size: 12px;
+  color: #888;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.wym_pkg_expand b { color: #1b5fd9; font-weight: 700; }
+.wym_pkg_expand svg { width: 12px; height: 12px; }
+
+/* 分组圆标（灰色版，全部包裹/寄退用） */
+.wym_group_circle.wym_circle_gray { background: #8aa0bf; }
+.wym_group_circle svg { width: 12px; height: 12px; }
+
+/* ====== 包裹条目 ====== */
+.wym_pkg_card {
+  display: flex;
+  gap: 12px;
+  padding: 10px 0 6px;
+  border-top: 1px solid #f2f4f8;
+  align-items: flex-start;
+}
+.wym_pkg_card:active { background: #f7f9fd; }
+
+/* 快递公司 logo 块 */
+.wym_pkg_logo_zto {
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+}
+.wym_logo_cn { color: #fff; font-size: 14px; font-weight: 900; letter-spacing: 1px; }
+.wym_logo_en { color: rgba(255, 255, 255, 0.85); font-size: 7px; transform: scale(0.8); white-space: nowrap; }
+
+/* 状态胶囊 */
+.wym_pkg_status {
+  align-self: center;
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 600;
   padding: 4px 10px;
   border-radius: 12px;
 }
 
-/* 分组卡片 */
-.wym_group {
-  background: #fff;
-  border-radius: 12px;
-  margin-bottom: 10px;
-  padding: 6px 12px;
-}
-
-.wym_group_title {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 14px;
-  font-weight: 700;
-  padding: 10px 0 6px;
-}
-
-.wym_group_title .wym_dot {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: #1b5fd9;
-  color: #fff;
-  font-size: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.wym_group_title .wym_more {
-  margin-left: auto;
-  color: #1b5fd9;
-  font-size: 13px;
-  font-weight: 500;
-}
-
-/* 包裹条目 */
-.wym_pkg_item {
-  display: flex;
-  gap: 10px;
-  padding: 10px 0;
-  border-top: 1px solid #f2f4f8;
-  transition: background 0.3s ease;
-}
-
-.wym_pkg_item:active { background: #f7f9fd; }
-
-.wym_pkg_logo {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.wym_pkg_info { flex: 1; min-width: 0; }
-
-.wym_pkg_info h4 {
-  font-size: 14px;
-  color: #222;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.wym_pkg_info h4 .wym_time { font-size: 12px; color: #888; font-weight: 400; margin-left: 6px; }
-
-.wym_pkg_info p {
-  font-size: 12px;
-  color: #888;
-  margin-top: 4px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.wym_pkg_status {
-  align-self: center;
-  font-size: 12px;
-  padding: 3px 8px;
-  border-radius: 10px;
-  flex-shrink: 0;
-}
-
-/* 展开更多 */
-.wym_group_expand {
-  width: 100%;
+/* 分组空状态 */
+.wym_group_empty {
+  padding: 18px 0 10px;
   text-align: center;
-  color: #1b5fd9;
+  color: #999;
   font-size: 13px;
-  padding: 8px 0;
 }
 
 /* 页脚 */
@@ -243,6 +445,76 @@
   line-height: 1.8;
 }
 
+/* ====== 更多 → AI 智能工具 弹层 ====== */
+.wym_more_mask {
+  position: fixed;
+  inset: 0;
+  max-width: 414px;
+  margin: 0 auto;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 200;
+  display: none;
+  align-items: flex-end;
+}
+.wym_more_mask.wym_show { display: flex; }
+
+.wym_more_sheet {
+  width: 100%;
+  background: #fff;
+  border-radius: 20px 20px 0 0;
+  padding: 14px 18px 26px;
+  animation: wym_sheet_up 0.3s ease;
+}
+@keyframes wym_sheet_up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.wym_more_handle {
+  width: 40px; height: 4px;
+  background: #ddd;
+  border-radius: 2px;
+  margin: 0 auto 14px;
+}
+
+.wym_more_sheet h3 {
+  font-size: 16px;
+  font-weight: 800;
+  color: #222;
+  margin-bottom: 14px;
+}
+
+.wym_more_grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  row-gap: 10px;
+}
+
+.wym_more_item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #333;
+  transition: transform 0.2s;
+}
+.wym_more_item:active { transform: scale(0.9); }
+.wym_more_item svg { width: 44px; height: 44px; }
+
+.wym_more_llmlog {
+  display: block;
+  margin: 14px auto 0;
+  width: max-content;
+  font-size: 13px;
+  color: #1b5fd9;
+  background: #eaf2ff;
+  border-radius: 16px;
+  padding: 7px 18px;
+  font-weight: 600;
+}
+
+/* 全部页面入口（AGENTS.md 约定） */
 .wym_pages_entry { text-align: left; padding: 0 16px; }
 .wym_pages_entry summary { color: #8fa6c9; cursor: pointer; }
 .wym_pages_links a {

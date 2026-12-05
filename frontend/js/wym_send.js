@@ -1,63 +1,30 @@
 /**
  * 姓名：吴一鸣 | 学号：24002120305
- * 时间：2026-12-04 | 大模型：GLM-5.3-Flash
- * 说明：寄件券页逻辑 —— 轮播图（JS 效果）、寄件下单（表单校验 + 接口调用）
+ * 时间：2026-12-04 | 大模型：当前模型
+ * 说明：寄件券页逻辑 —— 寄件方式宫格渲染、寄件下单弹层（表单校验 + 接口调用）
  */
 (function () {
-  // ============ 轮播图：自动播放 + 指示点点击 ============
-  const wym_track = document.getElementById('wym_banner_track');
-  const wym_dots_box = document.getElementById('wym_banner_dots');
-  const WYM_SLIDE_NUM = wym_track.children.length;
-  let wym_cur = 0;
-  let wym_timer = null;
-
-  wym_dots_box.innerHTML = Array.from({ length: WYM_SLIDE_NUM }, function (_, i) {
-    return '<i class="wym_banner_dot' + (i === 0 ? ' wym_dot_active' : '') + '" data-i="' + i + '"></i>';
-  }).join('');
-
-  function wym_go(i) {
-    wym_cur = (i + WYM_SLIDE_NUM) % WYM_SLIDE_NUM;
-    wym_track.style.transform = 'translateX(-' + wym_cur * 100 + '%)';
-    wym_dots_box.querySelectorAll('.wym_banner_dot').forEach(function (d, j) {
-      d.classList.toggle('wym_dot_active', j === wym_cur);
-    });
-  }
-
-  function wym_auto() {
-    wym_timer = setInterval(function () { wym_go(wym_cur + 1); }, 3000);
-  }
-
-  wym_dots_box.addEventListener('click', function (e) {
-    if (e.target.dataset.i !== undefined) {
-      clearInterval(wym_timer);
-      wym_go(parseInt(e.target.dataset.i));
-      wym_auto();
-    }
-  });
-
-  wym_auto();
-
-  // ============ 寄件方式宫格（内联 SVG 图标） ============
+  // ============ 寄件方式宫格 ============
   const WYM_GRID = [
-    ['特惠寄', '#ff8f1f', 'M5 6h14v12H5z M8 6V4h8v2'],
-    ['到站寄', '#3ec3ff', 'M4 10h16v9H4z M8 10V7h8v3 M4 14h16'],
-    ['寄大件', '#1b5fd9', 'M5 5h14v14H5z M5 12h14 M12 5v14'],
-    ['到柜寄', '#2eaf6c', 'M5 6h14v12H5z M9 6v12 M15 6v12'],
-    ['发货', '#ff5f8f', 'M4 8h10v9H4z M14 10h4l2 3v4h-6'],
+    ['特惠寄', '#ff8f1f', 'M6 6h12v10H6z M9 6V4h6v2z'],
+    ['到站寄', '#3ec3ff', 'M4 10h16v9H4z M4 13h16 M7 10V7h10v3'],
+    ['寄大件', '#1b5fd9', 'M4 4h16v16H4z M4 10h16 M10 4v16'],
+    ['到柜寄', '#2eaf6c', 'M4 6h16v12H4z M8 6v12 M12 6v12'],
+    ['发货', '#ff5f8f', 'M4 8h10v9H4z M14 10h4l2 3v4h-6z'],
     ['网购退货', '#7f52ff', 'M18 7H7l3-3 M6 17h11l-3 3 M6 7v10'],
-    ['港澳台寄件', '#3dbd7f', 'M12 3a9 9 0 100 18 9 9 0 000-18z M3 12h18 M12 3c3 3 3 15 0 18'],
+    ['港澳台件', '#3dbd7f', 'M12 3a9 9 0 100 18 9 9 0 000-18z M3 12h18 M12 3c3 3 3 15 0 18'],
     ['国际寄件', '#1b6ee9', 'M12 3a9 9 0 100 18 9 9 0 000-18z M3 12h18 M12 3c-3 3-3 15 0 18'],
-    ['拼单寄', '#ff4d6a', 'M4 7h7v7H4z M13 10h7v7h-7z'],
-    ['学生寄', '#ffd23e', 'M12 4l10 5-10 5L2 9z M6 12v4c0 2 12 2 12 0v-4'],
-    ['尊享寄', '#ffb02e', 'M5 17h14 M7 17V8h10v9 M12 8V5'],
-    ['包裹帮取', '#2eaf6c', 'M4 10l8-5 8 5v9l-8 5-8-5z M4 10l8 5 8-5 M12 15v9']
+    ['拼单寄', '#ff4d6a', 'M4 6h7v7H4z M13 10h7v7h-7z'],
+    ['学生寄', '#ffd23e', 'M12 4l10 5-10 5L2 9z'],
+    ['尊享寄', '#ffb02e', 'M6 17h12 M7 17V7h10v10 M12 7V4'],
+    ['包裹帮取', '#2eaf6c', 'M4 10l8-5 8 5v9l-8 5-8-5z M12 15v9']
   ];
 
   document.getElementById('wym_send_grid').innerHTML = WYM_GRID.map(function (g, i) {
     const wym_is_order = ['特惠寄', '到站寄', '寄大件', '到柜寄'].includes(g[0]);
     return '<a class="wym_grid_item" data-type="' + (wym_is_order ? g[0] : '') + '">' +
-      '<span class="wym_gicon"><svg viewBox="0 0 24 24"><path d="' + g[2] +
-      '" fill="none" stroke="' + g[1] + '" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg></span>' +
+      '<span class="wym_grid_icon"><svg viewBox="0 0 24 24"><path d="' + g[2] +
+      '" fill="none" stroke="' + g[1] + '" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg></span>' +
       '<span>' + g[0] + '</span></a>';
   }).join('');
 
@@ -97,7 +64,7 @@
   }
   document.getElementById('wym_weight').addEventListener('input', wym_update_fee);
 
-  // 提交订单（表单校验 JS 效果 + 接口调用，未登录自动跳登录页）
+  // 提交订单（JS 表单校验 + 接口调用，未登录自动跳登录页）
   document.getElementById('wym_order_submit').addEventListener('click', async function () {
     const wym_from = document.getElementById('wym_from_addr').value.trim();
     const wym_to = document.getElementById('wym_to_addr').value.trim();

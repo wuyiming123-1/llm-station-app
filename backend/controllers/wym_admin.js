@@ -29,13 +29,32 @@ async function wym_stats(req, res) {
     const [wym_order_type] = await wym_query(
       'SELECT type, COUNT(*) AS num FROM wym_orders GROUP BY type'
     );
+    // 仪表盘四宫格：今日入库 / 今日出库 / 待取件 / 累计包裹
+    const [wym_today_in] = await wym_query(
+      'SELECT COUNT(*) AS num FROM wym_packages WHERE created_at >= CURDATE()'
+    );
+    const [wym_today_out] = await wym_query(
+      "SELECT COUNT(*) AS num FROM wym_packages WHERE status = 'signed' AND signed_at >= CURDATE()"
+    );
+    const [wym_pending] = await wym_query(
+      "SELECT COUNT(*) AS num FROM wym_packages WHERE status = 'pending'"
+    );
+    const [wym_pkg_total] = await wym_query('SELECT COUNT(*) AS num FROM wym_packages');
+    const [wym_recent_pending] = await wym_query(
+      "SELECT id, tracking_no, company, phone_tail, status, station FROM wym_packages WHERE status = 'pending' ORDER BY created_at DESC LIMIT 3"
+    );
     wym_ok(res, 'ok', {
       pkg_status: wym_pkg_status,
       daily_packages: wym_daily,
       user_num: wym_user_num[0].num,
       order_num: wym_order_num[0].num,
       revenue: Number(wym_revenue[0].total),
-      order_type: wym_order_type
+      order_type: wym_order_type,
+      today_in: wym_today_in[0].num,
+      today_out: wym_today_out[0].num,
+      pending_num: wym_pending[0].num,
+      pkg_total: wym_pkg_total[0].num,
+      recent_pending: wym_recent_pending
     });
   } catch (wym_err) {
     console.error('wym: 统计查询失败 =', wym_err.message);

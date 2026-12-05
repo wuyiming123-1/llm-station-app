@@ -10,6 +10,12 @@
  * 未配置 LLM_API_KEY 时自动降级为本地规则引擎，保证功能可运行可演示。
  */
 const { wym_query } = require('../models/wym_db');
+const { wym_llm_log, wym_logs_list } = require('../wym_llm_logs');
+
+// LLM 调用日志查询：GET /api/ai/logs?tag=all|chat|rag|analyze|address&limit=60（需登录）
+function wym_logs(req, res) {
+  wym_ok(res, 'ok', wym_logs_list(req.query.tag, req.query.limit));
+}
 
 function wym_ok(res, msg, data) { res.json({ code: 0, msg, data }); }
 function wym_fail(res, code, msg) { res.json({ code, msg, data: null }); }
@@ -128,13 +134,16 @@ async function wym_chat(req, res) {
     }
     wym_recent.forEach(m => wym_messages.push({ role: m.role, content: m.content }));
 
-    // 5. 调用大模型（失败降级为本地规则回复）
+    // 5. 调用大模型（失败降级为本地规则回复），全程记录 LLM 调用日志
     let wym_reply;
     try {
+      wym_llm_log('chat', 'request', { mode: 'llm', sessionId: wym_sid, messages: wym_messages });
       wym_reply = await wym_llm_chat(wym_messages);
+      wym_llm_log('chat', 'response', { mode: 'llm', sessionId: wym_sid, reply: wym_reply.slice(0, 300) });
     } catch (wym_err) {
       console.error('wym: LLM 调用失败，降级为本地回复 =', wym_err.message);
       wym_reply = wym_local_reply(content.trim());
+      wym_llm_log('chat', 'response', { mode: 'fallback', sessionId: wym_sid, error: wym_err.message, reply: wym_reply.slice(0, 300) });
     }
 
     await wym_query('INSERT INTO wym_ai_messages (session_id, role, content) VALUES (?, ?, ?)', [wym_sid, 'assistant', wym_reply]);
@@ -273,15 +282,18 @@ async function wym_kb_query(req, res) {
       });
     }
     const wym_context = wym_top.map((c, i) => `[片段${i + 1}]（来源：${c.doc}）${c.text}`).join('\n');
+    wym_llm_log('rag', 'request', { question: question.trim(), docs: wym_docs.length, hits: wym_top.map(c => c.doc) });
     let wym_answer;
     try {
       wym_answer = await wym_llm_chat([
         { role: 'system', content: '你是邻里驿站知识库问答助手。请只依据给出的知识库片段回答问题，答案末尾用（来源：xx.txt）标注引用的文档名。若片段不足以回答，请回答"知识库中暂无相关内容"。' },
         { role: 'user', content: '知识库片段：\n' + wym_context + '\n\n问题：' + question.trim() }
       ]);
+      wym_llm_log('rag', 'response', { mode: 'llm', answer: wym_answer.slice(0, 300) });
     } catch (wym_err) {
       // 降级：直接拼接检索到的片段作答
       wym_answer = '根据知识库：' + wym_top.map(c => c.text).join('；') + '（来源：' + wym_top[0].doc + '）';
+      wym_llm_log('rag', 'response', { mode: 'fallback', error: wym_err.message, answer: wym_answer.slice(0, 300) });
     }
     wym_ok(res, 'ok', {
       answer: wym_answer,
@@ -303,13 +315,16 @@ async function wym_analyze(req, res) {
         { role: 'user', content: text.trim() }
       ]);
       wym_parsed = wym_parse_json(wym_raw);
+      wym_llm_log('analyze', 'response', { mode: 'llm', raw: wym_raw.slice(0, 300) });
     } catch (wym_err) {
       console.error('wym: 情感分析 LLM 调用失败，降级 =', wym_err.message);
+      wym_llm_log('analyze', 'response', { mode: 'fallback', error: wym_err.message });
     }
     // 结构校验失败 → 重试一次 → 仍失败用本地兜底
     if (!wym_valid_analysis(wym_parsed)) {
       wym_parsed = wym_local_analysis(text.trim());
     }
+    wym_llm_log('analyze', 'request', { text: text.trim().slice(0, 200), result: wym_parsed });
     wym_ok(res, 'ok', wym_parsed);
   } catch (wym_err) { console.error('wym: 情感分析失败 =', wym_err.message); wym_fail(res, 500, '服务器错误'); }
 }
@@ -365,12 +380,15 @@ async function wym_address(req, res) {
         { role: 'user', content: text.trim() }
       ]);
       wym_parsed = wym_parse_json(wym_raw);
+      wym_llm_log('address', 'response', { mode: 'llm', raw: wym_raw.slice(0, 300) });
     } catch (wym_err) {
       console.error('wym: 地址解析 LLM 调用失败，降级 =', wym_err.message);
+      wym_llm_log('address', 'response', { mode: 'fallback', error: wym_err.message });
     }
     if (!wym_parsed || typeof wym_parsed.province !== 'string') {
       wym_parsed = wym_local_address(text.trim());
     }
+    wym_llm_log('address', 'request', { text: text.trim().slice(0, 200), result: wym_parsed });
     wym_ok(res, 'ok', wym_parsed);
   } catch (wym_err) { console.error('wym: 地址解析失败 =', wym_err.message); wym_fail(res, 500, '服务器错误'); }
 }
@@ -397,5 +415,5 @@ function wym_local_address(text) {
 module.exports = {
   wym_chat, wym_sessions, wym_session_messages, wym_session_delete,
   wym_kb_upload, wym_kb_list, wym_kb_delete, wym_kb_query,
-  wym_analyze, wym_address
+  wym_analyze, wym_address, wym_logs
 };

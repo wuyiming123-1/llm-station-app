@@ -113,7 +113,11 @@ INSERT INTO wym_packages (user_id, tracking_no, company, status, status_desc, ph
 (7, 'YT9988776655443', '圆通速递', 'pending', '已到站，请凭取件码 2-1-0836 到驿站取件', '8890', '邻里驿站', NULL, '2026-12-03 12:00:00'),
 (8, 'ST1122334455667', '申通快递', 'signed', '已签收 | 从邻里驿站取出', '1234', '邻里驿站', '2026-11-29 17:30:00', '2026-11-28 11:25:00'),
 (1, 'YD4455667788990', '韵达快递', 'signed', '已签收 | 手机尾号5326的包裹', '5326', '邻里驿站', '2026-11-27 15:40:00', '2026-11-26 09:50:00'),
-(2, 'SF5566778899001', '顺丰速运', 'transporting', '快件从深圳发出，预计 12-05 送达', '3358', '邻里驿站', NULL, '2026-12-03 18:30:00');
+(2, 'SF5566778899001', '顺丰速运', 'transporting', '快件从深圳发出，预计 12-05 送达', '3358', '邻里驿站', NULL, '2026-12-03 18:30:00'),
+(1, 'ZT9911887766552', '中通快递', 'signed', '已签收 | 从邻里驿站取出', '5326', '邻里驿站', '2026-12-05 10:20:00', '2026-12-04 09:10:00'),
+(3, 'SF2200331144556', '顺丰速运', 'transporting', '快件已到达大连航空部，正在分拣', '3361', '邻里驿站', NULL, '2026-12-05 08:05:00'),
+(4, 'JD5500116677889', '京东物流', 'transporting', '您的包裹预计今日 18:00 前送达邻里驿站', '6650', '邻里驿站', NULL, '2026-12-05 10:40:00'),
+(2, 'YD8877661122334', '韵达快递', 'pending', '已到站，请凭取件码 1-4-2277 到驿站取件', '9012', '邻里驿站', NULL, '2026-12-05 09:15:00');
 
 INSERT INTO wym_orders (user_id, order_no, type, from_addr, to_addr, weight, price, status, created_at) VALUES
 (1, 'WY20261201001', '特惠寄', '辽宁省大连市甘井子区大连东软信息学院', '河南省郑州市金水区文化路 66 号', 1.5, 8.50, 'transporting', '2026-12-01 10:05:00'),
@@ -166,30 +170,59 @@ INSERT INTO wym_kb_docs (user_id, filename, content, created_at) VALUES
 (6, '同城闪送说明.txt', '同城闪送：大连市内当日达，10kg 内 12 元起，1 小时内揽收，全程可实时查看骑手位置。', '2026-12-03 12:00:00');
 `;
 
-async function wym_main() {
-  const wym_conn = await mysql.createConnection({
+// 建立数据库连接（统一带 allowPublicKeyRetrieval，兼容 MySQL 8 认证）
+function wym_make_conn(with_db) {
+  return mysql.createConnection({
     host: process.env.DB_HOST || 'localhost',
     user: process.env.DB_USER || 'root',
     password: process.env.DB_PASSWORD || '',
-    multipleStatements: true
+    database: with_db ? WYM_DB_NAME : undefined,
+    multipleStatements: true,
+    allowPublicKeyRetrieval: true
   });
+}
+
+async function wym_main() {
+  const wym_conn = await wym_make_conn(false);
 
   await wym_conn.query(wym_create_sql);
 
-  // 每张表为空时才插入测试数据，保证脚本可重复执行
+  // tracking_no 唯一索引（已存在则忽略，供包裹自动补货去重用）
+  try {
+    await wym_conn.query(
+      `ALTER TABLE ${WYM_DB_NAME}.wym_packages ADD UNIQUE KEY wym_uk_tracking (tracking_no)`
+    );
+    console.log('wym: 已添加 tracking_no 唯一索引');
+  } catch (wym_err) {
+    if (!/Duplicate key name/.test(wym_err.message)) {
+      console.log('wym: tracking_no 索引 =', wym_err.message);
+    }
+  }
+
+  // 每张表为空时才插入测试数据，保证脚本可重复执行；
+  // 包裹表特殊：按 tracking_no 唯一索引自动补货（缺哪些单号补哪些，保证驿站一直有包裹）
   const wym_tables = ['wym_users', 'wym_packages', 'wym_orders', 'wym_messages',
     'wym_ai_sessions', 'wym_ai_messages', 'wym_kb_docs'];
   for (const wym_t of wym_tables) {
     const [wym_rows] = await wym_conn.query(`SELECT COUNT(*) AS c FROM ${WYM_DB_NAME}.${wym_t}`);
+
+    // 包裹表：始终补货（INSERT IGNORE + tracking_no 唯一索引去重）
+    if (wym_t === 'wym_packages') {
+      const wym_conn2 = await wym_make_conn(true);
+      const [wym_before] = await wym_conn2.query('SELECT COUNT(*) AS c FROM wym_packages');
+      const wym_pkg_stmts = wym_test_data.split(';').map(s => s.trim())
+        .filter(s => s.toUpperCase().startsWith('INSERT INTO WYM_PACKAGES'))
+        .map(s => s.replace(/^INSERT INTO wym_packages/i, 'INSERT IGNORE INTO wym_packages'));
+      await wym_conn2.query(wym_pkg_stmts.join(';\n'));
+      const [wym_after] = await wym_conn2.query('SELECT COUNT(*) AS c FROM wym_packages');
+      await wym_conn2.end();
+      console.log(`wym: 包裹补货完成 ${wym_before[0].c} → ${wym_after[0].c} 条`);
+      continue;
+    }
+
     if (wym_rows[0].c === 0) {
       const wym_stmts = wym_test_data.split(';').map(s => s.trim()).filter(s => s.toUpperCase().startsWith('INSERT'));
-      const wym_conn2 = await mysql.createConnection({
-        host: process.env.DB_HOST || 'localhost',
-        user: process.env.DB_USER || 'root',
-        password: process.env.DB_PASSWORD || '',
-        database: WYM_DB_NAME,
-        multipleStatements: true
-      });
+      const wym_conn2 = await wym_make_conn(true);
       await wym_conn2.query(wym_stmts.join(';\n'));
       await wym_conn2.end();
       console.log(`wym: 表 ${wym_t} 已插入测试数据`);

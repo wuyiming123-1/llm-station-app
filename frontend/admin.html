@@ -2,14 +2,14 @@
 <!--
   姓名：吴一鸣 | 学号：24002120305
   时间：2026-12-04 | 大模型：GLM-5.3-Flash
-  说明：后台管理页 —— token 鉴权拦截；仪表盘（canvas 图表，数据来自 /api/admin/stats）；
-        包裹/用户/订单三实体的列表、搜索、分页、新增、编辑、删除
+  说明：驿站后台管理（手机端版式）—— 欢迎横幅 + 四宫格统计 + AI 智能工具入口 +
+        LLM调用日志（终端取证）+ canvas 图表 + 三实体增删改查 + 最近待取件列表
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>邻里驿站 - 后台管理</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>邻里驿站 - 驿站后台管理</title>
   <link rel="stylesheet" href="css/wym_iconfont.css">
   <link rel="stylesheet" href="css/wuyiming.css">
   <link rel="stylesheet" href="css/wym_admin.css">
@@ -18,12 +18,42 @@
 <div class="wym_page wym_admin_page">
   <header class="wym_admin_header">
     <a class="wym_navbar_back" href="index.html">‹</a>
-    <h1>后台管理</h1>
+    <h1>驿站后台管理</h1>
     <button class="wym_admin_logout" id="wym_admin_logout">退出</button>
   </header>
 
-  <!-- 顶部统计卡 -->
-  <section class="wym_stat_row" id="wym_stat_row"></section>
+  <!-- 欢迎横幅 -->
+  <section class="wym_admin_welcome">
+    <b>欢迎回到邻里驿站管理后台</b>
+    <p id="wym_admin_date">今天是 2026年12月4日</p>
+  </section>
+
+  <!-- 四宫格统计（真实数据） -->
+  <section class="wym_stat_grid" id="wym_stat_grid"></section>
+
+  <!-- AI 智能工具 -->
+  <section class="wym_aitools_card">
+    <h3>AI 智能工具</h3>
+    <div class="wym_aitools_grid">
+      <a class="wym_aitool" href="ai_chat.html">
+        <svg viewBox="0 0 40 40"><rect x="6" y="8" width="28" height="22" rx="6" fill="#5b8def"/><circle cx="15" cy="18" r="3" fill="#fff"/><circle cx="25" cy="18" r="3" fill="#fff"/><path d="M14 25h12" stroke="#fff" stroke-width="2" stroke-linecap="round"/><rect x="16" y="3" width="8" height="5" rx="2" fill="#ffd23e"/></svg>
+        <span>AI客服</span>
+      </a>
+      <a class="wym_aitool" href="ai_kb.html">
+        <svg viewBox="0 0 40 40"><rect x="5" y="9" width="12" height="24" rx="2" fill="#2eaf6c"/><rect x="14" y="6" width="12" height="27" rx="2" fill="#3ec3ff"/><rect x="23" y="10" width="12" height="23" rx="2" fill="#ffd23e"/><path d="M17 13h6M17 18h6M26 16h6M26 21h6" stroke="#fff" stroke-width="1.5"/></svg>
+        <span>知识库</span>
+      </a>
+      <a class="wym_aitool" href="ai_review.html">
+        <svg viewBox="0 0 40 40"><rect x="6" y="8" width="28" height="26" rx="4" fill="#8f6fef"/><rect x="11" y="14" width="18" height="3" rx="1.5" fill="#fff"/><rect x="11" y="20" width="18" height="3" rx="1.5" fill="#fff" opacity=".8"/><rect x="11" y="26" width="12" height="3" rx="1.5" fill="#fff" opacity=".6"/></svg>
+        <span>评论分析</span>
+      </a>
+      <a class="wym_aitool" href="ai_address.html">
+        <svg viewBox="0 0 40 40"><path d="M6 14l14-7 14 7v14l-14 7-14-7z" fill="#e8a25a"/><path d="M6 14l14 7 14-7M20 21v14" stroke="#fff" stroke-width="1.8" fill="none"/><path d="M13 10.5l14 7" stroke="#fff" stroke-width="1.5"/></svg>
+        <span>AI寄件</span>
+      </a>
+    </div>
+    <a class="wym_llmlog_link" href="llm_logs.html">LLM调用日志（终端取证）</a>
+  </section>
 
   <!-- 图表（canvas 手绘，数据来自统计接口） -->
   <section class="wym_chart_card">
@@ -35,7 +65,15 @@
     <canvas id="wym_chart_pie" width="330" height="180"></canvas>
   </section>
 
-  <!-- 实体管理选项卡 -->
+  <!-- 最近待取件（取件码 / 快递公司 / 状态） -->
+  <section class="wym_recent_card">
+    <table class="wym_recent_table">
+      <thead><tr><th>取件码</th><th>快递公司</th><th>状态</th></tr></thead>
+      <tbody id="wym_recent_body"></tbody>
+    </table>
+  </section>
+
+  <!-- 实体管理选项卡（三实体 CRUD） -->
   <nav class="wym_entity_tabs" id="wym_entity_tabs">
     <button class="wym_entity_tab wym_active" data-entity="packages">📦 包裹</button>
     <button class="wym_entity_tab" data-entity="users">👤 用户</button>
@@ -48,7 +86,7 @@
       <button id="wym_entity_search_btn">搜索</button>
       <button id="wym_entity_add">＋ 新增</button>
     </div>
-    <div id="wym_entity_table"></div>
+    <div class="wym_table_scroll" id="wym_entity_table"></div>
     <div class="wym_pager" id="wym_pager"></div>
   </section>
 </div>

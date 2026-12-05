@@ -115,6 +115,8 @@
   left: 0;
   right: 0;
   bottom: 0;
+  max-width: 414px;      /* 与手机框同宽，桌面端居中 */
+  margin: 0 auto;
   display: flex;
   gap: 10px;
   padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
@@ -151,6 +153,8 @@
 .wym_session_drawer {
   position: fixed;
   inset: 0;
+  max-width: 414px;      /* 遮罩只覆盖手机框区域 */
+  margin: 0 auto;
   background: rgba(0, 0, 0, 0.4);
   z-index: 150;
   display: none;

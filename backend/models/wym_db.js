@@ -12,7 +12,9 @@ const wym_pool = mysql.createPool({
   database: process.env.DB_NAME || 'wym_db',
   waitForConnections: true,
   connectionLimit: 10,
-  charset: 'utf8mb4'
+  charset: 'utf8mb4',
+  // MySQL 8 caching_sha2_password 认证需要（本地课程作业环境）
+  allowPublicKeyRetrieval: true
 });
 
 // 统一查询方法
