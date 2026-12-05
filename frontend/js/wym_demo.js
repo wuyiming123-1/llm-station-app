@@ -175,10 +175,11 @@
     if (m_phone) res.phone = m_phone[0];
     const m_prov = t.match(/(北京市|天津市|上海市|重庆市|[^\s]{2,8}?省|[^\s]{2,6}?自治区)/);
     if (m_prov) res.province = m_prov[1].replace(/省|自治区/, '') || m_prov[1];
-    const rest = t.replace(m_phone || '', '');
+    let rest = t.replace(m_phone || '', '');
+    if (m_prov) rest = rest.slice((rest.indexOf(m_prov[1]) >= 0 ? rest.indexOf(m_prov[1]) : 0) + m_prov[1].length);
     const m_city = rest.match(/([\u4e00-\u9fa5]{2,8}?市)/);
     if (m_city) res.city = m_city[1];
-    const m_dist = rest.match(/([\u4e00-\u9fa5]{2,8}?(区|县|旗))/);
+    const m_dist = rest.replace(m_city ? m_city[1] : '', '').match(/([\u4e00-\u9fa5]{2,8}?(区|县|旗))/);
     if (m_dist) res.district = m_dist[1];
     const idx = rest.search(/[\u4e00-\u9fa5]*(路|街|巷|号|楼|栋|学院|大学|小区|大厦|广场|中心)/);
     if (idx >= 0) res.detail = rest.slice(idx).replace(/[，,。;；].*$/, '').trim();
