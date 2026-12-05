@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<!--
+  项目名称：邻里驿站移动端APP（模仿菜鸟裹裹）
+  学号：24002120305
+  姓名：吴一鸣
+  班级：电子商务24003班
+  技术栈：原生 HTML5 + CSS3 + JavaScript（无任何第三方框架/库）+ Node.js/Express 后端 + LLM API
+  页面数量：8个（登录、首页、发现、寄件、消息、我的、包裹详情、后台管理）+ 4个AI功能页（AI客服/知识库/评论分析/AI寄件）
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>邻里驿站 - 吴一鸣 24002120305</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; color: #222; background: #e8e8e8; }
+button { border: none; background: none; font-family: inherit; cursor: pointer; }
+input { border: none; outline: none; font-family: inherit; }
+svg { stroke-linecap: round; stroke-linejoin: round; }
+
+.wuyiming_phone { max-width: 420px; margin: 0 auto; min-height: 100vh; background: #f5f6f8; position: relative; box-shadow: 0 0 24px rgba(0,0,0,0.08); display: flex; flex-direction: column; }
+.wuyiming_content { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: 76px; }
+.wuyiming_page { display: none; }
+.wuyiming_page.wuyiming_active { display: block; }
+
+/* 登录页 */
+.wuyiming_login_page { position: fixed; inset: 0; z-index: 1000; background: linear-gradient(180deg, #1E88E5 0%, #42A5F5 50%, #E3F2FD 100%); display: flex; flex-direction: column; align-items: center; padding: 50px 32px 32px; max-width: 420px; margin: 0 auto; }
+.wuyiming_login_logo { width: 100px; height: 100px; background: #fff; border-radius: 24px; box-shadow: 0 8px 24px rgba(0,0,0,0.15); margin-top: 30px; overflow: hidden; }
+.wuyiming_login_logo img { width: 100%; height: 100%; object-fit: cover; }
+.wuyiming_login_appname { font-size: 28px; font-weight: 800; color: #fff; margin-top: 20px; letter-spacing: 2px; }
+.wuyiming_login_slogan { font-size: 14px; color: rgba(255,255,255,0.9); margin-top: 8px; }
+.wuyiming_login_form { width: 100%; background: #fff; border-radius: 16px; padding: 24px 20px; margin-top: 40px; box-shadow: 0 8px 30px rgba(0,0,0,0.1); }
+.wuyiming_login_title { font-size: 20px; font-weight: 700; margin-bottom: 20px; }
+.wuyiming_login_input { display: flex; align-items: center; border-bottom: 1px solid #eee; padding: 12px 0; margin-bottom: 8px; }
+.wuyiming_login_input .prefix { font-size: 15px; color: #666; padding-right: 10px; border-right: 1px solid #ddd; margin-right: 10px; }
+.wuyiming_login_input input { flex: 1; font-size: 15px; background: transparent; }
+.wuyiming_login_input .code_btn { font-size: 13px; color: #1E88E5; white-space: nowrap; font-weight: 500; }
+.wuyiming_login_submit { width: 100%; background: linear-gradient(90deg, #1E88E5, #42A5F5); color: #fff; font-size: 16px; font-weight: 600; padding: 14px; border-radius: 24px; margin-top: 20px; box-shadow: 0 4px 12px rgba(30,136,229,0.3); }
+.wuyiming_login_agree { font-size: 11px; color: #999; text-align: center; margin-top: 16px; line-height: 1.5; }
+.wuyiming_login_agree a { color: #1E88E5; text-decoration: none; }
+
+/* 首页（1:1 复刻菜鸟首页） */
+.wuyiming_home_header { background: linear-gradient(180deg, #3D8AFF 0%, #1677FF 100%); padding: 14px 12px 0; color: #fff; }
+.wuyiming_search_row { display: flex; align-items: center; gap: 10px; padding: 2px 0 2px; }
+.wuyiming_search_box { flex: 1; background: #fff; border-radius: 21px; height: 40px; display: flex; align-items: center; padding: 0 12px; gap: 7px; overflow: hidden; }
+.wuyiming_search_box .ico_img { font-size: 16px; line-height: 1; }
+.wuyiming_search_box .ico_gift { font-size: 15px; line-height: 1; }
+.wuyiming_search_box input { flex: 1; font-size: 13px; background: transparent; color: #333; min-width: 0; }
+.wuyiming_search_box input::placeholder { color: #333; font-weight: 600; }
+.wuyiming_search_btn { background: #fff; color: #1677FF; font-size: 16px; font-weight: 700; padding: 0 18px; height: 40px; border-radius: 21px; border: 1px solid #E0E0E0; }
+.wuyiming_scan_btn svg { width: 26px; height: 26px; stroke: #fff; fill: none; stroke-width: 1.8; }
+.wuyiming_main_icons { display: flex; padding: 22px 4px 26px; }
+.wuyiming_main_icon { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 9px; cursor: pointer; }
+.wuyiming_main_icon svg { width: 36px; height: 36px; fill: none; stroke: #fff; stroke-width: 1.7; }
+.wuyiming_main_icon .mi_label { font-size: 14px; color: #fff; font-weight: 500; }
+
+.wuyiming_home_body { background: #F5F6F8; padding: 12px 0 16px; }
+.wuyiming_tool_card { background: #fff; border-radius: 16px; margin: 0 12px 12px; padding: 16px 4px 13px; display: flex; }
+.wuyiming_tool_item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 7px; cursor: pointer; position: relative; }
+.wuyiming_tool_item .tt_ico { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.wuyiming_tool_item .tt_ico svg { width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 1.8; }
+.wuyiming_tool_item .tt_label { font-size: 12px; color: #333; }
+.wuyiming_tool_item .tt_badge { position: absolute; top: -7px; right: 2px; background: #F42A3D; color: #fff; font-size: 9px; padding: 1.5px 6px; border-radius: 9px 9px 9px 2px; font-weight: 700; }
+
+.wuyiming_promo_card { margin: 0 12px 12px; border-radius: 14px; padding: 13px 14px; display: flex; align-items: center; background: linear-gradient(90deg, #FFF4E4 0%, #FFE7C4 100%); }
+.wuyiming_promo_left { flex: 1; min-width: 0; }
+.wuyiming_promo_title { font-size: 17px; font-weight: 800; color: #111; letter-spacing: 0.5px; }
+.wuyiming_promo_sub { font-size: 12px; color: #A06A2C; margin-top: 4px; }
+.wuyiming_promo_btn { display: inline-flex; align-items: center; background: #F42A3D; color: #fff; font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 14px; margin-top: 9px; }
+.wuyiming_promo_art { width: 62px; height: 60px; flex-shrink: 0; position: relative; margin-left: 8px; }
+.wuyiming_promo_art .env { position: absolute; right: 4px; top: 6px; width: 44px; height: 46px; background: linear-gradient(160deg, #FF5A4E, #E62E2E); border-radius: 8px; transform: rotate(8deg); box-shadow: 0 4px 10px rgba(230,46,46,0.3); }
+.wuyiming_promo_art .env::before { content: ''; position: absolute; left: 50%; top: 0; transform: translateX(-50%); border-left: 14px solid transparent; border-right: 14px solid transparent; border-top: 16px solid rgba(255,255,255,0.25); }
+.wuyiming_promo_art .coin { position: absolute; right: 18px; top: 16px; width: 18px; height: 18px; background: #FFD24D; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: #C24100; }
+
+.wuyiming_pkg_area { background: #fff; margin: 0 12px; border-radius: 16px; padding: 14px 12px 10px; }
+.wuyiming_pkg_tabs { display: flex; align-items: center; }
+.wuyiming_pkg_tab_main { font-size: 18px; font-weight: 800; color: #111; display: flex; align-items: center; gap: 3px; }
+.wuyiming_pkg_tab_main .caret { font-size: 10px; color: #666; font-weight: 400; }
+.wuyiming_pkg_tab_sub { font-size: 14px; color: #999; margin-left: 14px; font-weight: 600; }
+.wuyiming_pkg_tab_right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.wuyiming_quick_add { background: #F42A3D; color: #fff; font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 13px; display: flex; align-items: center; gap: 4px; }
+.wuyiming_quick_add::before { content: '+'; font-size: 13px; font-weight: 400; }
+.wuyiming_gear_btn svg { width: 17px; height: 17px; stroke: #999; fill: none; stroke-width: 1.8; }
+
+.wuyiming_group_head { display: flex; align-items: center; gap: 8px; padding: 18px 0 10px; }
+.wuyiming_group_head.wuyiming_divided { border-top: 1px solid #F2F3F5; }
+.wuyiming_group_icon { width: 18px; height: 18px; border-radius: 50%; background: #1677FF; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.wuyiming_group_icon svg { width: 11px; height: 11px; stroke: #fff; fill: none; stroke-width: 2.2; }
+.wuyiming_group_title { font-size: 15px; font-weight: 700; color: #111; }
+.wuyiming_group_extra { font-size: 11px; color: #F42A3D; background: #FFECEC; border-radius: 10px; padding: 2px 9px; font-weight: 600; }
+.wuyiming_group_chev { margin-left: auto; color: #bbb; font-size: 12px; }
+
+.wuyiming_track_card { display: flex; gap: 10px; padding: 2px 0 6px; cursor: pointer; }
+.wuyiming_track_left { width: 50px; flex-shrink: 0; text-align: center; }
+.wuyiming_track_thumb { width: 48px; height: 48px; border-radius: 10px; background: #EEF3FF; display: flex; align-items: center; justify-content: center; margin: 0 auto; }
+.wuyiming_track_thumb svg { width: 26px; height: 26px; stroke: #1677FF; fill: none; stroke-width: 1.8; }
+.wuyiming_track_tag { font-size: 9px; color: #999; background: #F2F3F5; border-radius: 6px; padding: 1.5px 6px; margin-top: 5px; display: inline-block; white-space: nowrap; }
+.wuyiming_track_info { flex: 1; min-width: 0; }
+.wuyiming_track_title { font-size: 15px; font-weight: 700; color: #111; display: flex; justify-content: space-between; align-items: center; }
+.wuyiming_track_dots { color: #bbb; font-weight: 400; letter-spacing: 2px; font-size: 14px; }
+.wuyiming_track_sub { font-size: 12px; color: #999; margin-top: 4px; }
+.wuyiming_track_line { font-size: 12px; color: #999; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wuyiming_track_act { background: #F7F8FA; border-radius: 8px; padding: 8px 10px; display: flex; align-items: center; font-size: 12px; color: #999; margin-top: 9px; }
+.wuyiming_track_act .x { margin-right: 6px; color: #ccc; }
+.wuyiming_track_act .go { margin-left: auto; color: #1677FF; font-weight: 600; }
+.wuyiming_zto_logo { width: 48px; height: 48px; border-radius: 10px; background: #2E6BFF; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; margin: 0 auto; }
+.wuyiming_zto_logo .z1 { font-size: 15px; font-weight: 800; font-style: italic; letter-spacing: 1px; line-height: 1; }
+.wuyiming_zto_logo .z2 { font-size: 8px; margin-top: 2px; line-height: 1; }
+.wuyiming_more_bar { text-align: center; font-size: 13px; color: #666; background: #F7F8FA; border-radius: 8px; padding: 10px 0; margin-top: 6px; cursor: pointer; }
+.wuyiming_allpkg_row { display: flex; align-items: center; justify-content: space-between; padding: 16px 0 6px; }
+.wuyiming_allpkg_title { font-size: 16px; font-weight: 800; color: #111; }
+.wuyiming_allpkg_num { font-size: 13px; color: #999; display: flex; align-items: center; gap: 2px; }
+.wuyiming_fold_tip { font-size: 11px; color: #C0C4CC; text-align: center; padding: 8px 0 2px; }
+
+/* 通用页头 */
+.wuyiming_plain_header { padding: 14px 16px calc(14px + env(safe-area-inset-top)); display: flex; align-items: center; justify-content: center; position: relative; background: #fff; }
+.wuyiming_plain_header .title { font-size: 17px; font-weight: 600; }
+.wuyiming_plain_header .back_btn { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); display: flex; align-items: center; }
+.wuyiming_plain_header .back_btn svg { width: 22px; height: 22px; stroke: #333; fill: none; stroke-width: 2; }
+
+/* 发现页 */
+.wuyiming_discover_page { background: linear-gradient(180deg, #42A5F5 0%, #81D4FA 40%, #B3E5FC 70%, #E8F5E9 100%); min-height: 100vh; }
+.wuyiming_discover_header { padding: 16px; color: #fff; display: flex; justify-content: space-between; align-items: center; }
+.wuyiming_discover_title { font-size: 22px; font-weight: 700; }
+.wuyiming_discover_toprow { display: flex; justify-content: space-between; padding: 0 16px; }
+.wuyiming_coin_box { display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.25); border-radius: 20px; padding: 6px 14px; color: #fff; font-weight: 700; }
+.wuyiming_coin_icon { width: 32px; height: 32px; border-radius: 50%; background: #FFD54F; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #E65100; font-weight: 700; }
+.wuyiming_discover_midrow { display: flex; justify-content: space-around; padding: 20px 16px 0; }
+.wuyiming_task_coin { display: flex; flex-direction: column; align-items: center; gap: 6px; color: #fff; font-size: 12px; }
+.wuyiming_coin_bubble { width: 52px; height: 52px; border-radius: 50%; background: #FFD54F; display: flex; align-items: center; justify-content: center; color: #E65100; font-weight: 700; box-shadow: 0 4px 12px rgba(255,160,0,0.4); }
+.wuyiming_bird_scene { height: 260px; margin: 10px 16px; display: flex; align-items: center; justify-content: center; }
+.wuyiming_bird_scene img { max-height: 100%; border-radius: 16px; }
+.wuyiming_task_card { margin: 0 20px; background: #8D6E63; border-radius: 12px; padding: 12px 16px; color: #fff; }
+.wuyiming_task_card .task_label { font-size: 13px; opacity: 0.9; }
+.wuyiming_task_bar { height: 10px; background: rgba(255,255,255,0.3); border-radius: 5px; margin-top: 8px; overflow: hidden; }
+.wuyiming_task_fill { height: 100%; background: #FFD54F; border-radius: 5px; transition: width 0.5s; }
+.wuyiming_discover_bottom { display: flex; justify-content: space-around; align-items: flex-end; padding: 20px 16px; }
+.wuyiming_disc_btn { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; color: #333; }
+.wuyiming_disc_btn .circle { width: 48px; height: 48px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+.wuyiming_disc_btn .circle svg { width: 24px; height: 24px; fill: none; stroke-width: 1.8; }
+.wuyiming_feed_btn { background: linear-gradient(180deg, #FF7043, #FF5722); color: #fff; border-radius: 24px; padding: 16px 28px; text-align: center; box-shadow: 0 6px 16px rgba(255,87,34,0.4); }
+.wuyiming_feed_btn .big { font-size: 20px; font-weight: 700; }
+.wuyiming_feed_btn .small { font-size: 11px; opacity: 0.9; }
+.wuyiming_mall_card { background: #fff; border-radius: 16px 16px 0 0; padding: 16px; margin-top: 16px; }
+.wuyiming_mall_title { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 700; margin-bottom: 12px; }
+.wuyiming_mall_title .sub { color: #FF9800; font-size: 13px; font-weight: 400; }
+.wuyiming_seckill_bar { background: linear-gradient(90deg, #64B5F6, #42A5F5); border-radius: 10px; padding: 12px 16px; color: #fff; display: flex; justify-content: space-around; align-items: center; }
+.wuyiming_seckill_bar .sk_title { font-size: 16px; font-weight: 700; }
+.wuyiming_seckill_bar .sk_time { text-align: center; font-size: 13px; }
+.wuyiming_seckill_bar .sk_time b { display: block; font-size: 15px; }
+
+/* 寄件页 */
+.wuyiming_send_banner { margin: 12px; background: linear-gradient(135deg, #1E88E5, #42A5F5); border-radius: 12px; padding: 20px 16px; color: #fff; }
+.wuyiming_send_banner .brand { font-size: 12px; opacity: 0.9; line-height: 1.2; font-weight: 700; }
+.wuyiming_send_banner .main_title { font-size: 22px; font-weight: 800; margin: 8px 0; line-height: 1.3; }
+.wuyiming_send_banner .main_title .hl { color: #FFD54F; }
+.wuyiming_send_banner .sub_title { font-size: 14px; background: #FFD54F; color: #333; display: inline-block; padding: 2px 10px; border-radius: 4px; margin: 8px 0 12px; }
+.wuyiming_send_banner .coupon_btn { background: #FFD54F; color: #333; font-size: 14px; font-weight: 700; padding: 8px 18px; border-radius: 18px; }
+.wuyiming_vip_strip { margin: 0 12px 12px; background: linear-gradient(90deg, #EFEBE9, #D7CCC8); border-radius: 10px; padding: 12px 14px; display: flex; align-items: center; gap: 10px; }
+.wuyiming_vip_strip .crown { width: 36px; height: 36px; border-radius: 50%; background: #8D6E63; display: flex; align-items: center; justify-content: center; }
+.wuyiming_vip_strip .crown svg { width: 20px; height: 20px; stroke: #FFD54F; fill: none; stroke-width: 1.8; }
+.wuyiming_vip_strip .v_text { flex: 1; font-size: 14px; color: #4E342E; }
+.wuyiming_vip_strip .v_text b { font-weight: 700; }
+.wuyiming_vip_strip .v_btn { background: #3E2723; color: #fff; font-size: 13px; padding: 6px 16px; border-radius: 16px; }
+.wuyiming_send_type_row { margin: 0 12px 12px; background: #fff; border-radius: 12px; padding: 16px; display: flex; }
+.wuyiming_send_type { flex: 1; display: flex; align-items: center; gap: 10px; }
+.wuyiming_send_type:first-child { border-right: 1px solid #f0f0f0; padding-right: 10px; }
+.wuyiming_send_type .st_icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+.wuyiming_send_type .st_icon svg { width: 28px; height: 28px; fill: none; stroke-width: 1.8; }
+.wuyiming_send_type .st_title { font-size: 16px; font-weight: 700; }
+.wuyiming_send_type .st_sub { font-size: 12px; color: #999; margin-top: 2px; }
+.wuyiming_send_grid { margin: 0 12px 12px; background: #fff; border-radius: 12px; padding: 20px 8px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px 0; position: relative; }
+.wuyiming_send_grid .low_tag { position: absolute; top: 8px; left: 16px; background: #FFEBEE; color: #F44336; font-size: 11px; padding: 2px 8px; border-radius: 4px; }
+.wuyiming_sg_item { display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; }
+.wuyiming_sg_item svg { width: 26px; height: 26px; fill: none; stroke: #555; stroke-width: 1.6; }
+.wuyiming_sg_item .sg_label { font-size: 12px; color: #333; }
+
+/* 消息页 */
+.wuyiming_msg_headrow { display: flex; justify-content: space-between; align-items: center; padding: 16px; background: #fff; }
+.wuyiming_msg_headrow .m_title { font-size: 24px; font-weight: 800; }
+.wuyiming_msg_topicons { display: flex; gap: 24px; padding: 0 16px 16px; background: #fff; }
+.wuyiming_msg_topitem { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; color: #555; }
+.wuyiming_msg_topitem .circle { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.wuyiming_msg_topitem .circle svg { width: 26px; height: 26px; fill: none; stroke: #fff; stroke-width: 1.8; }
+.wuyiming_msg_list { background: #fff; border-radius: 16px 16px 0 0; padding: 8px 0; }
+.wuyiming_msg_row { display: flex; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #f5f5f5; cursor: pointer; }
+.wuyiming_msg_row:last-child { border-bottom: none; }
+.wuyiming_msg_icon { width: 48px; height: 48px; border-radius: 12px; flex-shrink: 0; position: relative; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 14px; }
+.wuyiming_msg_icon .dot { position: absolute; top: -2px; right: -2px; background: #F44336; color: #fff; font-size: 10px; min-width: 16px; height: 16px; border-radius: 8px; display: flex; align-items: center; justify-content: center; padding: 0 4px; }
+.wuyiming_msg_body { flex: 1; min-width: 0; }
+.wuyiming_msg_title { font-size: 15px; font-weight: 600; margin-bottom: 3px; }
+.wuyiming_msg_preview { font-size: 13px; color: #999; line-height: 1.4; }
+.wuyiming_msg_time { font-size: 11px; color: #bbb; margin-top: 4px; }
+
+/* 我的页 */
+.wuyiming_mine_page { background: linear-gradient(180deg, #BBDEFB 0%, #E3F2FD 20%, #f5f6f8 40%); min-height: 100vh; }
+.wuyiming_mine_userrow { display: flex; align-items: center; gap: 12px; padding: 16px; }
+.wuyiming_mine_avatar { width: 56px; height: 56px; border-radius: 50%; background: #E0E0E0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.wuyiming_mine_avatar img { width: 100%; height: 100%; object-fit: cover; }
+.wuyiming_mine_name { flex: 1; font-size: 18px; font-weight: 700; }
+.wuyiming_mine_outcode { border: 1px solid #ccc; border-radius: 14px; padding: 5px 12px; font-size: 12px; display: flex; align-items: center; gap: 4px; }
+.wuyiming_mine_station { padding: 0 16px 12px; font-size: 13px; color: #555; display: flex; align-items: center; gap: 4px; }
+.wuyiming_mine_vipbanner { margin: 0 12px 12px; background: linear-gradient(90deg, #1E88E5, #42A5F5); border-radius: 12px; padding: 12px 16px; color: #fff; display: flex; align-items: center; gap: 10px; }
+.wuyiming_mine_vipbanner .mv_title { font-size: 16px; font-weight: 800; }
+.wuyiming_mine_vipbanner .mv_sub { font-size: 12px; opacity: 0.9; }
+.wuyiming_mine_vipbanner .mv_btn { margin-left: auto; background: rgba(255,255,255,0.25); color: #fff; font-size: 13px; padding: 6px 14px; border-radius: 16px; }
+.wuyiming_mine_datacard { margin: 0 12px 12px; background: #fff; border-radius: 12px; padding: 16px 0; display: flex; }
+.wuyiming_mine_ditem { flex: 1; text-align: center; }
+.wuyiming_mine_ditem .di_icon { width: 28px; height: 28px; margin: 0 auto 4px; }
+.wuyiming_mine_ditem .di_icon svg { width: 28px; height: 28px; fill: none; stroke-width: 1.6; }
+.wuyiming_mine_ditem .di_num { font-size: 18px; font-weight: 700; }
+.wuyiming_mine_ditem .di_label { font-size: 12px; color: #999; margin-top: 2px; }
+.wuyiming_mine_block { margin: 0 12px 12px; background: #fff; border-radius: 12px; padding: 16px; }
+.wuyiming_mine_blocktitle { font-size: 16px; font-weight: 700; margin-bottom: 14px; }
+.wuyiming_mine_funcrow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 0; }
+.wuyiming_mine_func { display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; }
+.wuyiming_mine_func svg { width: 26px; height: 26px; fill: none; stroke: #555; stroke-width: 1.6; }
+.wuyiming_mine_func .mf_label { font-size: 12px; }
+.wuyiming_mine_minicards { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 14px; }
+.wuyiming_mine_minicard { background: #f5f6f8; border-radius: 8px; padding: 12px 8px; text-align: center; cursor: pointer; }
+.wuyiming_mine_minicard .mc_title { font-size: 13px; font-weight: 600; }
+.wuyiming_mine_minicard .mc_sub { font-size: 11px; color: #999; margin-top: 4px; }
+.wuyiming_mine_orderrow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 0; }
+.wuyiming_mine_order { display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; }
+.wuyiming_mine_order svg { width: 26px; height: 26px; fill: none; stroke: #555; stroke-width: 1.6; }
+.wuyiming_mine_order .oi_label { font-size: 12px; }
+
+/* 详情页 */
+.wuyiming_detail_body { padding: 12px; }
+.wuyiming_detail_status_card { background: #fff; border-radius: 12px; padding: 20px 16px; margin-bottom: 12px; text-align: center; }
+.wuyiming_detail_code { font-size: 36px; font-weight: 800; color: #1E88E5; letter-spacing: 2px; }
+.wuyiming_detail_company { font-size: 14px; color: #666; margin-top: 8px; }
+.wuyiming_detail_timeline { background: #fff; border-radius: 12px; padding: 16px; }
+.wuyiming_timeline_item { display: flex; gap: 12px; padding-bottom: 16px; position: relative; }
+.wuyiming_timeline_item:last-child { padding-bottom: 0; }
+.wuyiming_timeline_dot { width: 12px; height: 12px; border-radius: 50%; background: #ddd; flex-shrink: 0; margin-top: 4px; }
+.wuyiming_timeline_item.current .wuyiming_timeline_dot { background: #1E88E5; box-shadow: 0 0 0 4px rgba(30,136,229,0.2); }
+.wuyiming_timeline_item::before { content: ''; position: absolute; left: 5px; top: 20px; bottom: 0; width: 2px; background: #eee; }
+.wuyiming_timeline_item:last-child::before { display: none; }
+.wuyiming_timeline_text { font-size: 13px; color: #333; line-height: 1.5; }
+.wuyiming_timeline_time { font-size: 11px; color: #999; margin-top: 2px; }
+
+/* 后台 */
+.wuyiming_admin_body { padding: 12px; }
+.wuyiming_admin_welcome { background: linear-gradient(135deg, #1E88E5, #42A5F5); color: #fff; border-radius: 12px; padding: 20px; margin-bottom: 12px; }
+.wuyiming_admin_welcome h2 { font-size: 18px; margin-bottom: 4px; }
+.wuyiming_admin_welcome p { font-size: 13px; opacity: 0.9; }
+.wuyiming_admin_stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.wuyiming_admin_stat { background: #fff; border-radius: 10px; padding: 16px; text-align: center; }
+.wuyiming_admin_stat .as_num { font-size: 28px; font-weight: 800; color: #1E88E5; }
+.wuyiming_admin_stat .as_label { font-size: 12px; color: #999; margin-top: 4px; }
+.wuyiming_admin_table { background: #fff; border-radius: 12px; overflow: hidden; }
+.wuyiming_admin_row { display: flex; padding: 12px 14px; border-bottom: 1px solid #f0f0f0; font-size: 13px; align-items: center; }
+.wuyiming_admin_row.head { background: #f5f6f8; font-weight: 600; font-size: 12px; color: #666; }
+.wuyiming_admin_row:last-child { border-bottom: none; }
+.wuyiming_admin_row > div { flex: 1; }
+.wuyiming_admin_row .status_pending { color: #FF6B00; font-weight: 600; }
+
+/* Tab栏 */
+.wuyiming_tabbar { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 420px; background: #fff; border-top: 1px solid #eee; display: flex; padding: 6px 0 calc(6px + env(safe-area-inset-bottom)); z-index: 100; }
+.wuyiming_tabitem { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 0; color: #999; cursor: pointer; position: relative; }
+.wuyiming_tabitem.wuyiming_active { color: #1E88E5; }
+.wuyiming_tabitem svg { width: 24px; height: 24px; fill: currentColor; stroke: none; }
+.wuyiming_tabitem .tab_label { font-size: 10px; }
+.wuyiming_tabbadge { position: absolute; top: -2px; right: calc(50% - 20px); background: #F44336; color: #fff; font-size: 10px; min-width: 18px; height: 18px; border-radius: 9px; display: flex; align-items: center; justify-content: center; padding: 0 5px; }
+
+.wuyiming_toast { position: fixed; bottom: 110px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.75); color: #fff; padding: 10px 20px; border-radius: 20px; font-size: 13px; z-index: 999; opacity: 0; transition: opacity 0.25s; pointer-events: none; white-space: nowrap; }
+.wuyiming_toast.wuyiming_show { opacity: 1; }
+
+@media (min-width: 421px) { body { background: linear-gradient(135deg, #bbdefb, #e3f2fd); } }
+</style>
+</head>
+<body>
+<div class="wuyiming_phone">
+
+  <!-- 登录页 -->
+  <section class="wuyiming_page wuyiming_active" data-route="login">
+    <div class="wuyiming_login_page">
+      <div class="wuyiming_login_logo"><img src="images/mascot.jpg" alt="logo"></div>
+      <div class="wuyiming_login_appname">邻里驿站</div>
+      <div class="wuyiming_login_slogan">您身边的社区快递管家</div>
+      <div class="wuyiming_login_form">
+        <div class="wuyiming_login_title">欢迎登录</div>
+        <div class="wuyiming_login_input">
+          <span class="prefix">+86</span>
+          <input type="tel" id="wuyimingPhoneInput" placeholder="请输入手机号" maxlength="11">
+        </div>
+        <div class="wuyiming_login_input">
+          <input type="text" id="wuyimingCodeInput" placeholder="请输入验证码" maxlength="6" style="flex:1">
+          <button class="code_btn" id="wuyimingCodeBtn" onclick="wuyimingSendCode(this)">获取验证码</button>
+        </div>
+        <button class="wuyiming_login_submit" onclick="wuyimingDoLogin()">登录 / 注册</button>
+        <div class="wuyiming_login_agree">登录即代表同意 <a href="javascript:;">《用户协议》</a> 和 <a href="javascript:;">《隐私政策》</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 首页（1:1 复刻菜鸟首页） -->
+  <section class="wuyiming_page" data-route="home">
+    <div class="wuyiming_home_header">
+      <div class="wuyiming_search_row">
+        <div class="wuyiming_search_box">
+          <span class="ico_img">🖼️</span>
+          <span class="ico_gift">🧧</span>
+          <input type="text" placeholder="每日首次添加包裹有奖">
+        </div>
+        <button class="wuyiming_search_btn" onclick="wuyimingShowToast('搜索')">搜索</button>
+        <span class="wuyiming_scan_btn" onclick="wuyimingShowToast('扫一扫')">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 012-2h2M17 3h2a2 2 0 012 2v2M21 17v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2M3 12h18"/></svg>
+        </span>
+      </div>
+      <div class="wuyiming_main_icons">
+        <div class="wuyiming_main_icon" onclick="wuyimingOpenDetail(0)">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3.3 8.3l8.7 4.9 8.7-4.9M12 22V13"/><path d="M7.5 10.5l4.5 2.5 4.5-2.5"/></svg>
+          <span class="mi_label">取包裹</span>
+        </div>
+        <div class="wuyiming_main_icon" onclick="wuyimingGo('send')">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          <span class="mi_label">寄包裹</span>
+        </div>
+        <div class="wuyiming_main_icon" onclick="wuyimingShowToast('同城闪送')">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="2.5"/><circle cx="18.5" cy="17.5" r="2.5"/><path d="M8 17.5h8M18.5 15l-2-6H13M13 9l-1-3H9"/><path d="M13 9l3 6"/></svg>
+          <span class="mi_label">同城闪送</span>
+        </div>
+        <div class="wuyiming_main_icon" onclick="wuyimingShowToast('出库码')">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M6 16c.6-1.8 1.7-2.5 3-2.5s2.4.7 3 2.5M14 9h4M14 13h3"/></svg>
+          <span class="mi_label">出库码</span>
+        </div>
+      </div>
+    </div>
+    <div class="wuyiming_content" style="padding-bottom:86px">
+      <div class="wuyiming_home_body">
+        <div class="wuyiming_tool_card">
+          <div class="wuyiming_tool_item" onclick="wuyimingShowToast('裹酱积分')">
+            <div class="tt_ico" style="background:#FFC53D"><svg viewBox="0 0 24 24" stroke="#B25E00" stroke-linecap="round"><circle cx="9" cy="10" r="0.9" fill="#B25E00" stroke="none"/><circle cx="15" cy="10" r="0.9" fill="#B25E00" stroke="none"/><path d="M8.5 13.5c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2"/></svg></div>
+            <div class="tt_label">裹酱积分</div>
+          </div>
+          <div class="wuyiming_tool_item" onclick="wuyimingShowToast('万人团')">
+            <div class="tt_ico" style="background:#FF5A5F"><svg viewBox="0 0 24 24" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="9" width="14" height="11" rx="1.5"/><path d="M9 9V6a3 3 0 016 0v3M9 13h6"/></svg></div>
+            <div class="tt_label">万人团</div>
+          </div>
+          <div class="wuyiming_tool_item" onclick="wuyimingShowToast('欢乐赢红包')">
+            <div class="tt_ico" style="background:#FF7A00"><svg viewBox="0 0 24 24" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M6 9h12M12 4v5"/><circle cx="12" cy="14.5" r="2.5"/></svg></div>
+            <div class="tt_label">欢乐赢红包</div>
+          </div>
+          <div class="wuyiming_tool_item" onclick="wuyimingShowToast('菜鸟回收')">
+            <div class="tt_badge">换大米</div>
+            <div class="tt_ico" style="background:#22B358"><svg viewBox="0 0 24 24" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 10-2.5 6.4M20 4v7h-7"/><path d="M20 11l-2.5 6.4"/></svg></div>
+            <div class="tt_label">菜鸟回收</div>
+          </div>
+          <div class="wuyiming_tool_item" onclick="wuyimingGo('admin')">
+            <div class="tt_ico" style="background:#E8F1FF"><svg viewBox="0 0 24 24" stroke="#1677FF" stroke-linecap="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></div>
+            <div class="tt_label">更多</div>
+          </div>
+        </div>
+
+        <div class="wuyiming_promo_card" onclick="wuyimingShowToast('立即领取')">
+          <div class="wuyiming_promo_left">
+            <div class="wuyiming_promo_title">周三领8元券包 会员折上折</div>
+            <div class="wuyiming_promo_sub">0元起寄 券与折扣可叠加</div>
+            <div class="wuyiming_promo_btn">立即领取 ›</div>
+          </div>
+          <div class="wuyiming_promo_art"><div class="env"></div><div class="coin">¥</div></div>
+        </div>
+
+        <div class="wuyiming_pkg_area">
+          <div class="wuyiming_pkg_tabs">
+            <div class="wuyiming_pkg_tab_main" onclick="wuyimingShowToast('查收包裹')">查收5 <span class="caret">▾</span></div>
+            <div class="wuyiming_pkg_tab_sub" onclick="wuyimingShowToast('寄退包裹')">寄退0</div>
+            <div class="wuyiming_pkg_tab_right">
+              <div class="wuyiming_quick_add" onclick="wuyimingShowToast('快速添加包裹')">快速添加</div>
+              <span class="wuyiming_gear_btn" onclick="wuyimingShowToast('包裹管理设置')">
+                <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33h.09a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82v.09a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+              </span>
+            </div>
+          </div>
+
+          <div class="wuyiming_group_head">
+            <div class="wuyiming_group_icon"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="13" rx="1.5"/><path d="M4 10h16M10 10v9"/></svg></div>
+            <div class="wuyiming_group_title">运输中 · 1件</div>
+            <span class="wuyiming_group_chev">▴</span>
+          </div>
+          <div class="wuyiming_track_card" onclick="wuyimingShowToast('物流异常提醒')">
+            <div class="wuyiming_track_left">
+              <div class="wuyiming_track_thumb">
+                <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="20" height="8" rx="4"/><circle cx="8" cy="12" r="2.4" fill="#fff" stroke="none"/><circle cx="8" cy="12" r="1.2" fill="#1677FF" stroke="none"/></svg>
+              </div>
+              <span class="wuyiming_track_tag">查看商品图</span>
+            </div>
+            <div class="wuyiming_track_info">
+              <div class="wuyiming_track_title">物流异常提醒 <span class="wuyiming_track_dots">⋮</span></div>
+              <div class="wuyiming_track_sub">买家暂未授权商品信息权限</div>
+              <div class="wuyiming_track_line">中通快递 |【郑州市】快件已在 郑州中转部装车发出</div>
+              <div class="wuyiming_track_act">
+                <span class="x">×</span> 可向买家申请查看商品信息授权
+                <span class="go" onclick="event.stopPropagation(); wuyimingShowToast('已发起授权申请')">去申请 ›</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="wuyiming_group_head wuyiming_divided">
+            <div class="wuyiming_group_icon"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="13" rx="1.5"/><path d="M8 10.5l2.5 2.5L8 15.5"/><path d="M13 15h5"/></svg></div>
+            <div class="wuyiming_group_title">近日签收 · 4件</div>
+            <div class="wuyiming_group_extra" onclick="event.stopPropagation(); wuyimingShowToast('寄件礼待领取')">299元寄件礼待领取 ›</div>
+            <span class="wuyiming_group_chev">▴</span>
+          </div>
+          <div class="wuyiming_track_card" onclick="wuyimingOpenDetail(1)">
+            <div class="wuyiming_track_left">
+              <div class="wuyiming_zto_logo"><span class="z1">ZTO</span><span class="z2">中通快递</span></div>
+            </div>
+            <div class="wuyiming_track_info">
+              <div class="wuyiming_track_title">已签收 12-01 11:26签收 <span class="wuyiming_track_dots">⋮</span></div>
+              <div class="wuyiming_track_sub">手机尾号5326的包裹</div>
+              <div class="wuyiming_track_line">中通快递 | 已从菜鸟驿站取出</div>
+            </div>
+          </div>
+          <div class="wuyiming_more_bar" onclick="wuyimingShowToast('展开近日签收包裹')">还有3件近日签收包裹 ▾</div>
+
+          <div class="wuyiming_group_head wuyiming_divided">
+            <div class="wuyiming_group_title" style="font-size:16px">全部包裹</div>
+            <div class="wuyiming_allpkg_num" onclick="wuyimingShowToast('查看全部包裹')">46件 ›</div>
+          </div>
+          <div class="wuyiming_fold_tip">长时间未更新包裹已折叠到全部包裹</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 发现页 -->
+  <section class="wuyiming_page wuyiming_discover_page" data-route="discover">
+    <div class="wuyiming_discover_header">
+      <div class="wuyiming_discover_title">喂小鸟得好礼</div><div>···</div>
+    </div>
+    <div class="wuyiming_discover_toprow">
+      <div class="wuyiming_coin_box"><div class="wuyiming_coin_icon">币</div><span id="wuyimingCoinNum">0</span>邻里币</div>
+    </div>
+    <div class="wuyiming_discover_midrow">
+      <div class="wuyiming_task_coin"><div class="wuyiming_coin_bubble">+5</div><span>签到</span></div>
+      <div class="wuyiming_task_coin"><div class="wuyiming_coin_bubble" style="background:#FFF59D">+5</div><span>京东金融</span></div>
+      <div class="wuyiming_task_coin"><div class="wuyiming_coin_bubble" style="background:#FFE082">+5</div><span>百度地图</span></div>
+    </div>
+    <div class="wuyiming_bird_scene"><img src="images/bird.jpg" alt="小鸟"></div>
+    <div class="wuyiming_task_card">
+      <div class="task_label">今日任务 喂<span id="wuyimingFeedCount">0</span>/20次</div>
+      <div class="wuyiming_task_bar"><div class="wuyiming_task_fill" id="wuyimingTaskFill"></div></div>
+    </div>
+    <div class="wuyiming_discover_bottom">
+      <div class="wuyiming_disc_btn"><div class="circle"><svg viewBox="0 0 24 24" stroke="#E91E63"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0016.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 002 8.5c0 2.3 1.5 4.05 3 5.5l7 7z"/></svg></div><span>商城</span></div>
+      <div class="wuyiming_disc_btn"><div class="circle" style="background:#FF5722"></div><span>积分夺宝</span></div>
+      <button class="wuyiming_feed_btn" onclick="wuyimingFeedBird()"><div class="big">喂小鸟</div><div class="small">30邻里币/次</div></button>
+      <div class="wuyiming_disc_btn"><div class="circle"><svg viewBox="0 0 24 24" stroke="#FF9800"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></div><span>找邻里币</span></div>
+      <div class="wuyiming_disc_btn"><div class="circle"><svg viewBox="0 0 24 24" stroke="#4CAF50"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg></div><span>赚邻里币</span></div>
+    </div>
+    <div class="wuyiming_mall_card">
+      <div class="wuyiming_mall_title">邻里币商城 <span class="sub">用邻里币兑万物</span></div>
+      <div class="wuyiming_seckill_bar">
+        <div class="sk_title">今日<br>秒杀</div>
+        <div class="sk_time"><b>10:05</b>即将开始</div>
+        <div class="sk_time"><b>13:05</b>即将开始</div>
+        <div class="sk_time"><b>18:05</b>即将开始</div>
+        <div style="font-size:13px">查看<br>全部></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 寄件页 -->
+  <section class="wuyiming_page" data-route="send">
+    <div class="wuyiming_plain_header"><div class="title">邻里裹裹寄件</div></div>
+    <div class="wuyiming_content" style="padding-top:0">
+      <div class="wuyiming_send_banner">
+        <div class="brand">邻里裹裹</div>
+        <div class="main_title">港澳台国际<span class="hl">0元起寄</span>！<br>下单还可抽百元猫超卡</div>
+        <div class="sub_title">领取后7天内可用</div><br>
+        <button class="coupon_btn" onclick="wuyimingShowToast('领券成功')">领券寄件 ></button>
+      </div>
+      <div class="wuyiming_vip_strip">
+        <div class="crown"><svg viewBox="0 0 24 24"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5z"/></svg></div>
+        <div class="v_text"><b>普通会员</b> 您有4.5元寄件券待领取</div>
+        <button class="v_btn" onclick="wuyimingShowToast('已领取')">去领取</button>
+      </div>
+      <div class="wuyiming_send_type_row">
+        <div class="wuyiming_send_type">
+          <div class="st_icon" style="background:#FFF3E0"><svg viewBox="0 0 24 24" stroke="#FF5722"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></div>
+          <div><div class="st_title">寄国内</div><div class="st_sub">极速上门丢损必赔</div></div>
+        </div>
+        <div class="wuyiming_send_type">
+          <div class="st_icon" style="background:#E3F2FD"><svg viewBox="0 0 24 24" stroke="#42A5F5"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></div>
+          <div><div class="st_title">寄国际</div><div class="st_sub">国际/港澳台6元起寄</div></div>
+        </div>
+      </div>
+      <div class="wuyiming_send_grid">
+        <div class="low_tag">低至3.8元起</div>
+        <div class="wuyiming_sg_item" onclick="wuyimingShowToast('特惠寄')"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg><div class="sg_label">特惠寄</div></div>
+        <div class="wuyiming_sg_item" onclick="wuyimingShowToast('到站寄')"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg><div class="sg_label">到站寄</div></div>
+        <div class="wuyiming_sg_item" onclick="wuyimingShowToast('寄大件')"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3.3 8.3l8.7 4.9 8.7-4.9M12 22V13"/></svg><div class="sg_label">寄大件</div></div>
+        <div class="wuyiming_sg_item" onclick="wuyimingShowToast('到柜寄')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg><div class="sg_label">到柜寄</div></div>
+        <div class="wuyiming_sg_item" onclick="wuyimingShowToast('发货')"><svg viewBox="0 0 24 24"><path d="M16 3h5v5M8 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2h-3M16 3v5h5M8 12h8M8 16h5"/></svg><div class="sg_label">发货</div></div>
+        <div class="wuyiming_sg_item" onclick="wuyimingShowToast('网购退货')"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h11a5 5 0 015 5v1"/></svg><div class="sg_label">网购退货</div></div>
+        <div class="wuyiming_sg_item" onclick="wuyimingShowToast('港澳台寄件')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/></svg><div class="sg_label">港澳台寄件</div></div>
+        <div class="wuyiming_sg_item" onclick="wuyimingShowToast('国际寄件')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg><div class="sg_label">国际寄件</div></div>
+        <div class="wuyiming_sg_item" onclick="wuyimingShowToast('学生寄件')"><svg viewBox="0 0 24 24"><path d="M22 9L12 5 2 9l10 4 10-4z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6"/></svg><div class="sg_label">学生寄件</div></div>
+        <div class="wuyiming_sg_item" onclick="wuyimingShowToast('会员专享')"><svg viewBox="0 0 24 24"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5z"/><path d="M7 20h10"/></svg><div class="sg_label">会员专享</div></div>
+        <div class="wuyiming_sg_item" onclick="wuyimingShowToast('企业寄件')"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="7" height="18"/><rect x="13" y="9" width="7" height="12"/><path d="M4 7h7M13 13h7"/></svg><div class="sg_label">企业寄件</div></div>
+        <div class="wuyiming_sg_item" onclick="location.href='ai-send.html'"><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="12" rx="2"/><circle cx="9" cy="13" r="1.2"/><circle cx="15" cy="13" r="1.2"/><path d="M12 8V4M9 4h6"/></svg><div class="sg_label">AI寄件</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 消息页 -->
+  <section class="wuyiming_page" data-route="message">
+    <div class="wuyiming_msg_headrow"><div class="m_title">消息中心</div></div>
+    <div class="wuyiming_msg_topicons">
+      <div class="wuyiming_msg_topitem"><div class="circle" style="background:#FFB300"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg></div><span>邻里积分</span></div>
+      <div class="wuyiming_msg_topitem"><div class="circle" style="background:#7C4DFF"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div><span>邻里市集</span></div>
+      <div class="wuyiming_msg_topitem" onclick="location.href='ai-chat.html'" style="cursor:pointer"><div class="circle" style="background:#26C6DA"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><span>邻里问问·AI</span></div>
+    </div>
+    <div class="wuyiming_content" style="padding-bottom:76px"><div class="wuyiming_msg_list" id="wuyimingMsgList"></div></div>
+  </section>
+
+  <!-- 我的 -->
+  <section class="wuyiming_page wuyiming_mine_page" data-route="mine">
+    <div class="wuyiming_mine_userrow">
+      <div class="wuyiming_mine_avatar"><img src="images/mascot.jpg" alt="avatar"></div>
+      <div class="wuyiming_mine_name">cn060711578</div>
+      <div class="wuyiming_mine_outcode">出库码</div>
+    </div>
+    <div class="wuyiming_mine_station">常用驿站 | 大连东软博川校区校内邻里驿站 ></div>
+    <div class="wuyiming_mine_vipbanner">
+      <div><div class="mv_title">V1邻里会员</div><div class="mv_sub">领最高15元话费</div></div>
+      <button class="mv_btn">去看看</button>
+    </div>
+    <div class="wuyiming_mine_datacard" id="wuyimingMineStats"></div>
+    <div class="wuyiming_mine_block">
+      <div class="wuyiming_mine_blocktitle">常用功能</div>
+      <div class="wuyiming_mine_funcrow">
+        <div class="wuyiming_mine_func" onclick="wuyimingShowToast('手机号')"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg><div class="mf_label">手机号</div></div>
+        <div class="wuyiming_mine_func" onclick="wuyimingShowToast('我的好友')"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg><div class="mf_label">我的好友</div></div>
+        <div class="wuyiming_mine_func" onclick="wuyimingShowToast('地址簿')"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><div class="mf_label">地址簿</div></div>
+        <div class="wuyiming_mine_func" onclick="location.href='ai-chat.html'"><svg viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0118 0v6"/><path d="M21 19a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3zM3 19a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3z"/></svg><div class="mf_label">我的客服</div></div>
+      </div>
+      <div class="wuyiming_mine_minicards">
+        <div class="wuyiming_mine_minicard" onclick="wuyimingShowToast('我的包裹')"><div class="mc_title">我的包裹</div><div class="mc_sub">暂无包裹信息</div></div>
+        <div class="wuyiming_mine_minicard" onclick="wuyimingShowToast('分享赚现金')"><div class="mc_title">分享赚现金</div><div class="mc_sub">最高1000元</div></div>
+        <div class="wuyiming_mine_minicard" onclick="wuyimingShowToast('包裹账单')"><div class="mc_title">包裹账单</div><div class="mc_sub">统计你的包裹</div></div>
+      </div>
+    </div>
+    <div class="wuyiming_mine_block">
+      <div class="wuyiming_mine_blocktitle">我的订单</div>
+      <div class="wuyiming_mine_orderrow">
+        <div class="wuyiming_mine_order" onclick="wuyimingShowToast('寄件订单')"><svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg><div class="oi_label">寄件订单</div></div>
+        <div class="wuyiming_mine_order" onclick="wuyimingShowToast('购物订单')"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg><div class="oi_label">购物订单</div></div>
+        <div class="wuyiming_mine_order" onclick="wuyimingShowToast('送货订单')"><svg viewBox="0 0 24 24"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><div class="oi_label">送货订单</div></div>
+        <div class="wuyiming_mine_order" onclick="wuyimingShowToast('回收订单')"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-2.64-6.36M21 3v6h-6"/></svg><div class="oi_label">回收订单</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 包裹详情 -->
+  <section class="wuyiming_page" data-route="detail">
+    <div class="wuyiming_plain_header">
+      <div class="back_btn" onclick="wuyimingGo('home')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></div>
+      <div class="title">包裹详情</div>
+    </div>
+    <div class="wuyiming_content wuyiming_detail_body" style="padding-top:0">
+      <div class="wuyiming_detail_status_card">
+        <div class="wuyiming_detail_code" id="wuyimingDetailCode">--</div>
+        <div class="wuyiming_detail_company" id="wuyimingDetailCompany">--</div>
+      </div>
+      <div class="wuyiming_detail_timeline" id="wuyimingTimeline"></div>
+    </div>
+  </section>
+
+  <!-- 后台管理 -->
+  <section class="wuyiming_page" data-route="admin">
+    <div class="wuyiming_plain_header">
+      <div class="back_btn" onclick="wuyimingGo('home')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></div>
+      <div class="title">驿站后台管理</div>
+    </div>
+    <div class="wuyiming_content wuyiming_admin_body" style="padding-top:0">
+      <div class="wuyiming_admin_welcome"><h2>欢迎回到邻里驿站管理后台</h2><p id="wuyimingAdminDate">今天是 --</p></div>
+      <div class="wuyiming_admin_stats" id="wuyimingAdminStats"></div>
+      <div style="background:#fff;border-radius:12px;padding:14px;margin-bottom:12px">
+        <div style="font-size:15px;font-weight:700;margin-bottom:12px">AI 智能工具</div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px 0">
+          <div onclick="location.href='ai-chat.html'" style="display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer">
+            <div style="width:40px;height:40px;border-radius:12px;background:#E3F2FD;display:flex;align-items:center;justify-content:center;font-size:20px">🤖</div>
+            <div style="font-size:11px;color:#333">AI客服</div>
+          </div>
+          <div onclick="location.href='kb.html'" style="display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer">
+            <div style="width:40px;height:40px;border-radius:12px;background:#E8F5E9;display:flex;align-items:center;justify-content:center;font-size:20px">📚</div>
+            <div style="font-size:11px;color:#333">知识库</div>
+          </div>
+          <div onclick="location.href='analysis.html'" style="display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer">
+            <div style="width:40px;height:40px;border-radius:12px;background:#FFF3E0;display:flex;align-items:center;justify-content:center;font-size:20px">📊</div>
+            <div style="font-size:11px;color:#333">评论分析</div>
+          </div>
+          <div onclick="location.href='ai-send.html'" style="display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer">
+            <div style="width:40px;height:40px;border-radius:12px;background:#E8EAF6;display:flex;align-items:center;justify-content:center;font-size:20px">📦</div>
+            <div style="font-size:11px;color:#333">AI寄件</div>
+          </div>
+        </div>
+        <div style="text-align:center;margin-top:10px"><button onclick="location.href='evidence.html'" style="font-size:11px;color:#1E88E5;background:#F5F6F8;padding:5px 14px;border-radius:12px">LLM调用日志（终端取证）</button></div>
+      </div>
+      <div class="wuyiming_admin_table">
+        <div class="wuyiming_admin_row head"><div>取件码</div><div>快递公司</div><div>状态</div></div>
+        <div id="wuyimingAdminTable"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tab栏 -->
+  <div class="wuyiming_tabbar" id="wuyimingTabbar">
+    <div class="wuyiming_tabitem wuyiming_active" data-tab="home" onclick="wuyimingGo('home')">
+      <svg viewBox="0 0 1024 1024"><path d="M789.333333 874.666667V938.666667h-554.666666v-64h554.666666z m42.666667-42.666667v-357.418667c0-12.202667-5.205333-23.808-14.336-31.914666l-291.498667-259.114667a21.333333 21.333333 0 0 0-28.330666 0l-291.498667 259.114667c-9.130667 8.106667-14.336 19.712-14.336 31.914666V832a42.666667 42.666667 0 0 0 42.666667 42.666667V938.666667A106.666667 106.666667 0 0 1 128 832v-357.418667c0-30.464 13.013333-59.52 35.797333-79.786666l291.498667-259.072a85.376 85.376 0 0 1 113.408 0l291.498667 259.114666c22.784 20.224 35.797333 49.28 35.797333 79.786667V832a106.666667 106.666667 0 0 1-95.744 106.112L789.333333 938.666667v-64a42.666667 42.666667 0 0 0 42.666667-42.666667z"/><path d="M480 725.333333v-170.666666a32 32 0 0 1 64 0v170.666666a32 32 0 0 1-64 0z"/></svg>
+      <div class="tab_label">首页</div>
+    </div>
+    <div class="wuyiming_tabitem" data-tab="discover" onclick="wuyimingGo('discover')">
+      <svg viewBox="0 0 1024 1024"><path d="M529.322667 497.322667a32 32 0 1 1 0 64 32 32 0 0 1 0-64z"/><path d="M786.773333 353.92a21.333333 21.333333 0 0 1 19.797334 34.389333l-198.058667 248.704-2.730667 3.029334a42.752 42.752 0 0 1-24.362666 12.586666l-314.453334 47.189334-3.456 0.213333a21.333333 21.333333 0 0 1-16.384-34.56l198.101334-248.746667c6.741333-8.405333 16.426667-13.994667 27.050666-15.616l314.453334-47.189333z m-296.704 109.226667L364.8 620.373333l198.826667-29.866666 125.269333-157.269334-198.826667 29.866667z"/><path d="M512 85.333333c235.648 0 426.666667 191.018667 426.666667 426.666667s-191.018667 426.666667-426.666667 426.666667S85.333333 747.648 85.333333 512 276.352 85.333333 512 85.333333z m0 64a362.666667 362.666667 0 1 0 0 725.333334 362.666667 362.666667 0 0 0 0-725.333334z"/></svg>
+      <div class="tab_label">发现</div>
+    </div>
+    <div class="wuyiming_tabitem" data-tab="send" onclick="wuyimingGo('send')">
+      <svg viewBox="0 0 1024 1024"><path d="M853.333333 874.666667V938.666667H170.666667v-64h682.666666z m21.333334-21.333334v-306.090666a42.666667 42.666667 0 0 0-59.776-39.082667l-260.053334 114.005333a106.666667 106.666667 0 0 1-85.674666 0L209.109333 508.16a42.666667 42.666667 0 0 0-59.776 39.082667V853.333333a21.333333 21.333333 0 0 0 21.333334 21.333334V938.666667a85.333333 85.333333 0 0 1-84.906667-76.629334L85.333333 853.333333v-306.090666c0-76.970667 79.018667-128.597333 149.504-97.706667l260.053334 114.048a42.666667 42.666667 0 0 0 30.08 1.536l4.138666-1.536 260.053334-114.048c70.485333-30.890667 149.504 20.736 149.504 97.706667V853.333333a85.333333 85.333333 0 0 1-76.629334 84.906667L853.333333 938.666667v-64a21.333333 21.333333 0 0 0 21.333334-21.333334z"/><path d="M778.666667 213.333333c0-29.44-23.893333-53.333333-53.333334-53.333333H298.666667c-29.44 0-53.333333 23.893333-53.333334 53.333333v256h-64V213.333333A117.333333 117.333333 0 0 1 298.666667 96h426.666666A117.333333 117.333333 0 0 1 842.666667 213.333333v256h-64V213.333333z"/><path d="M640 224a32 32 0 0 1 0 64H384a32 32 0 0 1 0-64h256zM640 352a32 32 0 0 1 0 64H384a32 32 0 0 1 0-64h256z"/></svg>
+      <div class="tab_label">寄件券</div>
+    </div>
+    <div class="wuyiming_tabitem" data-tab="message" onclick="wuyimingGo('message')">
+      <svg viewBox="0 0 1024 1024"><path d="M554.666667 480a32 32 0 0 1 0 64H384a32 32 0 0 1 0-64h170.666667zM682.666667 352a32 32 0 0 1 0 64H384a32 32 0 0 1 0-64h298.666667z"/><path d="M801.066667 128.554667a106.666667 106.666667 0 0 1 95.829333 105.216l3.882667 449.28a106.666667 106.666667 0 0 1-106.666667 107.605333h-152.32a42.666667 42.666667 0 0 0-36.266667 20.352l-37.674666 61.141333a34.133333 34.133333 0 0 1-54.570667 4.821334l-2.773333-3.584-43.050667-63.872a42.666667 42.666667 0 0 0-30.122667-18.517334l-5.248-0.341333H282.112a106.666667 106.666667 0 0 1-106.666667-105.728L171.605333 235.52A106.666667 106.666667 0 0 1 278.229333 128h512l10.794667 0.554667zM278.229333 192a42.666667 42.666667 0 0 0-42.666666 43.050667l3.882666 449.322666a42.666667 42.666667 0 0 0 42.666667 42.282667h149.973333a106.666667 106.666667 0 0 1 84.565334 41.728l3.882666 5.376 17.066667 25.386667 13.354667-21.674667a106.666667 106.666667 0 0 1 90.88-50.773333h152.32a42.666667 42.666667 0 0 0 42.666666-43.093334l-3.925333-449.28a42.666667 42.666667 0 0 0-42.666667-42.325333h-512z"/></svg>
+      <div class="wuyiming_tabbadge">99+</div>
+      <div class="tab_label">消息</div>
+    </div>
+    <div class="wuyiming_tabitem" data-tab="mine" onclick="wuyimingGo('mine')">
+      <svg viewBox="0 0 1024 1024"><path d="M618.666667 256A106.666667 106.666667 0 1 0 512 362.666667V426.666667a170.666667 170.666667 0 1 1 0-341.333334 170.666667 170.666667 0 0 1 0 341.333334V362.666667A106.666667 106.666667 0 0 0 618.666667 256zM789.333333 874.666667V938.666667h-554.666666v-64h554.666666z m42.666667-42.666667V725.333333a192 192 0 0 0-192-192H384A192 192 0 0 0 192 725.333333v106.666667a42.666667 42.666667 0 0 0 42.666667 42.666667V938.666667a106.666667 106.666667 0 0 1-106.112-95.744L128 832V725.333333a256 256 0 0 1 256-256h256a256 256 0 0 1 256 256v106.666667l-0.554667 10.922667a106.709333 106.709333 0 0 1-95.189333 95.189333L789.333333 938.666667v-64a42.666667 42.666667 0 0 0 42.666667-42.666667z"/><path d="M480 750.933333v-85.333333a32 32 0 0 1 64 0v85.333333a32 32 0 0 1-64 0z"/></svg>
+      <div class="tab_label">我的</div>
+    </div>
+  </div>
+
+  <div class="wuyiming_toast" id="wuyimingToast"></div>
+</div>
+
+<script>
+var wuyimingMockDB = {
+  packages: [
+    { code: '1-3-5721', company: '圆通速递', color: '#7B1FA2', tail: '6688', time: '今天 10:24', location: 'A-12-3',
+      timeline: [
+        { text: '包裹已到达邻里驿站，等待取件', time: '今天 10:24' },
+        { text: '快递员正在派送中', time: '今天 08:15' },
+        { text: '包裹已从【大连转运中心】发出', time: '昨天 22:30' },
+        { text: '包裹已到达【大连转运中心】', time: '昨天 18:00' }
+      ]},
+    { code: '2-8-1103', company: '中通快递', color: '#4CAF50', tail: '6688', time: '昨天 18:42', location: 'B-05-7',
+      timeline: [
+        { text: '包裹已到达邻里驿站，等待取件', time: '昨天 18:42' },
+        { text: '快递员正在派送中', time: '昨天 16:20' },
+        { text: '包裹已从【沈阳转运中心】发出', time: '昨天 10:00' }
+      ]},
+    { code: '3-1-8890', company: '申通快递', color: '#F44336', tail: '6688', time: '昨天 09:15', location: 'C-21-2',
+      timeline: [
+        { text: '包裹已到达邻里驿站，等待取件', time: '昨天 09:15' },
+        { text: '包裹已从【北京转运中心】发出', time: '前天 20:00' }
+      ]}
+  ],
+  messages: [
+    { icon: '问', color: '#FF7043', title: '邻里问问', preview: '这件衣服真的物超所值吗？白色打底衫加绒加厚内搭...', time: '09:35', dot: true },
+    { icon: '问', color: '#26C6DA', title: '邻里问问消息', preview: '[70条] 收到一条新的问问消息，点击查看 >', time: '09:35', dot: true },
+    { icon: 'V', color: '#8D6E63', title: '邻里会员助手', preview: '[14条] 你有1条账单消息', time: '10-01 19:35', dot: true },
+    { icon: '币', color: '#FFB300', title: '邻里币消息', preview: '正快马加鞭派送好礼中，点击加速 >>', time: '09-24 13:29', dot: true },
+    { icon: '件', color: '#4CAF50', title: '包裹消息', preview: '重要！快递员发来一条签收提醒，点击核对 >>', time: '09-19 13:12', dot: true, badge: '99+' },
+    { icon: 'JT', color: '#F44336', title: '运单号·JT2199407771626', preview: '感谢您使用极兔客服，因您长时间未回复...', time: '08-04 16:37', dot: false },
+    { icon: '¥', color: '#FF8A65', title: '活动与权益', preview: '近一个月内暂无新消息', time: '06-13 20:03', dot: false }
+  ],
+  goods: [
+    { img: 'images/mask.jpg', tag: '邻里官方旗舰店', title: '明星推荐 日本玻尿酸面膜 保湿补水', price: 39, sold: '500+人已付' },
+    { img: 'images/perfume.jpg', tag: '邻里官方旗舰店', title: '发泥界的MVP 不撞发 亮发柔发', price: 99, sold: '1000+人已付' },
+    { img: 'images/dress.jpg', tag: 'WASSUP ERIKA', title: 'WASSUP ERIKA 彩色格子裙子', price: 138, sold: '200+人已付' },
+    { img: 'images/wax.jpg', tag: '邻里官方旗舰店', title: '热销89万+ 日本定型保湿护发套装', price: 39, sold: '500+人已付' },
+    { img: 'images/perfume.jpg', tag: '邻里官方旗舰店', title: '比香水还好闻的桃子花香', price: 130, sold: '1000+人已付' },
+    { img: 'images/mask.jpg', tag: '邻里官方旗舰店', title: '玻尿酸补水面膜套装 敏感肌适用', price: 69, sold: '800+人已付' }
+  ],
+  userStats: { coins: 0, overtime: 5, coupons: 5, discount: 9 },
+  adminStats: { todayIn: 23, todayOut: 18, pending: 12, total: 156 }
+};
+
+function wuyimingFetch(apiPath) {
+  return new Promise(function(resolve, reject) {
+    setTimeout(function() {
+      var data;
+      if (apiPath === '/api/packages') data = wuyimingMockDB.packages;
+      else if (apiPath === '/api/messages') data = wuyimingMockDB.messages;
+      else if (apiPath === '/api/goods') data = wuyimingMockDB.goods;
+      else if (apiPath === '/api/user/stats') data = wuyimingMockDB.userStats;
+      else if (apiPath === '/api/admin/stats') data = wuyimingMockDB.adminStats;
+      else data = null;
+      if (data) resolve({ ok: true, data: data });
+      else reject(new Error('404 ' + apiPath));
+    }, 200);
+  });
+}
+
+function wuyimingRenderPackages() {
+  var list = document.getElementById('wuyimingPkgList');
+  if (!list) return;
+  wuyimingFetch('/api/packages').then(function(res) {
+    list.innerHTML = '';
+    res.data.forEach(function(p, idx) {
+      var card = document.createElement('div');
+      card.className = 'wuyiming_pkg_card';
+      card.onclick = function() { wuyimingOpenDetail(idx); };
+      card.innerHTML =
+        '<div class="wuyiming_pkg_logo" style="background:' + p.color + '">' + p.company.substring(0,2) + '</div>' +
+        '<div class="wuyiming_pkg_info">' +
+          '<div class="wuyiming_pkg_status">已签收 <span class="time">' + p.time + ' 代收</span></div>' +
+          '<div class="wuyiming_pkg_desc">' + p.company + ' <span class="tail">尾号' + p.tail + ' · ' + p.location + '货架</span></div>' +
+        '</div>';
+      list.appendChild(card);
+    });
+    var cnt = document.getElementById('wuyimingPkgCount');
+    if (cnt) cnt.textContent = res.data.length;
+  });
+}
+function wuyimingRenderMessages() {
+  wuyimingFetch('/api/messages').then(function(res) {
+    var list = document.getElementById('wuyimingMsgList');
+    list.innerHTML = '';
+    res.data.forEach(function(m) {
+      var row = document.createElement('div');
+      row.className = 'wuyiming_msg_row';
+      row.onclick = function() { wuyimingShowToast('打开：' + m.title); };
+      var dotHtml = '';
+      if (m.badge) dotHtml = '<div class="dot">' + m.badge + '</div>';
+      else if (m.dot) dotHtml = '<div class="dot"></div>';
+      row.innerHTML =
+        '<div class="wuyiming_msg_icon" style="background:' + m.color + '">' + dotHtml + m.icon + '</div>' +
+        '<div class="wuyiming_msg_body">' +
+          '<div class="wuyiming_msg_title">' + m.title + '</div>' +
+          '<div class="wuyiming_msg_preview">' + m.preview + '</div>' +
+          '<div class="wuyiming_msg_time">' + m.time + '</div>' +
+        '</div>';
+      list.appendChild(row);
+    });
+  });
+}
+
+function wuyimingRenderGoods() {
+  var list = document.getElementById('wuyimingGoodsList');
+  if (!list) return;
+  wuyimingFetch('/api/goods').then(function(res) {
+    list.innerHTML = '';
+    res.data.forEach(function(g) {
+      var card = document.createElement('div');
+      card.className = 'wuyiming_goods_card';
+      card.onclick = function() { wuyimingShowToast('查看商品详情'); };
+      card.innerHTML =
+        '<div class="wuyiming_goods_img"><img src="' + g.img + '" alt="goods"></div>' +
+        '<div class="wuyiming_goods_body">' +
+          '<div class="wuyiming_goods_tag">' + g.tag + '</div>' +
+          '<div class="wuyiming_goods_title">' + g.title + '</div>' +
+          '<div><span class="wuyiming_goods_price">' + g.price + '</span> <span class="wuyiming_goods_sold">' + g.sold + '</span></div>' +
+        '</div>';
+      list.appendChild(card);
+    });
+  });
+}
+
+function wuyimingRenderMineStats() {
+  wuyimingFetch('/api/user/stats').then(function(res) {
+    var d = res.data;
+    document.getElementById('wuyimingMineStats').innerHTML =
+      '<div class="wuyiming_mine_ditem"><div class="di_icon"><svg viewBox="0 0 24 24" fill="none" stroke="#FF9800" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="0.8" fill="#FF9800" stroke="none"/><circle cx="15" cy="10" r="0.8" fill="#FF9800" stroke="none"/><path d="M9 14c1 1.2 2 1.8 3 1.8s2-.6 3-1.8"/></svg></div><div class="di_num">' + d.coins + '</div><div class="di_label">裹酱积分</div></div>' +
+      '<div class="wuyiming_mine_ditem"><div class="di_icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1E88E5" stroke-width="1.8"><path d="M12 2L4 5v6.09c0 5.55 3.84 10.74 8 11.91 4.16-1.17 8-6.36 8-11.91V5l-8-3z"/><text x="12" y="15" text-anchor="middle" font-size="10" font-weight="bold" fill="#1E88E5" stroke="none">¥</text></svg></div><div class="di_num">' + d.overtime + '个</div><div class="di_label">超时享</div></div>' +
+      '<div class="wuyiming_mine_ditem"><div class="di_icon"><svg viewBox="0 0 24 24" fill="none" stroke="#F44336" stroke-width="1.8"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M12 10v6"/><text x="12" y="15" text-anchor="middle" font-size="10" font-weight="bold" fill="#F44336" stroke="none">¥</text></svg></div><div class="di_num">' + d.coupons + '个</div><div class="di_label">红包卡券</div></div>' +
+      '<div class="wuyiming_mine_ditem"><div class="di_icon"><svg viewBox="0 0 24 24" fill="none" stroke="#42A5F5" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M14 6v12M17 10h.01M17 14h.01"/></svg></div><div class="di_num">' + d.discount + '元</div><div class="di_label">寄件优惠</div></div>';
+  });
+}
+
+function wuyimingRenderAdmin() {
+  wuyimingFetch('/api/admin/stats').then(function(res) {
+    var s = res.data;
+    document.getElementById('wuyimingAdminStats').innerHTML =
+      '<div class="wuyiming_admin_stat"><div class="as_num">' + s.todayIn + '</div><div class="as_label">今日入库</div></div>' +
+      '<div class="wuyiming_admin_stat"><div class="as_num">' + s.todayOut + '</div><div class="as_label">今日出库</div></div>' +
+      '<div class="wuyiming_admin_stat"><div class="as_num">' + s.pending + '</div><div class="as_label">待取件</div></div>' +
+      '<div class="wuyiming_admin_stat"><div class="as_num">' + s.total + '</div><div class="as_label">累计包裹</div></div>';
+    var d = new Date();
+    document.getElementById('wuyimingAdminDate').textContent = '今天是 ' + d.getFullYear() + '年' + (d.getMonth()+1) + '月' + d.getDate() + '日';
+    var table = document.getElementById('wuyimingAdminTable');
+    table.innerHTML = '';
+    wuyimingMockDB.packages.forEach(function(p) {
+      var row = document.createElement('div');
+      row.className = 'wuyiming_admin_row';
+      row.innerHTML = '<div>' + p.code + '</div><div>' + p.company + '</div><div class="status_pending">待取件</div>';
+      table.appendChild(row);
+    });
+  });
+}
+
+var wuyimingCurrentDetail = 0;
+function wuyimingOpenDetail(idx) {
+  wuyimingCurrentDetail = idx;
+  var p = wuyimingMockDB.packages[idx];
+  document.getElementById('wuyimingDetailCode').textContent = p.code;
+  document.getElementById('wuyimingDetailCompany').textContent = p.company + ' · 尾号' + p.tail;
+  var tl = document.getElementById('wuyimingTimeline');
+  tl.innerHTML = '';
+  p.timeline.forEach(function(t, i) {
+    var item = document.createElement('div');
+    item.className = 'wuyiming_timeline_item' + (i === 0 ? ' current' : '');
+    item.innerHTML = '<div class="wuyiming_timeline_dot"></div><div><div class="wuyiming_timeline_text">' + t.text + '</div><div class="wuyiming_timeline_time">' + t.time + '</div></div>';
+    tl.appendChild(item);
+  });
+  wuyimingGo('detail');
+}
+
+var wuyimingFeedCount = 0;
+function wuyimingFeedBird() {
+  wuyimingFeedCount++;
+  document.getElementById('wuyimingFeedCount').textContent = wuyimingFeedCount;
+  document.getElementById('wuyimingTaskFill').style.width = (wuyimingFeedCount / 20 * 100) + '%';
+  document.getElementById('wuyimingCoinNum').textContent = wuyimingFeedCount * 5;
+  wuyimingShowToast('投喂成功 +5邻里币');
+}
+
+var wuyimingCountdown = 0;
+function wuyimingSendCode(btn) {
+  if (wuyimingCountdown > 0) return;
+  var phone = document.getElementById('wuyimingPhoneInput').value;
+  if (!phone || phone.length !== 11) { wuyimingShowToast('请输入正确的11位手机号'); return; }
+  wuyimingCountdown = 60;
+  btn.textContent = wuyimingCountdown + 's后重发';
+  btn.style.color = '#999';
+  wuyimingShowToast('验证码已发送（演示任意6位）');
+  var timer = setInterval(function() {
+    wuyimingCountdown--;
+    if (wuyimingCountdown <= 0) { clearInterval(timer); btn.textContent = '获取验证码'; btn.style.color = '#1E88E5'; }
+    else { btn.textContent = wuyimingCountdown + 's后重发'; }
+  }, 1000);
+}
+
+function wuyimingDoLogin() {
+  var phone = document.getElementById('wuyimingPhoneInput').value;
+  var code = document.getElementById('wuyimingCodeInput').value;
+  if (!phone || phone.length !== 11) { wuyimingShowToast('请输入正确的11位手机号'); return; }
+  if (!code || code.length < 4) { wuyimingShowToast('请输入验证码'); return; }
+  wuyimingShowToast('登录成功');
+  setTimeout(function() { wuyimingGo('home'); }, 600);
+}
+
+function wuyimingGo(route) { window.location.hash = route; }
+
+function wuyimingRenderRoute() {
+  var route = window.location.hash.replace('#', '') || 'login';
+  document.querySelectorAll('.wuyiming_page').forEach(function(p) { p.classList.remove('wuyiming_active'); });
+  var target = document.querySelector('.wuyiming_page[data-route="' + route + '"]');
+  if (target) target.classList.add('wuyiming_active');
+  var tabbar = document.getElementById('wuyimingTabbar');
+  if (route === 'login' || route === 'detail' || route === 'admin') tabbar.style.display = 'none';
+  else tabbar.style.display = 'flex';
+  document.querySelectorAll('.wuyiming_tabitem').forEach(function(t) {
+    t.classList.remove('wuyiming_active');
+    if (t.getAttribute('data-tab') === route) t.classList.add('wuyiming_active');
+  });
+  window.scrollTo(0, 0);
+}
+
+window.addEventListener('hashchange', wuyimingRenderRoute);
+
+var wuyimingToastTimer = null;
+function wuyimingShowToast(msg) {
+  var t = document.getElementById('wuyimingToast');
+  t.textContent = msg;
+  t.classList.add('wuyiming_show');
+  clearTimeout(wuyimingToastTimer);
+  wuyimingToastTimer = setTimeout(function() { t.classList.remove('wuyiming_show'); }, 1800);
+}
+
+wuyimingRenderPackages();
+wuyimingRenderMessages();
+wuyimingRenderGoods();
+wuyimingRenderMineStats();
+wuyimingRenderAdmin();
+wuyimingRenderRoute();
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+邻里驿站 LLM 应用 - 结业大作业
+学号：24002120305  姓名：吴一鸣  班级：电子商务24003班
+课程：高级网页设计I（LLM应用设计）
+
+【文件夹内容】
+1. 网站前端源码\ —— 6个HTML页面 + CSS样式 + JS脚本 + 图片资源
+   - index.html      主应用（模仿菜鸟裹裹，8个路由页）
+   - ai-chat.html    功能一：AI智能客服（多轮对话/流式输出/历史压缩）
+   - kb.html         功能二：知识库RAG（上传TXT/MD/Word，检索问答带引用）
+   - analysis.html   功能三：评论情感分类（结构化JSON输出/校验重试/兜底）
+   - ai-send.html    功能四：AI寄件助手（自然语言自动填单）
+   - evidence.html   LLM调用日志终端取证页
+2. 后端源码\ —— Node.js + Express 后端（端口8325，含接口文档 yuan_interface.md 和数据设计 yuan_database.md）
+3. 项目报告-24002120305-吴一鸣.docx —— 完整项目报告（含截图）
+4. README.md —— 项目详细说明
+
+【启动方式】
+1. 电脑需安装 Node.js（v18 以上）
+2. 进入"后端源码"文件夹，双击"启动.bat"（自动安装依赖并启动）
+3. 浏览器打开 http://localhost:8325/
+   登录：任意11位手机号 + 任意验证码
+
+【在线演示地址】
+https://wuyiming123-1.github.io/llm-station-app/
+（在线版为纯静态部署，AI功能首次使用需输入硅基流动API Key，仅保存在本机浏览器）
