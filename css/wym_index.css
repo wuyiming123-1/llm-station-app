@@ -35,7 +35,7 @@
 
 .wym_search_box input {
   flex: 1;
-  font-size: 13px;
+  font-size: 16px;
   color: #333;
   background: transparent;
 }
@@ -44,7 +44,7 @@
   height: 36px;
   display: flex;
   align-items: center;
-  font-size: 14px;
+  font-size: 18px;
   font-weight: 700;
   color: #fff;
   background: linear-gradient(135deg, #5ea0ff, #1b5fd9);
@@ -79,7 +79,7 @@
   align-items: center;
   gap: 6px;
   color: #fff;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 600;
   transition: transform 0.2s;
 }
@@ -103,7 +103,7 @@
   flex-direction: column;
   align-items: center;
   gap: 5px;
-  font-size: 11px;
+  font-size: 14px;
   color: #333;
   flex: 1;
   transition: transform 0.2s;
@@ -132,10 +132,10 @@
 }
 
 .wym_coupon_text { flex: 1; min-width: 0; }
-.wym_coupon_text strong { font-size: 16px; color: #b3261e; font-weight: 700; }
+.wym_coupon_text strong { font-size: 20px; color: #b3261e; font-weight: 700; }
 .wym_coupon_text em {
   font-style: normal;
-  font-size: 12px;
+  font-size: 15px;
   margin-left: 6px;
   color: #ff6a2b;
   background: rgba(255, 255, 255, 0.7);
@@ -143,14 +143,14 @@
   border-radius: 8px;
   font-weight: 500;
 }
-.wym_coupon_text p { font-size: 11px; color: #a26a4a; margin-top: 4px; }
+.wym_coupon_text p { font-size: 14px; color: #a26a4a; margin-top: 4px; }
 
 .wym_coupon_btn {
   position: relative;
   z-index: 2;
   background: linear-gradient(90deg, #ff5f2e, #ff3d7f);
   color: #fff;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 700;
   padding: 8px 14px;
   border-radius: 16px;
@@ -180,7 +180,7 @@
 }
 
 .wym_pkg_tab {
-  font-size: 17px;
+  font-size: 21px;
   font-weight: 700;
   color: #222;
   padding: 4px 0;
@@ -193,12 +193,12 @@
   border-bottom-color: #1b5fd9;
 }
 
-.wym_pkg_tab b { font-size: 14px; margin-left: 3px; }
-.wym_pkg_tab .wym_tab_dot { font-size: 14px; margin-left: -2px; }
+.wym_pkg_tab b { font-size: 18px; margin-left: 3px; }
+.wym_pkg_tab .wym_tab_dot { font-size: 18px; margin-left: -2px; }
 
 .wym_quick_add {
   margin-left: auto;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 600;
   color: #fff;
   background: linear-gradient(90deg, #ff5f2e, #ff3d7f);
@@ -235,12 +235,12 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 14px;
+  font-size: 18px;
   font-weight: 700;
   padding: 10px 0 4px;
 }
 
-.wym_group_title b { font-size: 14px; color: #222; font-weight: 700; }
+.wym_group_title b { font-size: 18px; color: #222; font-weight: 700; }
 
 .wym_group_circle {
   display: inline-flex;
@@ -252,12 +252,12 @@
   border-radius: 10px;
   background: #1b5fd9;
   color: #fff;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 700;
 }
 .wym_group_circle.wym_circle_orange { background: #ff7a1f; }
 
-.wym_group_count { font-size: 13px; color: #666; font-weight: 500; }
+.wym_group_count { font-size: 16px; color: #666; font-weight: 500; }
 
 .wym_group_arrow { width: 16px; height: 16px; margin-left: 4px; }
 
@@ -268,7 +268,7 @@
   gap: 3px;
   background: #fff3e8;
   color: #ff5f2e;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 500;
   padding: 4px 10px;
   border-radius: 12px;
@@ -285,7 +285,7 @@
   align-items: center;
   gap: 2px;
   color: #1b5fd9;
-  font-size: 14px;
+  font-size: 18px;
   font-weight: 500;
 }
 .wym_group_more svg { width: 14px; height: 14px; }
@@ -321,7 +321,7 @@
 .wym_pkg_body { flex: 1; min-width: 0; }
 
 .wym_pkg_body h4 {
-  font-size: 15px;
+  font-size: 19px;
   color: #222;
   font-weight: 600;
   display: flex;
@@ -329,10 +329,10 @@
   gap: 8px;
 }
 
-.wym_pkg_time { font-size: 12px; color: #999; font-weight: 400; }
+.wym_pkg_time { font-size: 15px; color: #999; font-weight: 400; }
 
 .wym_pkg_body p {
-  font-size: 12px;
+  font-size: 15px;
   color: #888;
   margin-top: 4px;
   line-height: 1.5;
@@ -354,18 +354,18 @@
   gap: 4px;
   margin-top: 6px !important;
   color: #1b5fd9 !important;
-  font-size: 11px !important;
+  font-size: 14px !important;
 }
 .wym_pkg_auth svg { width: 14px; height: 14px; margin: 0; }
 
-.wym_pkg_ship { color: #555 !important; font-size: 13px !important; margin-top: 2px !important; }
+.wym_pkg_ship { color: #555 !important; font-size: 16px !important; margin-top: 2px !important; }
 
 .wym_pkg_right { flex-shrink: 0; align-self: center; }
 
 .wym_pkg_btn {
   background: #eaf2ff;
   color: #1b5fd9;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 600;
   padding: 6px 14px;
   border-radius: 14px;
@@ -378,7 +378,7 @@
   border-top: 1px solid #f2f4f8;
   padding: 10px 0 2px;
   text-align: center;
-  font-size: 12px;
+  font-size: 15px;
   color: #888;
   display: flex;
   align-items: center;
@@ -415,14 +415,14 @@
   justify-content: center;
   gap: 1px;
 }
-.wym_logo_cn { color: #fff; font-size: 14px; font-weight: 900; letter-spacing: 1px; }
-.wym_logo_en { color: rgba(255, 255, 255, 0.85); font-size: 7px; transform: scale(0.8); white-space: nowrap; }
+.wym_logo_cn { color: #fff; font-size: 18px; font-weight: 900; letter-spacing: 1px; }
+.wym_logo_en { color: rgba(255, 255, 255, 0.85); font-size: 9px; transform: scale(0.8); white-space: nowrap; }
 
 /* 状态胶囊 */
 .wym_pkg_status {
   align-self: center;
   flex-shrink: 0;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 600;
   padding: 4px 10px;
   border-radius: 12px;
@@ -433,14 +433,14 @@
   padding: 18px 0 10px;
   text-align: center;
   color: #999;
-  font-size: 13px;
+  font-size: 16px;
 }
 
 /* 页脚 */
 .wym_page_footer {
   text-align: center;
   color: #aab2c0;
-  font-size: 11px;
+  font-size: 14px;
   padding: 18px 0 10px;
   line-height: 1.8;
 }
@@ -449,7 +449,7 @@
 .wym_more_mask {
   position: fixed;
   inset: 0;
-  max-width: 390px;
+  max-width: 520px;
   margin: 0 auto;
   background: rgba(0, 0, 0, 0.45);
   z-index: 200;
@@ -478,7 +478,7 @@
 }
 
 .wym_more_sheet h3 {
-  font-size: 16px;
+  font-size: 20px;
   font-weight: 800;
   color: #222;
   margin-bottom: 14px;
@@ -495,7 +495,7 @@
   flex-direction: column;
   align-items: center;
   gap: 6px;
-  font-size: 12px;
+  font-size: 15px;
   color: #333;
   transition: transform 0.2s;
 }
@@ -506,7 +506,7 @@
   display: block;
   margin: 14px auto 0;
   width: max-content;
-  font-size: 13px;
+  font-size: 16px;
   color: #1b5fd9;
   background: #eaf2ff;
   border-radius: 16px;
@@ -521,5 +521,10 @@
   display: inline-block;
   margin: 4px 8px 0 0;
   color: #1b5fd9;
-  font-size: 12px;
+  font-size: 15px;
 }
+
+/* ===== 字号放大（对齐手机屏视觉比例，仅首页） ===== */
+body { font-size: 17px; }
+.wym_tabbar_item span { font-size: 13px; }
+.wym_tabbar_item .wym_iconfont { font-size: 24px; }

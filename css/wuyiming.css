@@ -24,7 +24,7 @@ body {
   color: #222;
   background: #f4f6fa;
   /* 手机端尺寸（真手机屏幕逻辑宽度） */
-  max-width: 390px;
+  max-width: 520px;
   margin: 0 auto;
   min-height: 100vh;
   box-shadow: 0 0 24px rgba(0, 0, 0, 0.14);
@@ -88,7 +88,7 @@ ul, li { list-style: none; }
   left: 0;
   right: 0;
   bottom: 0;
-  max-width: 390px;      /* 与 body 手机宽度一致，桌面端居中 */
+  max-width: 520px;      /* 与 body 手机宽度一致，桌面端居中 */
   margin: 0 auto;
   z-index: 100;
   display: flex;
@@ -215,10 +215,10 @@ ul, li { list-style: none; }
   line-height: 1.8;
 }
 
-/* 返回顶部按钮（right 用 max() 保证在 390px 手机框内） */
+/* 返回顶部按钮（right 用 max() 保证在 520px 手机框内） */
 .wym_backtop {
   position: fixed;
-  right: max(14px, calc(50% - 181px));
+  right: max(14px, calc(50% - 246px));
   bottom: 76px;
   width: 40px;
   height: 40px;
